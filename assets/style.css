@@ -1524,3 +1524,125 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     #planet-dialog .tour-entry .tour-toggle{min-height:44px;font-size:14px}
   }
 }
+
+@media screen {
+  .tool-project {
+    --tool-flow-gap:clamp(58px,8vw,116px);
+    max-width:1320px;
+    margin-inline:auto;
+  }
+
+  .tool-project .tool-project-crumb {margin-top:24px}
+  .tool-project .tool-project-hero {
+    text-align:center;
+    max-width:850px;
+    margin-inline:auto;
+    padding:clamp(40px,5.5vw,85px) 0 clamp(34px,5vw,72px);
+  }
+  .tool-project .pagehead.tool-project-hero h1 {
+    font-size:clamp(34px,5.15vw,72px);
+    line-height:1.13;
+    letter-spacing:-.04em;
+    word-break:normal;
+    text-wrap:balance;
+  }
+  .tool-project .tool-project-hero p {
+    margin:12px auto 0;
+    max-width:39em;
+    font-size:clamp(15px,1.45vw,18px);
+    line-height:1.65;
+    color:var(--mid);
+    text-wrap:balance;
+  }
+  .tool-project .tool-project-hero h1 + p {margin-top:20px}
+  .tool-project-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+  .tool-project-actions a {
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    border:1px solid var(--line);padding:10px 20px;min-height:44px;border-radius:999px;
+    font-size:14px;font-weight:650;
+    transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+  }
+  .tool-project-actions .tool-project-primary {background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .tool-project-actions .tool-project-primary:hover {background:var(--text);border-color:var(--text)}
+  .tool-project-actions .tool-project-secondary:hover {border-color:var(--accent);color:var(--accent)}
+  .tool-project-actions a:active {transform:translateY(1px)}
+
+  .tool-project .tool-project-showcase {margin:0;padding:0;border:0;scroll-margin-top:24px}
+  .tool-project-showcase:focus {outline:none}
+  .tool-project-section-head {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);
+    align-items:end;gap:20px 48px;margin-bottom:20px;
+  }
+  .tool-project h2 {
+    margin:0;color:var(--text);font-size:clamp(24px,3.5vw,46px);line-height:1.2;
+    letter-spacing:-.034em;text-wrap:balance;
+  }
+  .tool-project .tool-project-section-head p, .tool-project-workflow li p {
+    margin:0;color:var(--mid);font-size:clamp(14px,1.35vw,17px);line-height:1.65;
+  }
+  .tool-project-frame {
+    overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--surface);
+  }
+  .tool-project-frame .study-switch {
+    display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:10px 12px;border-bottom:1px solid var(--line);
+  }
+  .tool-project .tool-project-frame .study-switch button {
+    min-height:44px;min-width:0;padding:6px 14px;font-size:14px;border:1px solid transparent;border-radius:8px;
+    transition:background-color .2s ease,border-color .2s ease,color .2s ease;
+  }
+  .tool-project .tool-project-frame .study-switch button:hover {border-color:var(--accent)}
+  .tool-project .tool-project-frame .study-switch button[aria-pressed=true] {
+    background:var(--raised);color:var(--accent);border-color:var(--line)
+  }
+  .tool-project-frame .study-pair {display:block;margin:0}
+  .tool-project-frame .tool-project-view {margin:0}
+  .tool-project-frame .tool-project-view figcaption {
+    border:0;padding:9px 16px;font-size:13px;font-weight:500;
+  }
+  .tool-project-frame:has(.study-switch:not([hidden])) .tool-project-view figcaption {display:none}
+  .tool-project-frame .tool-project-view img {
+    width:100%;height:clamp(210px,49vw,640px);display:block;object-fit:contain;background:var(--drawing);
+  }
+  .tool-project-frame .study-pair:not([hidden]) {animation:tool-project-view-in .25s ease-out}
+  @keyframes tool-project-view-in {from {opacity:.78} to {opacity:1}}
+
+  .tool-project-workflow,.tool-project-inspection,.tool-project-inspection + .study-board,.tool-project .tool-screen,.tool-project-related {
+    margin-top:var(--tool-flow-gap);
+  }
+  .tool-project-workflow ol {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    border-top:1px solid var(--line);list-style:none;margin:0;padding:0;
+  }
+  .tool-project-workflow li {padding:22px clamp(16px,3vw,42px);border-inline-start:1px solid var(--line)}
+  .tool-project-workflow li:first-child {padding-inline-start:0;border-inline-start:0}
+  .tool-project-workflow li h3 {margin:0 0 9px;color:var(--text);font-size:clamp(17px,1.7vw,23px);line-height:1.35}
+  .tool-project .tool-project-inspection,.tool-project .tool-screen {max-width:none}
+  .tool-project .tool-project-inspection h2,.tool-project .tool-screen h2 {margin-bottom:20px}
+  .tool-project .tool-project-inspection figure,.tool-project .tool-screen figure {margin:0;overflow:hidden}
+  .tool-project .tool-project-inspection video {display:block;width:100%;height:auto;max-height:650px;background:var(--drawing)}
+  .tool-project .tool-screen img {display:block;width:100%;max-height:650px;object-fit:contain}
+
+  .tool-project-related {border-top:1px solid var(--line);padding-block:36px 44px}
+  .tool-project-related h2 {font-size:clamp(22px,2.5vw,34px);margin-bottom:16px}
+  .tool-project-related div {display:flex;flex-wrap:wrap;gap:10px}
+  .tool-project-related a {
+    display:inline-flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px;padding:8px 14px;
+    border-radius:8px;border:1px solid var(--line);background:var(--surface);
+    transition:border-color .2s ease,color .2s ease;
+  }
+  .tool-project-related a:hover {border-color:var(--accent);color:var(--accent)}
+
+  @media(max-width:660px) {
+    .tool-project .tool-project-hero {padding-top:46px;padding-bottom:38px}
+    .tool-project-section-head {grid-template-columns:1fr;align-items:start;gap:9px;margin-bottom:16px}
+    .tool-project-frame .study-switch {padding:7px;gap:3px}
+    .tool-project .tool-project-frame .study-switch button {padding-inline:9px}
+    .tool-project-frame .tool-project-view img {height:clamp(200px,58vw,360px)}
+    .tool-project-workflow ol {grid-template-columns:1fr;border-top:0}
+    .tool-project-workflow li {padding:16px 0;border-inline-start:0;border-top:1px solid var(--line)}
+    .tool-project-related div {display:grid;grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .tool-project *, .tool-project *::before {animation:none!important;transition:none!important}
+  }
+}
