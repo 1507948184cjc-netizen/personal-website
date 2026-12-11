@@ -11,11 +11,13 @@ const portfolioIcons={
   "printer": "<svg aria-hidden=\"true\" focusable=\"false\" class=\"lucide lucide-printer\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" /> </svg>",
   "briefcase-business": "<svg aria-hidden=\"true\" focusable=\"false\" class=\"lucide lucide-briefcase-business\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 12h.01\" /> <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" /> <path d=\"M22 13a18.15 18.15 0 0 1-20 0\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" /> </svg>",
   "folder-open": "<svg aria-hidden=\"true\" focusable=\"false\" class=\"lucide lucide-folder-open\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" /> </svg>",
-  "wrench": "<svg aria-hidden=\"true\" focusable=\"false\" class=\"lucide lucide-wrench\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" /> </svg>"
+  "wrench": "<svg aria-hidden=\"true\" focusable=\"false\" class=\"lucide lucide-wrench\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" /> </svg>",
+  "timeline-briefcase-business": "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 12h.01M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2m14 7a18.15 18.15 0 0 1-20 0\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/></g></svg>",
+  "timeline-graduation-cap": "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/></g></svg>"
 }
 ;
-const coverTemplates={"hosted":"<link rel=\"preload\" as=\"image\" href=\"__HERO_BG__\"/><link rel=\"preload\" as=\"image\" href=\"__EXPLORER__\"/><link rel=\"preload\" as=\"image\" href=\"__HERO_ART__\"/><section aria-label=\"__NAME__的交互式个人简历\" class=\"editorial-cover ed-relative ed-isolate ed-h-[100dvh] ed-w-full ed-overflow-hidden ed-font-hn ed-text-cream\"><img src=\"__HERO_BG__\" alt=\"\" class=\"ed-absolute ed-inset-0 ed-h-full ed-w-full ed-object-cover cover-ground\"/><header class=\"sky-header\"><div class=\"orbital-mast\"><span class=\"orbital-emblem\" aria-hidden=\"true\"></span>__NAME__</div><nav class=\"sky-nav\" aria-label=\"首页主导航\"><a href=\"works/tray/marine-dice/\" class=\"orbit-work\">代表项目 · 七槽吸塑内托 ↗</a><a class=\"all-projects\" href=\"works/\">项目经历</a></nav></header><button class=\"tracking-toggle\" type=\"button\" aria-pressed=\"false\" hidden=\"\">暂停跟随</button><button class=\"portrait-toggle\" type=\"button\" aria-pressed=\"false\" hidden=\"\">全身形象</button><button type=\"button\" class=\"horizon-gate\" aria-label=\"从地平线进入作品星球\" tabindex=\"-1\"></button><a class=\"astronaut-shot\" data-scroll-resume=\"\" href=\"#home-resume\" aria-label=\"阅读陈嘉琛的个人简历\"><img src=\"__EXPLORER__\" alt=\"陈嘉琛的太空探索者形象\"/></a><a class=\"portrait-hit\" href=\"works/\" aria-label=\"查看__NAME__的全部设计作品\"><span class=\"portrait-figure\"><img class=\"personal-cutout\" width=\"586\" height=\"1240\" src=\"__HERO_ART__\" alt=\"__NAME__的个人全身形象\"/></span></a><div class=\"orbit-heading\"><p>桌游包装设计 · 独立工具开发</p><h1 class=\"portrait-name\"><span lang=\"en\">JIACHEN</span><span class=\"cover-readable-title\">__NAME__的交互式个人简历</span></h1><p class=\"orbit-subtitle\">陈嘉琛的交互式个人简历</p></div><a class=\"resume-scroll\" href=\"#home-resume\" data-scroll-resume=\"\">向下浏览履历 <span aria-hidden=\"true\">↓</span></a><button class=\"planet-gate\" type=\"button\" aria-haspopup=\"dialog\" aria-controls=\"planet-dialog\" hidden=\"\"><canvas aria-hidden=\"true\"></canvas><span><i class=\"planet-verb\">探索</i>我的星球 <b aria-hidden=\"true\">↗</b></span></button><dialog class=\"planet-dialog\" id=\"planet-dialog\" aria-label=\"嘉琛的小星球\"><header><div class=\"world-brand\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-orbit\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><circle cx=\"19\" cy=\"5\" r=\"2\"></circle><circle cx=\"5\" cy=\"19\" r=\"2\"></circle><path d=\"M10.4 21.9a10 10 0 0 0 9.941-15.416\"></path><path d=\"M13.5 2.1a10 10 0 0 0-9.841 15.416\"></path></svg><div><strong>陈嘉琛</strong><p data-sky-time=\"\" title=\"上海上空的恒星位置，每分钟更新\">上海天顶</p></div></div><button type=\"button\" class=\"planet-directory\" aria-expanded=\"false\" aria-controls=\"planet-index\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map\" aria-hidden=\"true\"><path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"></path><path d=\"M15 5.764v15\"></path><path d=\"M9 3.236v15\"></path></svg>地标目录</button><button type=\"button\" data-planet-close=\"\" aria-label=\"关闭个人星球\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></header><section class=\"planet-intro\" aria-labelledby=\"planet-title\"><h2 id=\"planet-title\">嘉琛的<em>小星球<svg viewBox=\"0 0 300 40\" aria-hidden=\"true\"><path d=\"M6 32Q126 0 288 15Q263 14 218 25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\"></path></svg></em></h2><p>四间工作坊，五处兴趣地标。<br/>从包装设计出发，逛逛我的日常。</p><button type=\"button\" data-explore=\"\">开始漫游<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></button></section><span class=\"planet-progress\" role=\"status\" hidden=\"\"></span><div class=\"planet-layout\"><div class=\"planet-stage\"><div class=\"planet-viewport\"><canvas aria-label=\"可旋转的个人星球，使用左右方向键选择工作坊和兴趣地标\" tabindex=\"0\"></canvas></div><div class=\"planet-controls\"><button type=\"button\" data-camera=\"out\" aria-label=\"缩小星球\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-minus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path></svg></button><button type=\"button\" data-camera=\"reset\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-scan\" aria-hidden=\"true\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"></path><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"></path><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"></path><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"></path></svg>全景</button><button type=\"button\" data-camera=\"in\" aria-label=\"放大星球\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button><button type=\"button\" data-camera=\"spin\" aria-pressed=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-rotate3d\" aria-hidden=\"true\"><path d=\"M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2\"></path><path d=\"m15.194 13.707 3.814 1.86-1.86 3.814\"></path><path d=\"M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4\"></path></svg>自转</button></div><p>拖动旋转 · 滚轮或双指缩放 · 点击地面行走</p><dialog class=\"arrival-card\" hidden=\"\" aria-labelledby=\"arrival-title\"><button type=\"button\" aria-label=\"收起项目卡片\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button><img alt=\"\"/><div><small data-stop-title=\"\"></small><h3 id=\"arrival-title\"></h3><p data-interest-summary=\"\" hidden=\"\"></p><a>打开项目经历 ↗</a><button type=\"button\" class=\"album-open\" data-album=\"\" hidden=\"\">打开相册</button></div></dialog></div><div class=\"planet-index\" id=\"planet-index\"><div class=\"planet-categories\" role=\"group\" aria-label=\"地标分类\"><button type=\"button\" data-planet-group=\"0\" aria-pressed=\"true\">工作坊</button><button type=\"button\" data-planet-group=\"1\" aria-pressed=\"false\">兴趣地标</button></div><button type=\"button\" data-station=\"0\" data-href=\"works/structure/\" aria-pressed=\"true\"><span aria-hidden=\"true\">01</span>包装结构工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-station=\"1\" data-href=\"works/tray/\" aria-pressed=\"false\"><span aria-hidden=\"true\">02</span>吸塑内衬工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-station=\"2\" data-href=\"works/carton/\" aria-pressed=\"false\"><span aria-hidden=\"true\">03</span>装箱规划工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-station=\"3\" data-href=\"works/software/\" aria-pressed=\"false\"><span aria-hidden=\"true\">04</span>软件开发工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"4\" aria-pressed=\"false\" hidden=\"\"><span>骑</span>山路骑行驿站<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"5\" aria-pressed=\"false\" hidden=\"\"><span>摄</span>双反照相馆<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"6\" aria-pressed=\"false\" hidden=\"\"><span>航</span>航拍起降坪<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"7\" aria-pressed=\"false\" hidden=\"\"><span>营</span>Airsoft 活动营地<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"8\" aria-pressed=\"false\" hidden=\"\"><span>旅</span>旅行足迹馆<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><div class=\"planet-info\" aria-live=\"polite\"><p data-station-note=\"\"></p><a class=\"planet-example\" data-station-case=\"\" href=\"works/structure/\"></a><a data-station-link=\"\" href=\"works/structure/\">查看包装结构作品 →</a><button type=\"button\" class=\"album-open\" data-album=\"\" hidden=\"\">打开相册</button></div></div></div></dialog><details class=\"cover-menu\"><summary aria-label=\"简历导航菜单\"><svg class=\"menu-lines\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <g> <line x1=\"2.75\" y1=\"3.75\" x2=\"13.25\" y2=\"3.75\"></line> <line x1=\"2.75\" y1=\"8\" x2=\"13.25\" y2=\"8\"></line> <line x1=\"2.75\" y1=\"12.25\" x2=\"13.25\" y2=\"12.25\"></line> </g> </svg><svg class=\"menu-x\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <g> <line x1=\"3.75\" y1=\"3.75\" x2=\"12.25\" y2=\"12.25\"></line> <line x1=\"12.25\" y1=\"3.75\" x2=\"3.75\" y2=\"12.25\"></line> </g> </svg></summary><div class=\"cover-veil\" aria-hidden=\"true\"></div><div class=\"cover-panel\"><p>个人简历</p><a class=\"contact-mail\" href=\"mailto:1507948184@qq.com\">邮件联系陈嘉琛 ↗</a><nav class=\"drawer-primary\" aria-label=\"简历导航\"><a href=\"about/\" style=\"animation-delay:300ms\">个人履历</a><a href=\"works/\" style=\"animation-delay:380ms\">项目经历</a><button type=\"button\" data-print=\"\" style=\"animation-delay:1160ms\">打印简历</button></nav><p>作品分类</p><nav class=\"drawer-areas\" aria-label=\"作品分类\"><a href=\"works/structure/\" style=\"animation-delay:470ms\">包装结构</a><a href=\"works/tray/\" style=\"animation-delay:550ms\">吸塑内衬</a><a href=\"works/carton/\" style=\"animation-delay:630ms\">装箱规划</a><a href=\"works/software/\" style=\"animation-delay:710ms\">软件开发</a></nav></div></details></section>","offline":"<link rel=\"preload\" as=\"image\" href=\"__HERO_BG__\"/><link rel=\"preload\" as=\"image\" href=\"__EXPLORER__\"/><link rel=\"preload\" as=\"image\" href=\"__HERO_ART__\"/><section aria-label=\"__NAME__的交互式个人简历\" class=\"editorial-cover ed-relative ed-isolate ed-h-[100dvh] ed-w-full ed-overflow-hidden ed-font-hn ed-text-cream\"><img src=\"__HERO_BG__\" alt=\"\" class=\"ed-absolute ed-inset-0 ed-h-full ed-w-full ed-object-cover cover-ground\"/><header class=\"sky-header\"><div class=\"orbital-mast\"><span class=\"orbital-emblem\" aria-hidden=\"true\"></span>__NAME__</div><nav class=\"sky-nav\" aria-label=\"首页主导航\"><a href=\"#/works/tray/marine-dice/\" class=\"orbit-work\">代表项目 · 七槽吸塑内托 ↗</a><a class=\"all-projects\" href=\"#/works/\">项目经历</a></nav></header><button class=\"tracking-toggle\" type=\"button\" aria-pressed=\"false\" hidden=\"\">暂停跟随</button><button class=\"portrait-toggle\" type=\"button\" aria-pressed=\"false\" hidden=\"\">全身形象</button><button type=\"button\" class=\"horizon-gate\" aria-label=\"从地平线进入作品星球\" tabindex=\"-1\"></button><a class=\"astronaut-shot\" data-scroll-resume=\"\" href=\"#/about/\" aria-label=\"阅读陈嘉琛的个人简历\"><img src=\"__EXPLORER__\" alt=\"陈嘉琛的太空探索者形象\"/></a><a class=\"portrait-hit\" href=\"#/works/\" aria-label=\"查看__NAME__的全部设计作品\"><span class=\"portrait-figure\"><img class=\"personal-cutout\" width=\"586\" height=\"1240\" src=\"__HERO_ART__\" alt=\"__NAME__的个人全身形象\"/></span></a><div class=\"orbit-heading\"><p>桌游包装设计 · 独立工具开发</p><h1 class=\"portrait-name\"><span lang=\"en\">JIACHEN</span><span class=\"cover-readable-title\">__NAME__的交互式个人简历</span></h1><p class=\"orbit-subtitle\">陈嘉琛的交互式个人简历</p></div><a class=\"resume-scroll\" href=\"#/about/\" data-scroll-resume=\"\">向下浏览履历 <span aria-hidden=\"true\">↓</span></a><button class=\"planet-gate\" type=\"button\" aria-haspopup=\"dialog\" aria-controls=\"planet-dialog\" hidden=\"\"><canvas aria-hidden=\"true\"></canvas><span><i class=\"planet-verb\">探索</i>我的星球 <b aria-hidden=\"true\">↗</b></span></button><dialog class=\"planet-dialog\" id=\"planet-dialog\" aria-label=\"嘉琛的小星球\"><header><div class=\"world-brand\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-orbit\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><circle cx=\"19\" cy=\"5\" r=\"2\"></circle><circle cx=\"5\" cy=\"19\" r=\"2\"></circle><path d=\"M10.4 21.9a10 10 0 0 0 9.941-15.416\"></path><path d=\"M13.5 2.1a10 10 0 0 0-9.841 15.416\"></path></svg><div><strong>陈嘉琛</strong><p data-sky-time=\"\" title=\"上海上空的恒星位置，每分钟更新\">上海天顶</p></div></div><button type=\"button\" class=\"planet-directory\" aria-expanded=\"false\" aria-controls=\"planet-index\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map\" aria-hidden=\"true\"><path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"></path><path d=\"M15 5.764v15\"></path><path d=\"M9 3.236v15\"></path></svg>地标目录</button><button type=\"button\" data-planet-close=\"\" aria-label=\"关闭个人星球\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></header><section class=\"planet-intro\" aria-labelledby=\"planet-title\"><h2 id=\"planet-title\">嘉琛的<em>小星球<svg viewBox=\"0 0 300 40\" aria-hidden=\"true\"><path d=\"M6 32Q126 0 288 15Q263 14 218 25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\"></path></svg></em></h2><p>四间工作坊，五处兴趣地标。<br/>从包装设计出发，逛逛我的日常。</p><button type=\"button\" data-explore=\"\">开始漫游<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></button></section><span class=\"planet-progress\" role=\"status\" hidden=\"\"></span><div class=\"planet-layout\"><div class=\"planet-stage\"><div class=\"planet-viewport\"><canvas aria-label=\"可旋转的个人星球，使用左右方向键选择工作坊和兴趣地标\" tabindex=\"0\"></canvas></div><div class=\"planet-controls\"><button type=\"button\" data-camera=\"out\" aria-label=\"缩小星球\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-minus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path></svg></button><button type=\"button\" data-camera=\"reset\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-scan\" aria-hidden=\"true\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"></path><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"></path><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"></path><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"></path></svg>全景</button><button type=\"button\" data-camera=\"in\" aria-label=\"放大星球\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button><button type=\"button\" data-camera=\"spin\" aria-pressed=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-rotate3d\" aria-hidden=\"true\"><path d=\"M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2\"></path><path d=\"m15.194 13.707 3.814 1.86-1.86 3.814\"></path><path d=\"M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4\"></path></svg>自转</button></div><p>拖动旋转 · 滚轮或双指缩放 · 点击地面行走</p><dialog class=\"arrival-card\" hidden=\"\" aria-labelledby=\"arrival-title\"><button type=\"button\" aria-label=\"收起项目卡片\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button><img alt=\"\"/><div><small data-stop-title=\"\"></small><h3 id=\"arrival-title\"></h3><p data-interest-summary=\"\" hidden=\"\"></p><a>打开项目经历 ↗</a><button type=\"button\" class=\"album-open\" data-album=\"\" hidden=\"\">打开相册</button></div></dialog></div><div class=\"planet-index\" id=\"planet-index\"><div class=\"planet-categories\" role=\"group\" aria-label=\"地标分类\"><button type=\"button\" data-planet-group=\"0\" aria-pressed=\"true\">工作坊</button><button type=\"button\" data-planet-group=\"1\" aria-pressed=\"false\">兴趣地标</button></div><button type=\"button\" data-station=\"0\" data-href=\"#/works/structure/\" aria-pressed=\"true\"><span aria-hidden=\"true\">01</span>包装结构工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-station=\"1\" data-href=\"#/works/tray/\" aria-pressed=\"false\"><span aria-hidden=\"true\">02</span>吸塑内衬工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-station=\"2\" data-href=\"#/works/carton/\" aria-pressed=\"false\"><span aria-hidden=\"true\">03</span>装箱规划工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-station=\"3\" data-href=\"#/works/software/\" aria-pressed=\"false\"><span aria-hidden=\"true\">04</span>软件开发工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"4\" aria-pressed=\"false\" hidden=\"\"><span>骑</span>山路骑行驿站<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"5\" aria-pressed=\"false\" hidden=\"\"><span>摄</span>双反照相馆<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"6\" aria-pressed=\"false\" hidden=\"\"><span>航</span>航拍起降坪<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"7\" aria-pressed=\"false\" hidden=\"\"><span>营</span>Airsoft 活动营地<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"8\" aria-pressed=\"false\" hidden=\"\"><span>旅</span>旅行足迹馆<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><div class=\"planet-info\" aria-live=\"polite\"><p data-station-note=\"\"></p><a class=\"planet-example\" data-station-case=\"\" href=\"#/works/structure/\"></a><a data-station-link=\"\" href=\"#/works/structure/\">查看包装结构作品 →</a><button type=\"button\" class=\"album-open\" data-album=\"\" hidden=\"\">打开相册</button></div></div></div></dialog><details class=\"cover-menu\"><summary aria-label=\"简历导航菜单\"><svg class=\"menu-lines\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <g> <line x1=\"2.75\" y1=\"3.75\" x2=\"13.25\" y2=\"3.75\"></line> <line x1=\"2.75\" y1=\"8\" x2=\"13.25\" y2=\"8\"></line> <line x1=\"2.75\" y1=\"12.25\" x2=\"13.25\" y2=\"12.25\"></line> </g> </svg><svg class=\"menu-x\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <g> <line x1=\"3.75\" y1=\"3.75\" x2=\"12.25\" y2=\"12.25\"></line> <line x1=\"12.25\" y1=\"3.75\" x2=\"3.75\" y2=\"12.25\"></line> </g> </svg></summary><div class=\"cover-veil\" aria-hidden=\"true\"></div><div class=\"cover-panel\"><p>个人简历</p><a class=\"contact-mail\" href=\"mailto:1507948184@qq.com\">邮件联系陈嘉琛 ↗</a><nav class=\"drawer-primary\" aria-label=\"简历导航\"><a href=\"#/about/\" style=\"animation-delay:300ms\">个人履历</a><a href=\"#/works/\" style=\"animation-delay:380ms\">项目经历</a><button type=\"button\" data-print=\"\" style=\"animation-delay:1160ms\">打印简历</button></nav><p>作品分类</p><nav class=\"drawer-areas\" aria-label=\"作品分类\"><a href=\"#/works/structure/\" style=\"animation-delay:470ms\">包装结构</a><a href=\"#/works/tray/\" style=\"animation-delay:550ms\">吸塑内衬</a><a href=\"#/works/carton/\" style=\"animation-delay:630ms\">装箱规划</a><a href=\"#/works/software/\" style=\"animation-delay:710ms\">软件开发</a></nav></div></details></section>"};
-const catalog=[{"id":"longpack-anniversary-badges","kinds":["commemorative"],"name":"LongPack 周年纪念奖章","title":"1、3、5、10 周年系列 · 设计比赛一等奖","work":"为 LongPack 设计四款周年纪念奖章。系列沿用桌游人形棋子的轮廓，用罗马数字卡牌和多面骰标识周年，再用棋子、骑士头盔、玫瑰、王冠与权杖区分各款。","delivery":"该系列获 LongPack 周年徽章设计比赛一等奖，并入选官方周年徽章方案。","documents":["四款共用人形棋子轮廓、品牌字标和周年铭牌","蓝银、铜紫、银灰、金蓝四组配色对应不同周年"],"image":"longpack-anniversary-10","gallery":[["longpack-anniversary-1","1 周年 · 棋子"],["longpack-anniversary-3","3 周年 · 骑士"],["longpack-anniversary-5","5 周年 · 皇冠与玫瑰"],["longpack-anniversary-10","10 周年 · 王冠与权杖"]]},{"id":"sovereign-chess","kinds":["tray","structure"],"name":"诸侯棋","title":"140 枚棋子的分区与承托","work":"把棋子按种类分区，对照满载和空托两种状态检查摆放。铜模和铝模方案分别保留，便于讨论筋宽、盘高和每格的取件空间。","delivery":"以托盘 STEP、带棋子装配和两版预组装说明记录模具方案。","documents":["满载与空托对照","铜模与铝模","预组装说明"],"image":"chess","caption":"铜模方案中的 140 枚棋子及对应空托"},{"id":"crazy-drive","kinds":["structure"],"name":"奇特驾驶","title":"五格内衬的木人仓重排","work":"主游戏的 32 个木人占用了原木人仓的大部分空间。沿用五格，把木人分两层试排，再按卡片、车辆和骰子的尺寸调整其余四仓。","delivery":"交付尺寸核查和内衬修改建议。袋装后的叠高、隔墙占位与实际折工需要配合实物确认。","documents":["五仓平面布局","木人分层","内衬修改建议"]},{"id":"mecha-godzilla","kinds":["tray","structure"],"name":"机械哥斯拉","title":"绕开背鳍和尾尖的对半泡壳","work":"将公仔上下两面的轮廓分别做成壳体。背鳍和尾叉留出避空区，再用相互独立的底座托与小腿托承接重量。","delivery":"整理上下 PET 壳、四块珍珠棉及总装模型，提供试样说明。成型与运输表现待实样验证。","documents":["对半泡壳","局部避空","EPE 承托"],"image":"mecha","caption":"公仔原姿态与对半泡壳的数字试装"},{"id":"dice-set","kinds":["structure"],"name":"加大骰子套装","title":"双槽珍珠棉和 3 mm 底垫","work":"按两颗正十二面体骰子的平面投影确定十边形槽孔。分别控制槽间棉壁及距四边的余量，并把贯通切孔与底垫分件表达。","delivery":"在加工图中标明底厚 3 mm、两槽深度与中心距，附配套三维模型，供打样核对。","documents":["EPE 加工图","双槽轮廓","3 mm 底垫"],"image":"foam","caption":"双槽布局推敲稿，展示孔间和边缘留量"},{"id":"zombie-horde","kinds":["tray"],"name":"僵尸部落","title":"多款公仔的跟形槽与加强筋","work":"同一系列的公仔轮廓不同，按款分别布置托盘。007 款核对四周筋宽与留边。010 款按公仔外形布置独立槽位，在既定布局内微调局部位置。","delivery":"保留各款设计模型和 007 修订交接视图，便于按款核对空托、装料和盖合关系。","documents":["系列托盘","筋宽与留边","分款模型"],"image":"zombie","caption":"007 款托盘与盖件的分离视图"},{"id":"suriya","kinds":["tray","carton"],"name":"神之苏利耶","title":"主游戏、扩展包与公仔装配","work":"将主游戏和扩展包分开整理吸塑设计，依据各自的公仔与配件核对槽位，另行编排公仔装配说明。","delivery":"主游戏 V5 与扩展包 V3 分别有设计模型，另有预组装方案和公仔装配说明。","documents":["主游戏与扩展包","跟形公仔","装配说明"],"image":"suriya-art","caption":"装配说明中的公仔分槽排布"},{"id":"besties","kinds":["tray","structure"],"name":"闺蜜局","title":"三组卡牌的槽深与取件","work":"按卡牌分组区分深槽和浅槽，再检查说明书能否覆盖托盘、卡堆上方能否合盖。调整盒高时一并复核拔模对槽底的影响。","delivery":"形成物料建块、铜模与铝模方案和布局审核记录。卡堆实厚及闭盒余量留待试装。","documents":["三槽布局","卡堆叠高","铜模与铝模"],"image":"besties","caption":"铜模方案的三槽布局评审模型"},{"id":"the-gayme","kinds":["tray"],"name":"THE GAYME","title":"窄盒内的卡牌托盘","work":"从盒外尺寸推算托盘可占空间，再核对卡堆方向、有效槽深与取指位置。将铜模和铝模做成可分别评审的方案。","delivery":"交付托盘 STEP、布局图和双方案视图，记录卡堆实测与合盖复核条件。","documents":["卡牌托盘","双模具方案","包装审核"],"image":"gayme","caption":"铝模直壁研究稿"},{"id":"soul-song","kinds":["tray","structure"],"name":"灵魂之歌","title":"卡槽、骰子与上层棋盘的叠放","work":"卡槽既要容下整叠卡牌，又要给上方棋盘留出空间。以原始设计模型为基准核对槽底与总高，并检查袋装骰子的占位。","delivery":"交付吸塑设计说明、槽位修订模型及按比例的预组装演示。","documents":["原模型高度核对","卡槽净深","分层装配"],"image":"soul","caption":"卡槽净深 30 mm 时的中间评审稿"},{"id":"lfg","kinds":["tray"],"name":"LFG","title":"多公仔上下托与槽位定位","work":"在盒高限定下安排上下两托，分别处理公仔朝向和下托可见区域，再对单个公仔槽做局部修复。","delivery":"整理上下托装料模型、全槽位尺寸定位图和局部修复前后的核验资料。","documents":["上下托","79 mm 盒高方案","槽位定位图"],"image":"lfg-ref","caption":"第 13 个公仔槽位的修复预览"},{"id":"archaeology","kinds":["tray"],"name":"考古寻宝","title":"局部抬高槽底，保留侧向限位","work":"针对设计图上的 B 处单独抬底，同时保留侧面限位。分开查看原槽与修订后的剖面，确认修改范围。","delivery":"交付修订说明、吸塑模型与交互拆解稿，供评审时定位改动。","documents":["局部抬底","限位保留","拆解视图"],"image":"archaeology-ref","caption":"B 处抬底前后的对照示意"},{"id":"family-photos","kinds":["tray","structure"],"name":"新家庭囧照","title":"卡堆、相册和小配件的分层收纳","work":"底层把 120 张卡分成两堆，让铅笔与沙漏横放。胶头本、相册和单页逐层覆盖，按实际取用顺序核对遮挡。","delivery":"以单盒内部结构图、吸塑设计说明和物料清单对照层叠关系。","documents":["单盒布局","上下覆盖","吸塑规划"]},{"id":"monster-duel","kinds":["tray"],"name":"怪兽对决","title":"A 包吸塑结构","work":"按 A 包单独维护吸塑设计，避免将其他组合的槽位和尺寸混入同一设计档。","delivery":"档案收录 A 包第 4 版吸塑设计原模型。","documents":["A 包","吸塑设计","三维原模型"]},{"id":"wheel-of-time","kinds":["tray"],"name":"时光之轮","title":"公仔托盘与包装拆解","work":"把公仔模型、吸塑模型和拆解展示结合起来，让装配关系可以从不同角度查看。","delivery":"整理公仔与托盘的设计文件、交换模型及拆解动画。","documents":["公仔处理","吸塑装配","拆解演示"]},{"id":"shiroda","kinds":["tray"],"name":"希罗达","title":"飞船模型简化与托盘","work":"先简化飞船网格，保留需要承托的外轮廓，再将模型用于吸塑托盘设计。","delivery":"归档飞船减面后的托盘 STEP。","documents":["飞船公仔","模型减面","托盘 STEP"]},{"id":"shark-robot","kinds":["tray"],"name":"鲨鱼机器周边公仔","title":"多角色独立槽位","work":"按照各角色的姿态处理公仔网格，再分别建立跟形槽，保留角色与所属槽位的对应关系。","delivery":"多个角色分别交付减面模型与吸塑槽位 STEP，便于单独核对。","documents":["多角色","网格处理","独立跟形槽"]},{"id":"crinos","kinds":["tray"],"name":"王者归来公仔","title":"铜阴模试样与片厚补偿","work":"区分依据公仔轮廓得到的名义阴模和加入片厚补偿的成型面，单独保存两套模型供打样比较。","delivery":"形成名义阴模、PS 片材补偿 STEP 和配合预览。回弹和成型后的实际贴合度需要打样。","documents":["铜阴模","PS 补偿","数字试样"],"image":"crinos","caption":"阴模腔体和公仔配合预览"},{"id":"temple-brawl","kinds":["tray"],"name":"神殿大乱斗","title":"六个公仔的尺寸复核","work":"以既有图片与旧尺寸作对照，逐个复核公仔体量并估算包装占位，标出需要以后续实际模型确认的尺寸。","delivery":"交付六公仔尺寸对比与包装预估，并整理吸塑交换模型。","documents":["六公仔","尺寸复核","吸塑模型"]},{"id":"party-people","kinds":["tray"],"name":"派对人士","title":"笔、卡片和书写板的分区复核","work":"将物料清单与原吸塑图逐项对应，区分笔仓、卡仓和书写板区域，记录笔数量口径和板件堆高待核对项。","delivery":"整理建块与分区核对资料，作为包装设计工作台处理类似清单的案例。","documents":["物料复核","托盘分区","建块案例"]},{"id":"detective-files","kinds":["tray"],"name":"推理事件簿","title":"扩展内容的吸塑方案整理","work":"对照多个扩展的三维资料和吸塑设计稿，整理不同内容对应的收纳方案供项目评审。","delivery":"档案含吸塑设计说明和扩展模型，展示范围为方案整理与核对。","documents":["吸塑设计说明","扩展模型","方案核对"],"image":"detective-files-art","caption":"扩展内容的分层装配示意"},{"id":"final-girl","kinds":["structure","tray"],"name":"最后的女孩（Final Girl）","title":"基础版吸塑与 VRG 珍珠棉","work":"基础版根据照片重建托盘并记录暂定尺寸。VRG 包装另有内层珍珠棉和单独盒底款，两种材料分别表达。","delivery":"整理基础版托盘与暂定盖件模型、珍珠棉工程图和单独盒底加工图。","documents":["照片逆向","珍珠棉","盒底加工图"],"image":"finalgirl","caption":"基础版托盘的照片逆向建模稿"},{"id":"divine-comedy","kinds":["structure"],"name":"神曲","title":"珍珠棉内衬的三维与加工表达","work":"用立体模型表达珍珠棉的外形和位置，再以二维图传递加工尺寸。","delivery":"交付珍珠棉 STEP 和对应的尺寸图。","documents":["EPE 内衬","交换模型","尺寸图"]},{"id":"sigmar","kinds":["structure"],"name":"西格玛时代高端游戏骰子","title":"骰子 EVA 内衬设计","work":"围绕套装骰子的独立收纳，设计 EVA 内衬，并以可编辑三维模型保留槽位布局。","delivery":"个人设计档案中保留了这款套装的 EVA 内衬原模型。","documents":["EVA","骰组","内衬原模型"]},{"id":"dinosaur-digs","kinds":["structure"],"name":"霸王龙时代","title":"六个信封的配件分装图","work":"把需要分开包装的配件按六个信封呈现，使装配人员能按信封识别零件和分组。","delivery":"整理六信封分装图样，并与木制配件参考资料对应。","documents":["分袋分组","六信封","分装图样"]},{"id":"illusion","kinds":["structure","carton"],"name":"幻想性错觉","title":"珍珠棉填充与预组装","work":"把珍珠棉填充位置与整套预组装顺序放在同一方案中，整理各件的预估重量。","delivery":"预组装说明和填充图用于讨论包装材料及其位置，重量采用方案预估值。","documents":["填充结构","预估重量","预组装说明"],"image":"illusion-art","caption":"预组装说明中的盒件与填充布局"},{"id":"iron-heart","kinds":["structure","carton"],"name":"钢铁之心","title":"回型瓦楞护件与外箱","work":"根据盒体摆放位置分开设计回型瓦楞件，将折叠后的支撑尺寸对应到展开刀线。","delivery":"整理四种回型瓦楞刀线、外箱预组装 STEP 及层叠尺寸记录。","documents":["回型瓦楞","护件刀线","整箱预组装"],"image":"iron-heart-art","caption":"游戏盒与两侧瓦楞护件的分解视图"},{"id":"galactic-cruise","kinds":["structure","carton"],"name":"银河巡航","title":"瓦楞与珍珠棉的配合","work":"把瓦楞构件和珍珠棉放入同一预组装关系中，再为珍珠棉单独标注尺寸，方便制作时核对。","delivery":"交付预组装模型、独立珍珠棉模型与尺寸刀线图。","documents":["瓦楞件","珍珠棉","预组装模型"]},{"id":"legendary-heroes","kinds":["structure","carton"],"name":"传奇英雄","title":"PU 泡棉与 EPE 包装比较","work":"按同一套产品分别整理 PU 泡棉包装和 EPE 预组装，结合尺寸与重量核算比较两种材料的布置。","delivery":"交付两套方案说明、EPE 模型包和包装尺寸重量核算表。","documents":["PU 泡棉","EPE","包装核算"]},{"id":"thermal-creations","kinds":["structure"],"name":"热力创想","title":"木盒改高后的瓦楞盒联动调整","work":"木盒高度调整为 60 mm 后，复核其外层两款瓦楞盒的尺寸，并把变更同步到物料清单。","delivery":"两款瓦楞盒的方案尺寸更新为 325 × 336 × 68 mm。高度余量为推算值，珍珠棉高度需进一步确认。","documents":["木盒高度","瓦楞盒尺寸","BOM 更新"]},{"id":"azura-mist","kinds":["structure"],"name":"阿祖拉的迷雾","title":"卡牌收纳盒与分隔卡","work":"通过空盒与装卡状态讨论盒内分隔、卡叠定位和识别标签的位置，绘制浅色收纳盒的组合效果。","delivery":"整理收纳盒展示稿与规格说明。图示是方案阶段的表达，尺寸与成品效果有待校正。","documents":["卡牌收纳","分隔卡","结构效果稿"],"image":"azura","caption":"卡牌收纳盒组合效果草稿"},{"id":"humblewood","kinds":["structure","carton"],"name":"汉堡伍德·天幕之外","title":"从配件展开尺寸到预包装","work":"整理展开与压平两种尺寸口径，更新老虎配件占位，再比较预包装候选布局。","delivery":"输出修订清单、装配建块文件和预组装规划说明。","documents":["展开与压平","装配建块","预包装布局"]},{"id":"orient-express","kinds":["carton","structure"],"name":"东方快车","title":"多种预组装组合的护角布置","work":"按组装表拆分 1 至 16 号预组装方案，把护角与产品在同一模型中定位，便于逐组核对。","delivery":"整理带护角的装配 STEP 与预组装说明。","documents":["16 项预组装","护角装配","方案说明"],"image":"orient-express-art","caption":"两种带护角的装箱组合"},{"id":"shadow-sea","kinds":["carton"],"name":"暗影之海","title":"分发组合的逐箱布局","work":"按发货组合分别规划产品朝向和箱内布置，比较不同组合如何占用外箱空间。","delivery":"交付各组合的可编辑装箱项目、整箱总览与包材清单。","documents":["组合布局","包材清单","可编辑装箱项目"],"image":"shadow","caption":"四种组合的平面布局与三维装箱图"},{"id":"dragon-odyssey","kinds":["carton"],"name":"龙王奥德赛","title":"三套组合的预组装","work":"把不同产品组合分别建成装配，用编号维持组合、SKU 明细和三维文件之间的对应关系。","delivery":"交付三份组合装配 STEP，配合 SKU 尺寸及重量清单核对。","documents":["三套组合","SKU 对照","装配 STEP"]},{"id":"phantom-era","kinds":["carton"],"name":"幻影时代","title":"翻单预组装方案","work":"以本次翻单资料对照预组装布局，把方案中的盒件位置整理成可复核的三维装配。","delivery":"归档预组装 STEP 与修订后的预组装说明。","documents":["翻单项目","整箱布置","预组装说明"],"image":"phantom-era-art","caption":"预组装说明中的整箱布局"},{"id":"phantom-epoch","kinds":["carton"],"name":"幻影纪元冒险","title":"英文预组装与装配表达","work":"将装配模型转为英文预组装资料，通过视图说明产品的摆放和相对位置。","delivery":"保留项目 STEP、英文预组装演示和对应版本的物料资料。","documents":["英文说明","三维装配","版本对照"],"image":"phantom-epoch-art","caption":"同一组合的装配与分解状态"},{"id":"dungeon-dice","kinds":["carton"],"name":"骰闯地牢","title":"预组装和重量复核","work":"将预组装模型与重量资料配套整理，在评审时同时查看摆放关系和重量口径。","delivery":"归档预组装说明、交换模型与重量核对资料。","documents":["装配模型","预组装","重量核对"],"image":"dungeon-dice-art","caption":"主要盒件与外侧防护件的装配关系"},{"id":"bluff-master","kinds":["carton","structure"],"name":"吹牛大师","title":"三合一基础版与豪华版","work":"对照同一产品的基础版和豪华版，把两种套装的组装规划分开呈现，便于评审时切换版本。","delivery":"档案收录三合一基础版和豪华版各自的组装规划演示。","documents":["三合一套装","基础版与豪华版","装配规划"],"image":"bluff-master-art","caption":"三合一豪华版的抽屉与分层组件"},{"id":"stone-legend","kinds":["carton","structure"],"name":"顽石传奇","title":"双扩展包预组装与装箱布局","work":"梳理各品项的套装配方与订单需求，分开管理 SKU、装箱方案与箱规，让相同布局可以复用，并保留每个 SKU 的配方与数量。预留包膜、护角或支撑空间后，比较平放、侧放与竖放。逐单核对需求套数、每套件数和箱数，并对照装箱图检查尺寸、辅材与采购汇总。","delivery":"交付装箱规划文件、预组装模型及逐层演示。数字试装用于检查空间与摆放，样箱试装用于确认装入顺序、包膜后的实际尺寸与支撑效果。","documents":["多盒合箱","侧边支撑","分层示意"],"image":"rock","caption":"降低填充用量的装箱方案效果稿"},{"id":"rpg-set","kinds":["structure"],"name":"RPG 套装","title":"预组装爆炸图与套装说明","work":"将套装组件拆开表达，再用中英文标注各件的位置，让读图的人能从分解状态回到装配状态。","delivery":"交付预组装方案和中英文爆炸图。","documents":["套装结构","双语标注","爆炸图"],"image":"rpg-set-ref","caption":"套装预组装方案的中英文爆炸图"},{"id":"dino-dragons","kinds":["tray"],"name":"DinoDragons","title":"四款公仔的建模前处理","work":"以原始打印尺寸为基准简化四款公仔的网格，为后续查看外形和开展槽位规划准备较轻的模型。","delivery":"四个角色分别对应原始 STL 与减面版本。本案例展示公仔前处理环节。","documents":["四款公仔","网格简化","STL 对照"]},{"id":"human-beans","kinds":["structure","tray"],"name":"人豆合一","title":"吸塑嵌纸盒的结构复核","work":"对照物料表和既有方案，梳理筹码纸盒嵌入托盘、两堆卡牌共用取件口及顶部玩家板覆盖的关系。","delivery":"整理跨版本数量差异与建块规则，贡献环节为结构分析和工程工具案例整理。","documents":["结构复核","内嵌纸盒","案例分析"]},{"id":"three-realms","kinds":["structure"],"name":"三界咒核心骰子套装","title":"海绵切槽与独立底板的结构研究","work":"从原方案拆解图梳理贯通槽、底板和相邻槽之间的连通方式，区分泡棉切割与吸塑成型所需的几何条件。","delivery":"形成结构研究与规则记录。图中位置数可供讨论，实物尺寸和泡棉牌号仍待核对。","documents":["设计研究","泡棉刀线","底板"]},{"id":"stepped-dice","kinds":["structure"],"name":"七骰阶梯 EVA 试切研究","title":"用两层刀线对应七种骰子槽深","work":"按各骰子的物料尺寸确定台阶深度，将上、下两层切口分别画成刀线，再用装配模型核对承托位置。","delivery":"整理阶梯槽位 STEP、分层 DXF 和含骰装配研究稿，便于试切时比较各槽配合。","documents":["双层 EVA","七骰槽位","分层刀线"]},{"id":"box-opening","kinds":["structure"],"name":"天地盖与插边盒","title":"两种盒型的开合与内衬展示","work":"在统一观察角度下分别表达天地盖与连体插边盒的开盖、合盖状态，比较盒盖连接、内衬露出的位置和观感。","delivery":"制作两组开合效果图，作为结构沟通用的渲染稿。","documents":["盒型研究","连体翻盖","开合效果图"],"image":"boxforms","caption":"连体插边盒开盖时的包装展示稿","study":{"title":"两种盒盖怎样打开","states":[{"label":"开盖","views":[["lid-open","天地盖盒 · 开盖"],["hinge-open","连体插边盒 · 开盖"]]},{"label":"合盖","views":[["lid-closed","天地盖盒 · 合盖"],["hinge-closed","连体插边盒 · 合盖"]]}]}},{"id":"kugo","name":"Kugo","kinds":["structure"],"title":"从物料清单到包装占位模型","work":"将项目清单导入物料建块工作台，核对生成的配件几何，使原来的表格数据可以在三维设计中对照。","delivery":"形成导入工程和 24 项物料的几何验证 STEP。本案例记录工程前处理阶段。","documents":["物料建块","几何核对","STEP"]},{"id":"dieline","codingCase":{"headline":"让一套盒型参数同时驱动刀线和折后预览","short":"从板厚和盒型尺寸出发，输出分层 DXF 与可打印 PDF。","proof":"4 份 DXF 回读 · 均为零错误","decisions":[["我定义的规则","我把工程图上的习惯拆成程序规则：裁切、折线、出血和安全线各自分层。板厚或盒型尺寸改变时，展开图和折后预览都要跟着更新。"],["与 AI 迭代","我用这些约束指导 AI 辅助编码，再拿圆角卡牌、圆牌、二折纸和双层冲板做对照。圆弧要保留为 CAD 圆弧，带说明的纸件要能正确分页。"],["怎样验收","用 ezdxf 回读四份 DXF，检查图层和圆弧实体，审计结果均为零错误、零修复。再用 PyMuPDF 回读四份 PDF，核对页数、成品尺寸和图例。"]],"evidence":"圆角卡牌和圆牌的 DXF 分别保留 12 个、6 个原生圆弧。四份 PDF 的页数依次为 1、1、2、3。实物折叠与回弹仍需打样确认。"},"kinds":["software"],"area":"个人工程工具","name":"纸制品刀线工作台","title":"纸盒与书型产品的参数化刀线","work":"输入板厚与盒型尺寸，同步生成分层 DXF、打印用 PDF 和折后预览。刀线区分裁切、折线、出血和安全线。","delivery":"开发离线网页与 Windows 桌面版本，支持生成刀线示例和立体图。实际折叠与材料回弹需试做。","documents":["参数化模板","刀线输出","立体预览"],"image":"motion-dieline","caption":"飞机盒的展开刀线与开合预览","study":{"title":"一套天地盖的刀线输出","states":[{"label":"裱面纸刀线","views":[["dieline-sheet-1","天盖裱面纸"],["dieline-sheet-2","地盒裱面纸"]]}]},"screen":["dieline-screen","飞机盒 · 输入 180 × 120 × 45 mm，同屏核对展开刀线和开盖状态"]},{"id":"packing-planner","image":"packed","caption":"装箱场景示意 · 全明星赛组合包的装配布局","kinds":["software"],"area":"个人工程工具","name":"智能装箱规划器","title":"从 SKU 组合到装箱布局","work":"导入物料与 SKU 组合清单，比较箱型、朝向、护角和余隙填充。将选定方案保存为项目，导出三维装配供复核。","delivery":"开发装箱项目保存、方案比较与装配导出功能。桌面版、轻量版及多次迭代归入同一工具。","documents":["组合装箱","方案比较","CAD 导出"],"screen":["packing-screen","组合包试算 · 比较 4 个方案，查看方案 A 中 3 件商品和 6 件填充物的摆放"]},{"id":"cutt","image":"cutt-overlay-cover","caption":"长裙人物公仔与半透明布尔块叠放，转动放大查看裙摆和底座。","kinds":["software"],"area":"个人工程工具","name":"CUTT 公仔处理工具","title":"用半透明布尔块查看人物公仔的贴合情况","work":"将 CUTT 导出的槽位布尔块和人物公仔按原坐标叠放。转到侧面看裙摆周围的空间，再降低视角，对照底座外沿与槽位边界。","delivery":"布尔块为单个闭合实体，外廓约 30.77 × 36.62 × 25.98 mm，可在 NX 中用布尔减生成槽位。","documents":["确认人物摆位","检查布尔块轮廓","单个闭合实体","STEP 导出"],"screen":["cutt-overlay-workbench","CUTT 5.6 · 已开启「叠放公仔」，槽体透明度设为 70%。"],"study":{"title":"贴合细节","states":[{"label":"裙摆与底座","views":[["cutt-overlay-skirt","裙摆 · 对照裙褶外缘和半透明布尔块的侧壁"],["cutt-overlay-base","底座 · 从低角度查看底座外沿和布尔块下边界"]]}]},"film":"cutt-overlay-inspection"},{"id":"bom-workbench","codingCase":{"headline":"把一行配件清单变成数量准确的三维卡堆","short":"拆分整叠与余量，区分估算厚度和人工尺寸，并保留修改记录。","proof":"65 张卡片 · 30 + 30 + 5","decisions":[["我定义的规则","我先区分单件尺寸、总张数和每叠上限。65 张卡每叠最多 30 张，就应生成三叠，最后一叠只有 5 张。已有的人工尺寸优先保留。"],["与 AI 迭代","我把缺少厚度、已有实测值、人工改值后撤销等情况写成输入和预期结果，用这些样例约束 AI 辅助实现。采用估值时要留下依据，尺寸变动后要重新生成几何。"],["怎样验收","回归检查覆盖拆叠数量、估算标识、人工值保护和撤销记录。对卡牌样例逐叠比对数量，同时核对总数仍是 65。"]],"evidence":"厚度留痕测试还检查了输入变更后旧几何失效，以及异常来源记录在读取时被拒绝。历史读取器的兼容子检查因旧源码已移除而跳过。"},"kinds":["software"],"area":"个人工程工具","name":"桌游包装设计工作台","title":"把 BOM 转成可以排布的三维物料","work":"导入 BOM，把卡牌、册页和折页转为三维占位件。自动拆分整叠与余数，区分估算厚度与实测尺寸。","delivery":"开发物料导入、类别与尺寸校核、三维建块及工程保存功能，供布局和后续 CAD 核对。","documents":["BOM 导入","估算值标记","物料建块"]},{"id":"prepack-ppt","image":"prepack-packed","caption":"通用预组装演示件的盒内布局","kinds":["software"],"area":"个人工程工具","name":"预组装规划器","title":"从装配模型生成预组装说明","work":"从装配模型和物料表生成装配图、爆炸图与分步装入视图，并输出预组装 PPT。","delivery":"开发结构展示与 PPT 生成功能，沿用既定预组装模板输出方案。","documents":["三维装配","爆炸视图","PPT 生成"]},{"id":"auto-dimension","image":"annotation-vrg-factory","caption":"女孩-VRG · 内层珍珠棉的七个分区及对应高度，左为俯视图，右为轴测图","kinds":["software"],"area":"个人工程工具","name":"尺寸自动标注工具","title":"为「女孩-VRG」的内层珍珠棉标注尺寸","work":"导入女孩-VRG 的 STEP 模型，选取 370 × 325 × 44 mm 的内层珍珠棉。先用俯视图定位台阶，再沿剖切线核对各区高度。","delivery":"5 处台阶和整体外形共选取 24 项尺寸，全部标注到图纸上。工厂简图用相同的颜色标出俯视图和轴测图中对应的区域。","documents":["STEP / STL 导入","实体与剖切面选择","尺寸检查","PDF 出图"],"screen":["annotation-vrg-ui","尺寸自动标注 1.1 · 左侧选择实体与剖切方向，中间预览图纸，右侧核对 24 项候选尺寸"],"study":{"title":"内层珍珠棉图纸","states":[{"label":"工程尺寸图","views":[["annotation-vrg-engineering","女孩-VRG · 内层珍珠棉台阶定位与轴测示意"]]}]}},{"id":"workflow","kinds":["software"],"area":"个人工程工具","name":"包装工作流项目助手","title":"在同一工程中衔接四种包装工具","work":"在同一工程中衔接 BOM 建块、公仔减面、CAD 往返、装箱和预组装演示，记录各阶段文件与复核结果。","delivery":"开发分步工作流、工程登记和工具间数据传递，让后续环节能接着前一步的文件工作。","documents":["工程登记","阶段衔接","版本记录"],"image":"workflow","caption":"项目助手中的分步工作流界面"},{"id":"tray-weight","kinds":["software"],"area":"工程工具","name":"吸塑重量预估工具","title":"按材料、片厚与模型估算用料","work":"参与工具迭代，将原片厚度、成品壁厚和模型实际体积分开计算；使用者可调整材料密度和输入单位。","delivery":"项目包含本地估算程序、示例模型和使用说明。结果随模型口径与材料参数变化。","documents":["协作工具","材料密度","重量估算"]},{"id":"lp-report","kinds":["software"],"area":"生产协作","name":"LP 报表一键更新","title":"从多份记录更新登记工作簿","work":"整理粘贴文本、识别结果与 Excel 来源，按记录核对和去重。更新时保留原工作簿布局，供人工查看差异。","delivery":"开发报表更新程序，并维护批量调用脚本，支持预览识别数量和生成更新后的工作簿。","documents":["报表更新","去重核对","自动化脚本"]},{"id":"drop-list","kinds":["software"],"area":"生产协作","name":"摔盒清单打印工具","title":"从库位清单生成现场小票","work":"粘贴或导入项目、库位与备注，识别列顺序后按库区排列，保持项目与备注逐行对应。","delivery":"开发清单编辑与小票输出桌面工具，供现场按库区查阅。","documents":["Excel 导入","库位排序","小票输出"]},{"id":"project-board","kinds":["software"],"area":"生产协作","name":"项目开发进度台","title":"共享进度与离线查阅","work":"在共享页面中记录项目目标、子功能、更新历史与验收状态。离线端保留快照，便于脱离共享环境时查阅。","delivery":"建设共享网页和只读离线看板，支持项目记录同步与更新历史查看。","documents":["共享页面","进度记录","离线快照"]},{"id":"watermark","kinds":["software"],"area":"生产协作","name":"朗印图片水印工具","title":"给静态图与 GIF 添加一致的水印","work":"把项目图片与动画纳入同一套水印处理流程，在导出前预览水印和画面之间的关系。","delivery":"开发桌面图片工具，支持静态图片和 GIF 的水印处理。","documents":["图片处理","GIF","水印预览"]},{"id":"supply-journey","kinds":["software"],"area":"交互展示","name":"桌游制造之旅","title":"把包装工位做成可浏览的制造流程","work":"将桌游制造中的工位组织成网页场景，让读者沿流程访问吸塑等环节，再用供应链图查看各环节的关系。","delivery":"制作交互网页、供应链关系图和网页演示视频。","documents":["交互网页","吸塑工位","制造流程"],"image":"supply","caption":"交互网页中的吸塑工位"},{"id":"company-showcase","kinds":["software"],"area":"交互展示","name":"LongPack 双语展示页","title":"用双语页面组织公司资料","work":"整理产品和制造资料，核对公司标识与页面视觉规范，形成可切换阅读的双语展示原型。","delivery":"制作网页源文件和资料来源页，供展示与内容核对。","documents":["双语网页","资料整理","展示原型"]},{"id":"name-picker","kinds":["software"],"area":"个人应用","name":"随机点名工具","title":"自定义名单与滚动抽取","work":"按使用场景配置名单、抽取人数和滚动速度，在结果显示前提供清楚的抽取过程。","delivery":"维护点名工具的界面和交互，形成可运行版本。","documents":["名单设置","滚动抽取","桌面应用"]},{"id":"paperang","kinds":["software"],"area":"个人应用","name":"喵喵轻印 P2","title":"面向窄纸的本地图文排版","work":"把图文混排、图片、文本、文档和标签编辑整理成五个入口，在手机和电脑上先查看适配纸宽的预览。","delivery":"制作 Android 与 Windows 版本，保留本地编辑与预览。P2 实机出纸尚待验证。","documents":["移动与桌面","图文排版","打印预览"]},{"id":"local-ledger","kinds":["software"],"area":"个人应用","name":"百事记账·本地版","title":"多账本收支与离线统计","work":"在 Android 端将账户、转账、预算和日历联动，用户可以从单笔记录回到对应账本查看统计。","delivery":"制作本地应用，支持 CSV 导入导出与 JSON 备份恢复。","documents":["个人记账","多账本","本地备份"]},{"id":"qing-tiao","kinds":["software"],"area":"个人应用","name":"轻跳","title":"自定义 Android 弹窗处理规则","work":"把规则启用范围细分到单个应用，在本地界面提供配置和测试入口。","delivery":"制作原生 Android 应用、使用文档和规则测试页面。","documents":["应用级开关","自定义规则","Android"]},{"id":"link-shelf","kinds":["software"],"area":"个人应用","name":"链接集","title":"Android 媒体下载记录管理","work":"将系统分享或粘贴的链接统一接入预览页，选择所需媒体，并通过任务记录查看进度、取消或重试。","delivery":"归档 Android 源码及使用说明，作为历史版本展示。","documents":["系统分享","媒体预览","任务记录"]},{"id":"values-local","kinds":["software"],"area":"个人应用","name":"8values 中文离线版","title":"开源问卷的本地化与跨端适配","work":"基于既有开源问卷完成中文离线适配，将答题过程和结果展示打包为不同设备可使用的形式。","delivery":"整理 Windows 和 Android 版本、源码及原项目许可。此处展示中文适配与打包工作。","documents":["开源适配","本地化","离线应用"]},{"id":"baikonur","kinds":["software"],"area":"交互展示","name":"拜科努尔航天主题展","title":"在网页中浏览航天历史与三维展品","work":"把专题文字、历史资料与三维展品放入同一浏览路径，并针对桌面和移动版整理导航与布局。","delivery":"制作专题网页、展品细节页与发射模拟演示，保留相应的交互核对记录。","documents":["主题网页","三维展品","移动适配"]},{"id":"pelican","kinds":["software"],"area":"交互展示","name":"鹈鹕骑行","title":"浏览器中的角色运动小品","work":"把角色和自行车动作放入一个独立 HTML 页面，作为浏览器动画呈现的个人练习。","delivery":"交付可在浏览器中打开的动画网页。","documents":["网页动画","角色运动","个人练习"]}];
+const coverTemplates={"hosted":"<link rel=\"preload\" as=\"image\" href=\"__HERO_BG__\"/><section aria-label=\"__NAME__的交互式个人简历\" class=\"editorial-cover ed-relative ed-isolate ed-h-[100dvh] ed-w-full ed-overflow-hidden ed-font-hn ed-text-cream\"><img src=\"__HERO_BG__\" alt=\"\" class=\"ed-absolute ed-inset-0 ed-h-full ed-w-full ed-object-cover cover-ground\"/><picture class=\"rig-plate\" aria-hidden=\"true\"><source media=\"(orientation: portrait)\" srcSet=\"__RIG_TALL_PLATE__\"/><img src=\"__RIG_WIDE_PLATE__\" alt=\"\"/></picture><picture class=\"resume-film-poster\" aria-hidden=\"true\"><source media=\"(orientation: portrait)\" srcSet=\"__FILM_TALL_POSTER__\"/><img src=\"__FILM_WIDE_POSTER__\" fetchPriority=\"high\" alt=\"\"/></picture><video class=\"resume-film\" muted=\"\" playsInline=\"\" preload=\"auto\" disablePictureInPicture=\"\" aria-hidden=\"true\"></video><canvas class=\"resume-pose\" aria-hidden=\"true\"></canvas><div class=\"sunset-bounce\" aria-hidden=\"true\"></div><header class=\"sky-header\"><div class=\"orbital-mast\"><span class=\"orbital-emblem\" aria-hidden=\"true\"></span>__NAME__</div><nav class=\"sky-nav\" aria-label=\"首页主导航\"><a href=\"works/tray/marine-dice/\" class=\"orbit-work\">代表项目 · 七槽吸塑泡壳 ↗</a><a class=\"all-projects\" href=\"works/\">项目经历</a></nav></header><button class=\"tracking-toggle\" type=\"button\" aria-pressed=\"false\" hidden=\"\">锁定视角</button><button type=\"button\" class=\"horizon-gate\" aria-label=\"从地平线进入作品星球\" tabindex=\"-1\"></button><a class=\"astronaut-shot\" data-scroll-resume=\"\" href=\"#home-resume\" title=\"按住脸颊轻拖，松手回弹\" aria-keyshortcuts=\"ArrowLeft ArrowRight ArrowUp ArrowDown Space\" aria-label=\"阅读陈嘉琛的个人简历，左右方向键转头，上下方向键抬头和低头，空格轻拉脸颊\"></a><div class=\"orbit-heading\"><p>桌游包装设计 · 独立工具开发</p><h1 class=\"portrait-name\"><span lang=\"en\">JIACHEN</span><span class=\"cover-readable-title\">__NAME__的交互式个人简历</span></h1><p class=\"orbit-subtitle\">陈嘉琛的交互式个人简历</p></div><a class=\"resume-scroll\" href=\"#home-resume\" data-scroll-resume=\"\">向下浏览履历 <span aria-hidden=\"true\">↓</span></a><button class=\"planet-gate\" type=\"button\" aria-haspopup=\"dialog\" aria-controls=\"planet-dialog\" hidden=\"\"><canvas aria-hidden=\"true\"></canvas><span><i class=\"planet-verb\">探索</i>我的星球 <b aria-hidden=\"true\">↗</b></span></button><dialog class=\"planet-dialog\" id=\"planet-dialog\" aria-label=\"嘉琛的小星球\"><header><div class=\"world-brand\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-orbit\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><circle cx=\"19\" cy=\"5\" r=\"2\"></circle><circle cx=\"5\" cy=\"19\" r=\"2\"></circle><path d=\"M10.4 21.9a10 10 0 0 0 9.941-15.416\"></path><path d=\"M13.5 2.1a10 10 0 0 0-9.841 15.416\"></path></svg><div><strong>陈嘉琛</strong><p data-sky-time=\"\" title=\"上海上空的恒星位置，每分钟更新\">上海天顶</p></div></div><button type=\"button\" class=\"planet-directory\" aria-expanded=\"false\" aria-controls=\"planet-index\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map\" aria-hidden=\"true\"><path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"></path><path d=\"M15 5.764v15\"></path><path d=\"M9 3.236v15\"></path></svg>地标目录</button><button type=\"button\" data-planet-close=\"\" aria-label=\"关闭个人星球\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></header><section class=\"planet-intro\" aria-labelledby=\"planet-title\"><h2 id=\"planet-title\">嘉琛的<em>小星球<svg viewBox=\"0 0 300 40\" aria-hidden=\"true\"><path d=\"M6 32Q126 0 288 15Q263 14 218 25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\"></path></svg></em></h2><p>四间工作坊，五处兴趣地标。<br/>从包装设计出发，逛逛我的日常。</p><button type=\"button\" data-explore=\"\">开始漫游<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></button></section><span class=\"planet-progress\" role=\"status\" hidden=\"\"></span><div class=\"planet-layout\"><div class=\"planet-stage\"><div class=\"planet-viewport\"><canvas aria-label=\"可旋转的个人星球，使用左右方向键选择工作坊和兴趣地标\" tabindex=\"0\"></canvas></div><div class=\"planet-controls\"><button type=\"button\" data-camera=\"out\" aria-label=\"缩小星球\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-minus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path></svg></button><button type=\"button\" data-camera=\"reset\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-scan\" aria-hidden=\"true\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"></path><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"></path><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"></path><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"></path></svg>全景</button><button type=\"button\" data-camera=\"in\" aria-label=\"放大星球\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button><button type=\"button\" data-camera=\"spin\" aria-pressed=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-rotate3d\" aria-hidden=\"true\"><path d=\"M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2\"></path><path d=\"m15.194 13.707 3.814 1.86-1.86 3.814\"></path><path d=\"M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4\"></path></svg>自转</button></div><p>拖动旋转 · 滚轮或双指缩放 · 点击地面行走</p><dialog class=\"arrival-card\" hidden=\"\" aria-labelledby=\"arrival-title\"><button type=\"button\" aria-label=\"收起项目卡片\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button><img alt=\"\"/><div><small data-stop-title=\"\"></small><h3 id=\"arrival-title\"></h3><p data-interest-summary=\"\" hidden=\"\"></p><a>打开项目经历 ↗</a><button type=\"button\" class=\"album-open\" data-album=\"\" hidden=\"\">打开相册</button></div></dialog></div><div class=\"planet-index\" id=\"planet-index\"><div class=\"planet-categories\" role=\"group\" aria-label=\"地标分类\"><button type=\"button\" data-planet-group=\"0\" aria-pressed=\"true\">工作坊</button><button type=\"button\" data-planet-group=\"1\" aria-pressed=\"false\">兴趣地标</button></div><button type=\"button\" data-station=\"0\" data-href=\"works/structure/\" aria-pressed=\"true\"><span aria-hidden=\"true\">01</span>包装结构工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-station=\"1\" data-href=\"works/tray/\" aria-pressed=\"false\"><span aria-hidden=\"true\">02</span>吸塑内衬工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-station=\"2\" data-href=\"works/carton/\" aria-pressed=\"false\"><span aria-hidden=\"true\">03</span>装箱规划工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-station=\"3\" data-href=\"works/software/\" aria-pressed=\"false\"><span aria-hidden=\"true\">04</span>软件开发工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"4\" aria-pressed=\"false\" hidden=\"\"><span>骑</span>山路骑行驿站<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"5\" aria-pressed=\"false\" hidden=\"\"><span>摄</span>双反照相馆<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"6\" aria-pressed=\"false\" hidden=\"\"><span>航</span>航拍起降坪<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"7\" aria-pressed=\"false\" hidden=\"\"><span>营</span>Airsoft 活动营地<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"8\" aria-pressed=\"false\" hidden=\"\"><span>旅</span>旅行足迹馆<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><div class=\"planet-info\" aria-live=\"polite\"><p data-station-note=\"\"></p><a class=\"planet-example\" data-station-case=\"\" href=\"works/structure/\"></a><a data-station-link=\"\" href=\"works/structure/\">查看包装结构作品 →</a><button type=\"button\" class=\"album-open\" data-album=\"\" hidden=\"\">打开相册</button></div></div></div></dialog><details class=\"cover-menu\"><summary aria-label=\"简历导航菜单\"><svg class=\"menu-lines\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <g> <line x1=\"2.75\" y1=\"3.75\" x2=\"13.25\" y2=\"3.75\"></line> <line x1=\"2.75\" y1=\"8\" x2=\"13.25\" y2=\"8\"></line> <line x1=\"2.75\" y1=\"12.25\" x2=\"13.25\" y2=\"12.25\"></line> </g> </svg><svg class=\"menu-x\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <g> <line x1=\"3.75\" y1=\"3.75\" x2=\"12.25\" y2=\"12.25\"></line> <line x1=\"12.25\" y1=\"3.75\" x2=\"3.75\" y2=\"12.25\"></line> </g> </svg></summary><div class=\"cover-veil\" aria-hidden=\"true\"></div><div class=\"cover-panel\"><p>个人简历</p><a class=\"contact-mail\" href=\"mailto:1507948184@qq.com\">邮件联系陈嘉琛 ↗</a><nav class=\"drawer-primary\" aria-label=\"简历导航\"><a href=\"about/\" style=\"animation-delay:300ms\">个人履历</a><a href=\"works/\" style=\"animation-delay:380ms\">项目经历</a><button type=\"button\" data-print=\"\" style=\"animation-delay:1160ms\">打印简历</button></nav><p>作品分类</p><nav class=\"drawer-areas\" aria-label=\"作品分类\"><a href=\"works/structure/\" style=\"animation-delay:470ms\">包装结构</a><a href=\"works/tray/\" style=\"animation-delay:550ms\">吸塑内衬</a><a href=\"works/carton/\" style=\"animation-delay:630ms\">装箱规划</a><a href=\"works/software/\" style=\"animation-delay:710ms\">软件开发</a></nav></div></details></section>","offline":"<link rel=\"preload\" as=\"image\" href=\"__HERO_BG__\"/><section aria-label=\"__NAME__的交互式个人简历\" class=\"editorial-cover ed-relative ed-isolate ed-h-[100dvh] ed-w-full ed-overflow-hidden ed-font-hn ed-text-cream\"><img src=\"__HERO_BG__\" alt=\"\" class=\"ed-absolute ed-inset-0 ed-h-full ed-w-full ed-object-cover cover-ground\"/><picture class=\"rig-plate\" aria-hidden=\"true\"><source media=\"(orientation: portrait)\" srcSet=\"__RIG_TALL_PLATE__\"/><img src=\"__RIG_WIDE_PLATE__\" alt=\"\"/></picture><picture class=\"resume-film-poster\" aria-hidden=\"true\"><source media=\"(orientation: portrait)\" srcSet=\"__FILM_TALL_POSTER__\"/><img src=\"__FILM_WIDE_POSTER__\" fetchPriority=\"high\" alt=\"\"/></picture><video class=\"resume-film\" muted=\"\" playsInline=\"\" preload=\"auto\" disablePictureInPicture=\"\" aria-hidden=\"true\"></video><canvas class=\"resume-pose\" aria-hidden=\"true\"></canvas><div class=\"sunset-bounce\" aria-hidden=\"true\"></div><header class=\"sky-header\"><div class=\"orbital-mast\"><span class=\"orbital-emblem\" aria-hidden=\"true\"></span>__NAME__</div><nav class=\"sky-nav\" aria-label=\"首页主导航\"><a href=\"#/works/tray/marine-dice/\" class=\"orbit-work\">代表项目 · 七槽吸塑泡壳 ↗</a><a class=\"all-projects\" href=\"#/works/\">项目经历</a></nav></header><button class=\"tracking-toggle\" type=\"button\" aria-pressed=\"false\" hidden=\"\">锁定视角</button><button type=\"button\" class=\"horizon-gate\" aria-label=\"从地平线进入作品星球\" tabindex=\"-1\"></button><a class=\"astronaut-shot\" data-scroll-resume=\"\" href=\"#/about/\" title=\"按住脸颊轻拖，松手回弹\" aria-keyshortcuts=\"ArrowLeft ArrowRight ArrowUp ArrowDown Space\" aria-label=\"阅读陈嘉琛的个人简历，左右方向键转头，上下方向键抬头和低头，空格轻拉脸颊\"></a><div class=\"orbit-heading\"><p>桌游包装设计 · 独立工具开发</p><h1 class=\"portrait-name\"><span lang=\"en\">JIACHEN</span><span class=\"cover-readable-title\">__NAME__的交互式个人简历</span></h1><p class=\"orbit-subtitle\">陈嘉琛的交互式个人简历</p></div><a class=\"resume-scroll\" href=\"#/about/\" data-scroll-resume=\"\">向下浏览履历 <span aria-hidden=\"true\">↓</span></a><button class=\"planet-gate\" type=\"button\" aria-haspopup=\"dialog\" aria-controls=\"planet-dialog\" hidden=\"\"><canvas aria-hidden=\"true\"></canvas><span><i class=\"planet-verb\">探索</i>我的星球 <b aria-hidden=\"true\">↗</b></span></button><dialog class=\"planet-dialog\" id=\"planet-dialog\" aria-label=\"嘉琛的小星球\"><header><div class=\"world-brand\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-orbit\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><circle cx=\"19\" cy=\"5\" r=\"2\"></circle><circle cx=\"5\" cy=\"19\" r=\"2\"></circle><path d=\"M10.4 21.9a10 10 0 0 0 9.941-15.416\"></path><path d=\"M13.5 2.1a10 10 0 0 0-9.841 15.416\"></path></svg><div><strong>陈嘉琛</strong><p data-sky-time=\"\" title=\"上海上空的恒星位置，每分钟更新\">上海天顶</p></div></div><button type=\"button\" class=\"planet-directory\" aria-expanded=\"false\" aria-controls=\"planet-index\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map\" aria-hidden=\"true\"><path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"></path><path d=\"M15 5.764v15\"></path><path d=\"M9 3.236v15\"></path></svg>地标目录</button><button type=\"button\" data-planet-close=\"\" aria-label=\"关闭个人星球\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></header><section class=\"planet-intro\" aria-labelledby=\"planet-title\"><h2 id=\"planet-title\">嘉琛的<em>小星球<svg viewBox=\"0 0 300 40\" aria-hidden=\"true\"><path d=\"M6 32Q126 0 288 15Q263 14 218 25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\"></path></svg></em></h2><p>四间工作坊，五处兴趣地标。<br/>从包装设计出发，逛逛我的日常。</p><button type=\"button\" data-explore=\"\">开始漫游<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></button></section><span class=\"planet-progress\" role=\"status\" hidden=\"\"></span><div class=\"planet-layout\"><div class=\"planet-stage\"><div class=\"planet-viewport\"><canvas aria-label=\"可旋转的个人星球，使用左右方向键选择工作坊和兴趣地标\" tabindex=\"0\"></canvas></div><div class=\"planet-controls\"><button type=\"button\" data-camera=\"out\" aria-label=\"缩小星球\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-minus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path></svg></button><button type=\"button\" data-camera=\"reset\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-scan\" aria-hidden=\"true\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"></path><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"></path><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"></path><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"></path></svg>全景</button><button type=\"button\" data-camera=\"in\" aria-label=\"放大星球\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button><button type=\"button\" data-camera=\"spin\" aria-pressed=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-rotate3d\" aria-hidden=\"true\"><path d=\"M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2\"></path><path d=\"m15.194 13.707 3.814 1.86-1.86 3.814\"></path><path d=\"M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4\"></path></svg>自转</button></div><p>拖动旋转 · 滚轮或双指缩放 · 点击地面行走</p><dialog class=\"arrival-card\" hidden=\"\" aria-labelledby=\"arrival-title\"><button type=\"button\" aria-label=\"收起项目卡片\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button><img alt=\"\"/><div><small data-stop-title=\"\"></small><h3 id=\"arrival-title\"></h3><p data-interest-summary=\"\" hidden=\"\"></p><a>打开项目经历 ↗</a><button type=\"button\" class=\"album-open\" data-album=\"\" hidden=\"\">打开相册</button></div></dialog></div><div class=\"planet-index\" id=\"planet-index\"><div class=\"planet-categories\" role=\"group\" aria-label=\"地标分类\"><button type=\"button\" data-planet-group=\"0\" aria-pressed=\"true\">工作坊</button><button type=\"button\" data-planet-group=\"1\" aria-pressed=\"false\">兴趣地标</button></div><button type=\"button\" data-station=\"0\" data-href=\"#/works/structure/\" aria-pressed=\"true\"><span aria-hidden=\"true\">01</span>包装结构工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-station=\"1\" data-href=\"#/works/tray/\" aria-pressed=\"false\"><span aria-hidden=\"true\">02</span>吸塑内衬工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-station=\"2\" data-href=\"#/works/carton/\" aria-pressed=\"false\"><span aria-hidden=\"true\">03</span>装箱规划工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-station=\"3\" data-href=\"#/works/software/\" aria-pressed=\"false\"><span aria-hidden=\"true\">04</span>软件开发工作坊<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"4\" aria-pressed=\"false\" hidden=\"\"><span>骑</span>山路骑行驿站<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"5\" aria-pressed=\"false\" hidden=\"\"><span>摄</span>双反照相馆<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"6\" aria-pressed=\"false\" hidden=\"\"><span>航</span>航拍起降坪<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"7\" aria-pressed=\"false\" hidden=\"\"><span>营</span>Airsoft 活动营地<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><button type=\"button\" data-hobby-stop=\"8\" aria-pressed=\"false\" hidden=\"\"><span>旅</span>旅行足迹馆<b aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></b></button><div class=\"planet-info\" aria-live=\"polite\"><p data-station-note=\"\"></p><a class=\"planet-example\" data-station-case=\"\" href=\"#/works/structure/\"></a><a data-station-link=\"\" href=\"#/works/structure/\">查看包装结构作品 →</a><button type=\"button\" class=\"album-open\" data-album=\"\" hidden=\"\">打开相册</button></div></div></div></dialog><details class=\"cover-menu\"><summary aria-label=\"简历导航菜单\"><svg class=\"menu-lines\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <g> <line x1=\"2.75\" y1=\"3.75\" x2=\"13.25\" y2=\"3.75\"></line> <line x1=\"2.75\" y1=\"8\" x2=\"13.25\" y2=\"8\"></line> <line x1=\"2.75\" y1=\"12.25\" x2=\"13.25\" y2=\"12.25\"></line> </g> </svg><svg class=\"menu-x\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <g> <line x1=\"3.75\" y1=\"3.75\" x2=\"12.25\" y2=\"12.25\"></line> <line x1=\"12.25\" y1=\"3.75\" x2=\"3.75\" y2=\"12.25\"></line> </g> </svg></summary><div class=\"cover-veil\" aria-hidden=\"true\"></div><div class=\"cover-panel\"><p>个人简历</p><a class=\"contact-mail\" href=\"mailto:1507948184@qq.com\">邮件联系陈嘉琛 ↗</a><nav class=\"drawer-primary\" aria-label=\"简历导航\"><a href=\"#/about/\" style=\"animation-delay:300ms\">个人履历</a><a href=\"#/works/\" style=\"animation-delay:380ms\">项目经历</a><button type=\"button\" data-print=\"\" style=\"animation-delay:1160ms\">打印简历</button></nav><p>作品分类</p><nav class=\"drawer-areas\" aria-label=\"作品分类\"><a href=\"#/works/structure/\" style=\"animation-delay:470ms\">包装结构</a><a href=\"#/works/tray/\" style=\"animation-delay:550ms\">吸塑内衬</a><a href=\"#/works/carton/\" style=\"animation-delay:630ms\">装箱规划</a><a href=\"#/works/software/\" style=\"animation-delay:710ms\">软件开发</a></nav></div></details></section>"};
+const catalog=[{"id":"longpack-anniversary-badges","kinds":["commemorative"],"name":"LongPack 周年纪念奖章","title":"1、3、5、10 周年系列 · 设计比赛一等奖","work":"为 LongPack 设计四款周年纪念奖章。系列沿用桌游人形棋子的轮廓，用罗马数字卡牌和多面骰标识周年，再用棋子、骑士头盔、玫瑰、王冠与权杖区分各款。","delivery":"该系列获 LongPack 周年徽章设计比赛一等奖，并入选官方周年徽章方案。","documents":["四款共用人形棋子轮廓、品牌字标和周年铭牌","蓝银、铜紫、银灰、金蓝四组配色对应不同周年"],"image":"longpack-anniversary-10","gallery":[["longpack-anniversary-1","1 周年 · 棋子"],["longpack-anniversary-3","3 周年 · 骑士"],["longpack-anniversary-5","5 周年 · 皇冠与玫瑰"],["longpack-anniversary-10","10 周年 · 王冠与权杖"]]},{"id":"sovereign-chess","kinds":["tray","structure"],"name":"诸侯棋","title":"140 枚棋子的分区与承托","work":"把棋子按种类分区，对照满载和空托两种状态检查摆放。铜模和铝模方案分别保留，便于讨论筋宽、盘高和每格的取件空间。","delivery":"以托盘 STEP、带棋子装配和两版预组装说明记录模具方案。","documents":["满载与空托对照","铜模与铝模","预组装说明"],"image":"chess","caption":"铜模方案中的 140 枚棋子及对应空托"},{"id":"crazy-drive","kinds":["structure"],"name":"奇特驾驶","title":"五格内衬的木人仓重排","work":"主游戏的 32 个木人占用了原木人仓的大部分空间。沿用五格，把木人分两层试排，再按卡片、车辆和骰子的尺寸调整其余四仓。","delivery":"交付尺寸核查和内衬修改建议。袋装后的叠高、隔墙占位与实际折工需要配合实物确认。","documents":["五仓平面布局","木人分层","内衬修改建议"]},{"id":"mecha-godzilla","kinds":["tray","structure"],"name":"机械哥斯拉","title":"绕开背鳍和尾尖的对半泡壳","work":"将公仔上下两面的轮廓分别做成壳体。背鳍和尾叉留出避空区，再用相互独立的底座托与小腿托承接重量。","delivery":"整理上下 PET 壳、四块珍珠棉及总装模型，提供试样说明。成型与运输表现待实样验证。","documents":["对半泡壳","局部避空","EPE 承托"],"image":"mecha","caption":"公仔原姿态与对半泡壳的数字试装"},{"id":"dice-set","kinds":["structure"],"name":"加大骰子套装","title":"双槽珍珠棉和 3 mm 底垫","work":"按两颗正十二面体骰子的平面投影确定十边形槽孔。分别控制槽间棉壁及距四边的余量，并把贯通切孔与底垫分件表达。","delivery":"在加工图中标明底厚 3 mm、两槽深度与中心距，附配套三维模型，供打样核对。","documents":["EPE 加工图","双槽轮廓","3 mm 底垫"],"image":"foam","caption":"双槽布局推敲稿，展示孔间和边缘留量"},{"id":"zombie-horde","kinds":["tray"],"name":"僵尸部落","title":"多款公仔的跟形槽与加强筋","work":"同一系列的公仔轮廓不同，按款分别布置托盘。007 款核对四周筋宽与留边。010 款按公仔外形布置独立槽位，在既定布局内微调局部位置。","delivery":"保留各款设计模型和 007 修订交接视图，便于按款核对空托、装料和盖合关系。","documents":["系列托盘","筋宽与留边","分款模型"],"image":"zombie","caption":"007 款托盘与盖件的分离视图"},{"id":"suriya","kinds":["tray","carton"],"name":"神之苏利耶","title":"主游戏、扩展包与公仔装配","work":"将主游戏和扩展包分开整理吸塑设计，依据各自的公仔与配件核对槽位，另行编排公仔装配说明。","delivery":"主游戏 V5 与扩展包 V3 分别有设计模型，另有预组装方案和公仔装配说明。","documents":["主游戏与扩展包","跟形公仔","装配说明"],"image":"suriya-art","caption":"装配说明中的公仔分槽排布"},{"id":"besties","kinds":["tray","structure"],"name":"闺蜜局","title":"三组卡牌的槽深与取件","work":"按卡牌分组区分深槽和浅槽，再检查说明书能否覆盖托盘、卡堆上方能否合盖。调整盒高时一并复核拔模对槽底的影响。","delivery":"形成物料建块、铜模与铝模方案和布局审核记录。卡堆实厚及闭盒余量留待试装。","documents":["三槽布局","卡堆叠高","铜模与铝模"],"image":"besties","caption":"铜模方案的三槽布局评审模型"},{"id":"the-gayme","kinds":["tray"],"name":"THE GAYME","title":"窄盒内的卡牌托盘","work":"从盒外尺寸推算托盘可占空间，再核对卡堆方向、有效槽深与取指位置。将铜模和铝模做成可分别评审的方案。","delivery":"交付托盘 STEP、布局图和双方案视图，记录卡堆实测与合盖复核条件。","documents":["卡牌托盘","双模具方案","包装审核"],"image":"gayme","caption":"铝模直壁研究稿"},{"id":"soul-song","kinds":["tray","structure"],"name":"灵魂之歌","title":"卡槽、骰子与上层棋盘的叠放","work":"卡槽既要容下整叠卡牌，又要给上方棋盘留出空间。以原始设计模型为基准核对槽底与总高，并检查袋装骰子的占位。","delivery":"交付吸塑设计说明、槽位修订模型及按比例的预组装演示。","documents":["原模型高度核对","卡槽净深","分层装配"],"image":"soul","caption":"卡槽净深 30 mm 时的中间评审稿"},{"id":"lfg","kinds":["tray"],"name":"LFG","title":"多公仔上下托与槽位定位","work":"在盒高限定下安排上下两托，分别处理公仔朝向和下托可见区域，再对单个公仔槽做局部修复。","delivery":"整理上下托装料模型、全槽位尺寸定位图和局部修复前后的核验资料。","documents":["上下托","79 mm 盒高方案","槽位定位图"],"image":"lfg-ref","caption":"第 13 个公仔槽位的修复预览"},{"id":"archaeology","kinds":["tray"],"name":"考古寻宝","title":"局部抬高槽底，保留侧向限位","work":"针对设计图上的 B 处单独抬底，同时保留侧面限位。分开查看原槽与修订后的剖面，确认修改范围。","delivery":"交付修订说明、吸塑模型与交互拆解稿，供评审时定位改动。","documents":["局部抬底","限位保留","拆解视图"],"image":"archaeology-ref","caption":"B 处抬底前后的对照示意"},{"id":"family-photos","kinds":["tray","structure"],"name":"新家庭囧照","title":"卡堆、相册和小配件的分层收纳","work":"底层把 120 张卡分成两堆，让铅笔与沙漏横放。胶头本、相册和单页逐层覆盖，按实际取用顺序核对遮挡。","delivery":"以单盒内部结构图、吸塑设计说明和物料清单对照层叠关系。","documents":["单盒布局","上下覆盖","吸塑规划"]},{"id":"monster-duel","kinds":["tray"],"name":"怪兽对决","title":"A 包吸塑结构","work":"按 A 包单独维护吸塑设计，避免将其他组合的槽位和尺寸混入同一设计档。","delivery":"档案收录 A 包第 4 版吸塑设计原模型。","documents":["A 包","吸塑设计","三维原模型"]},{"id":"wheel-of-time","kinds":["tray"],"name":"时光之轮","title":"公仔托盘与包装拆解","work":"把公仔模型、吸塑模型和拆解展示结合起来，让装配关系可以从不同角度查看。","delivery":"整理公仔与托盘的设计文件、交换模型及拆解动画。","documents":["公仔处理","吸塑装配","拆解演示"]},{"id":"shiroda","kinds":["tray"],"name":"希罗达","title":"飞船模型简化与托盘","work":"先简化飞船网格，保留需要承托的外轮廓，再将模型用于吸塑托盘设计。","delivery":"归档飞船减面后的托盘 STEP。","documents":["飞船公仔","模型减面","托盘 STEP"]},{"id":"shark-robot","kinds":["tray"],"name":"鲨鱼机器周边公仔","title":"多角色独立槽位","work":"按照各角色的姿态处理公仔网格，再分别建立跟形槽，保留角色与所属槽位的对应关系。","delivery":"多个角色分别交付减面模型与吸塑槽位 STEP，便于单独核对。","documents":["多角色","网格处理","独立跟形槽"]},{"id":"crinos","kinds":["tray"],"name":"王者归来公仔","title":"铜阴模试样与片厚补偿","work":"区分依据公仔轮廓得到的名义阴模和加入片厚补偿的成型面，单独保存两套模型供打样比较。","delivery":"形成名义阴模、PS 片材补偿 STEP 和配合预览。回弹和成型后的实际贴合度需要打样。","documents":["铜阴模","PS 补偿","数字试样"],"image":"crinos","caption":"阴模腔体和公仔配合预览"},{"id":"temple-brawl","kinds":["tray"],"name":"神殿大乱斗","title":"六个公仔的尺寸复核","work":"以既有图片与旧尺寸作对照，逐个复核公仔体量并估算包装占位，标出需要以后续实际模型确认的尺寸。","delivery":"交付六公仔尺寸对比与包装预估，并整理吸塑交换模型。","documents":["六公仔","尺寸复核","吸塑模型"]},{"id":"party-people","kinds":["tray"],"name":"派对人士","title":"笔、卡片和书写板的分区复核","work":"将物料清单与原吸塑图逐项对应，区分笔仓、卡仓和书写板区域，记录笔数量口径和板件堆高待核对项。","delivery":"整理建块与分区核对资料，作为包装设计工作台处理类似清单的案例。","documents":["物料复核","托盘分区","建块案例"]},{"id":"detective-files","kinds":["tray"],"name":"推理事件簿","title":"扩展内容的吸塑方案整理","work":"对照多个扩展的三维资料和吸塑设计稿，整理不同内容对应的收纳方案供项目评审。","delivery":"档案含吸塑设计说明和扩展模型，展示范围为方案整理与核对。","documents":["吸塑设计说明","扩展模型","方案核对"],"image":"detective-files-art","caption":"扩展内容的分层装配示意"},{"id":"final-girl","kinds":["structure","tray"],"name":"最后的女孩（Final Girl）","title":"基础版吸塑与 VRG 珍珠棉","work":"基础版根据照片重建托盘并记录暂定尺寸。VRG 包装另有内层珍珠棉和单独盒底款，两种材料分别表达。","delivery":"整理基础版托盘与暂定盖件模型、珍珠棉工程图和单独盒底加工图。","documents":["照片逆向","珍珠棉","盒底加工图"],"image":"finalgirl","caption":"基础版托盘的照片逆向建模稿"},{"id":"divine-comedy","kinds":["structure"],"name":"神曲","title":"珍珠棉内衬的三维与加工表达","work":"用立体模型表达珍珠棉的外形和位置，再以二维图传递加工尺寸。","delivery":"交付珍珠棉 STEP 和对应的尺寸图。","documents":["EPE 内衬","交换模型","尺寸图"]},{"id":"sigmar","kinds":["structure"],"name":"西格玛时代高端游戏骰子","title":"骰子 EVA 内衬设计","work":"围绕套装骰子的独立收纳，设计 EVA 内衬，并以可编辑三维模型保留槽位布局。","delivery":"个人设计档案中保留了这款套装的 EVA 内衬原模型。","documents":["EVA","骰组","内衬原模型"]},{"id":"dinosaur-digs","kinds":["structure"],"name":"霸王龙时代","title":"六个信封的配件分装图","work":"把需要分开包装的配件按六个信封呈现，使装配人员能按信封识别零件和分组。","delivery":"整理六信封分装图样，并与木制配件参考资料对应。","documents":["分袋分组","六信封","分装图样"]},{"id":"illusion","kinds":["structure","carton"],"name":"幻想性错觉","title":"珍珠棉填充与预组装","work":"把珍珠棉填充位置与整套预组装顺序放在同一方案中，整理各件的预估重量。","delivery":"预组装说明和填充图用于讨论包装材料及其位置，重量采用方案预估值。","documents":["填充结构","预估重量","预组装说明"],"image":"illusion-art","caption":"预组装说明中的盒件与填充布局"},{"id":"iron-heart","kinds":["structure","carton"],"name":"钢铁之心","title":"回型瓦楞护件与外箱","work":"根据盒体摆放位置分开设计回型瓦楞件，将折叠后的支撑尺寸对应到展开刀线。","delivery":"整理四种回型瓦楞刀线、外箱预组装 STEP 及层叠尺寸记录。","documents":["回型瓦楞","护件刀线","整箱预组装"],"image":"iron-heart-art","caption":"游戏盒与两侧瓦楞护件的分解视图"},{"id":"galactic-cruise","kinds":["structure","carton"],"name":"银河巡航","title":"瓦楞与珍珠棉的配合","work":"把瓦楞构件和珍珠棉放入同一预组装关系中，再为珍珠棉单独标注尺寸，方便制作时核对。","delivery":"交付预组装模型、独立珍珠棉模型与尺寸刀线图。","documents":["瓦楞件","珍珠棉","预组装模型"]},{"id":"legendary-heroes","kinds":["structure","carton"],"name":"传奇英雄","title":"PU 泡棉与 EPE 包装比较","work":"按同一套产品分别整理 PU 泡棉包装和 EPE 预组装，结合尺寸与重量核算比较两种材料的布置。","delivery":"交付两套方案说明、EPE 模型包和包装尺寸重量核算表。","documents":["PU 泡棉","EPE","包装核算"]},{"id":"thermal-creations","kinds":["structure"],"name":"热力创想","title":"木盒改高后的瓦楞盒联动调整","work":"木盒高度调整为 60 mm 后，复核其外层两款瓦楞盒的尺寸，并把变更同步到物料清单。","delivery":"两款瓦楞盒的方案尺寸更新为 325 × 336 × 68 mm。高度余量为推算值，珍珠棉高度需进一步确认。","documents":["木盒高度","瓦楞盒尺寸","BOM 更新"]},{"id":"azura-mist","kinds":["structure"],"name":"阿祖拉的迷雾","title":"卡牌收纳盒与分隔卡","work":"通过空盒与装卡状态讨论盒内分隔、卡叠定位和识别标签的位置，绘制浅色收纳盒的组合效果。","delivery":"整理收纳盒展示稿与规格说明。图示是方案阶段的表达，尺寸与成品效果有待校正。","documents":["卡牌收纳","分隔卡","结构效果稿"],"image":"azura","caption":"卡牌收纳盒组合效果草稿"},{"id":"humblewood","kinds":["structure","carton"],"name":"汉堡伍德·天幕之外","title":"从配件展开尺寸到预包装","work":"整理展开与压平两种尺寸口径，更新老虎配件占位，再比较预包装候选布局。","delivery":"输出修订清单、装配建块文件和预组装规划说明。","documents":["展开与压平","装配建块","预包装布局"]},{"id":"orient-express","kinds":["carton","structure"],"name":"东方快车","title":"多种预组装组合的护角布置","work":"按组装表拆分 1 至 16 号预组装方案，把护角与产品在同一模型中定位，便于逐组核对。","delivery":"整理带护角的装配 STEP 与预组装说明。","documents":["16 项预组装","护角装配","方案说明"],"image":"orient-express-art","caption":"两种带护角的装箱组合"},{"id":"shadow-sea","kinds":["carton"],"name":"暗影之海","title":"分发组合的逐箱布局","work":"按发货组合分别规划产品朝向和箱内布置，比较不同组合如何占用外箱空间。","delivery":"交付各组合的可编辑装箱项目、整箱总览与包材清单。","documents":["组合布局","包材清单","可编辑装箱项目"],"image":"shadow","caption":"四种组合的平面布局与三维装箱图"},{"id":"dragon-odyssey","kinds":["carton"],"name":"龙王奥德赛","title":"三套组合的预组装","work":"把不同产品组合分别建成装配，用编号维持组合、SKU 明细和三维文件之间的对应关系。","delivery":"交付三份组合装配 STEP，配合 SKU 尺寸及重量清单核对。","documents":["三套组合","SKU 对照","装配 STEP"]},{"id":"phantom-era","kinds":["carton"],"name":"幻影时代","title":"翻单预组装方案","work":"以本次翻单资料对照预组装布局，把方案中的盒件位置整理成可复核的三维装配。","delivery":"归档预组装 STEP 与修订后的预组装说明。","documents":["翻单项目","整箱布置","预组装说明"],"image":"phantom-era-art","caption":"预组装说明中的整箱布局"},{"id":"phantom-epoch","kinds":["carton"],"name":"幻影纪元冒险","title":"英文预组装与装配表达","work":"将装配模型转为英文预组装资料，通过视图说明产品的摆放和相对位置。","delivery":"保留项目 STEP、英文预组装演示和对应版本的物料资料。","documents":["英文说明","三维装配","版本对照"],"image":"phantom-epoch-art","caption":"同一组合的装配与分解状态"},{"id":"dungeon-dice","kinds":["carton"],"name":"骰闯地牢","title":"预组装和重量复核","work":"将预组装模型与重量资料配套整理，在评审时同时查看摆放关系和重量口径。","delivery":"归档预组装说明、交换模型与重量核对资料。","documents":["装配模型","预组装","重量核对"],"image":"dungeon-dice-art","caption":"主要盒件与外侧防护件的装配关系"},{"id":"bluff-master","kinds":["carton","structure"],"name":"吹牛大师","title":"三合一基础版与豪华版","work":"对照同一产品的基础版和豪华版，把两种套装的组装规划分开呈现，便于评审时切换版本。","delivery":"档案收录三合一基础版和豪华版各自的组装规划演示。","documents":["三合一套装","基础版与豪华版","装配规划"],"image":"bluff-master-art","caption":"三合一豪华版的抽屉与分层组件"},{"id":"stone-legend","kinds":["carton","structure"],"name":"顽石传奇","title":"双扩展包预组装与装箱布局","work":"梳理各品项的套装配方与订单需求，分开管理 SKU、装箱方案与箱规，让相同布局可以复用，并保留每个 SKU 的配方与数量。预留包膜、护角或支撑空间后，比较平放、侧放与竖放。逐单核对需求套数、每套件数和箱数，并对照装箱图检查尺寸、辅材与采购汇总。","delivery":"交付装箱规划文件、预组装模型及逐层演示。数字试装用于检查空间与摆放，样箱试装用于确认装入顺序、包膜后的实际尺寸与支撑效果。","documents":["多盒合箱","侧边支撑","分层示意"],"image":"rock","caption":"降低填充用量的装箱方案效果稿"},{"id":"rpg-set","kinds":["structure"],"name":"RPG 套装","title":"预组装爆炸图与套装说明","work":"将套装组件拆开表达，再用中英文标注各件的位置，让读图的人能从分解状态回到装配状态。","delivery":"交付预组装方案和中英文爆炸图。","documents":["套装结构","双语标注","爆炸图"],"image":"rpg-set-ref","caption":"套装预组装方案的中英文爆炸图"},{"id":"dino-dragons","kinds":["tray"],"name":"DinoDragons","title":"四款公仔的建模前处理","work":"以原始打印尺寸为基准简化四款公仔的网格，为后续查看外形和开展槽位规划准备较轻的模型。","delivery":"四个角色分别对应原始 STL 与减面版本。本案例展示公仔前处理环节。","documents":["四款公仔","网格简化","STL 对照"]},{"id":"human-beans","kinds":["structure","tray"],"name":"人豆合一","title":"吸塑嵌纸盒的结构复核","work":"对照物料表和既有方案，梳理筹码纸盒嵌入托盘、两堆卡牌共用取件口及顶部玩家板覆盖的关系。","delivery":"整理跨版本数量差异与建块规则，贡献环节为结构分析和工程工具案例整理。","documents":["结构复核","内嵌纸盒","案例分析"]},{"id":"three-realms","kinds":["structure"],"name":"三界咒核心骰子套装","title":"海绵切槽与独立底板的结构研究","work":"从原方案拆解图梳理贯通槽、底板和相邻槽之间的连通方式，区分泡棉切割与吸塑成型所需的几何条件。","delivery":"形成结构研究与规则记录。图中位置数可供讨论，实物尺寸和泡棉牌号仍待核对。","documents":["设计研究","泡棉刀线","底板"]},{"id":"stepped-dice","kinds":["structure"],"name":"七骰阶梯 EVA 试切研究","title":"用两层刀线对应七种骰子槽深","work":"按各骰子的物料尺寸确定台阶深度，将上、下两层切口分别画成刀线，再用装配模型核对承托位置。","delivery":"整理阶梯槽位 STEP、分层 DXF 和含骰装配研究稿，便于试切时比较各槽配合。","documents":["双层 EVA","七骰槽位","分层刀线"]},{"id":"box-opening","kinds":["structure"],"name":"天地盖与插边盒","title":"两种盒型的开合与内衬展示","work":"在统一观察角度下分别表达天地盖与连体插边盒的开盖、合盖状态，比较盒盖连接、内衬露出的位置和观感。","delivery":"制作两组开合效果图，作为结构沟通用的渲染稿。","documents":["盒型研究","连体翻盖","开合效果图"],"image":"boxforms","caption":"连体插边盒开盖时的包装展示稿","study":{"title":"两种盒盖怎样打开","states":[{"label":"开盖","views":[["lid-open","天地盖盒 · 开盖"],["hinge-open","连体插边盒 · 开盖"]]},{"label":"合盖","views":[["lid-closed","天地盖盒 · 合盖"],["hinge-closed","连体插边盒 · 合盖"]]}]}},{"id":"kugo","name":"Kugo","kinds":["structure"],"title":"从物料清单到包装占位模型","work":"将项目清单导入物料建块工作台，核对生成的配件几何，使原来的表格数据可以在三维设计中对照。","delivery":"形成导入工程和 24 项物料的几何验证 STEP。本案例记录工程前处理阶段。","documents":["物料建块","几何核对","STEP"]},{"id":"dieline","codingCase":{"headline":"让一套盒型参数同时驱动刀线和折后预览","short":"从板厚和盒型尺寸出发，输出分层 DXF 与可打印 PDF。","proof":"4 份 DXF 回读 · 均为零错误","decisions":[["我定义的规则","我把工程图上的习惯拆成程序规则：裁切、折线、出血和安全线各自分层。板厚或盒型尺寸改变时，展开图和折后预览都要跟着更新。"],["与 AI 迭代","我用这些约束指导 AI 辅助编码，再拿圆角卡牌、圆牌、二折纸和双层冲板做对照。圆弧要保留为 CAD 圆弧，带说明的纸件要能正确分页。"],["怎样验收","用 ezdxf 回读四份 DXF，检查图层和圆弧实体，审计结果均为零错误、零修复。再用 PyMuPDF 回读四份 PDF，核对页数、成品尺寸和图例。"]],"evidence":"圆角卡牌和圆牌的 DXF 分别保留 12 个、6 个原生圆弧。四份 PDF 的页数依次为 1、1、2、3。实物折叠与回弹仍需打样确认。"},"kinds":["software"],"area":"个人工程工具","name":"纸制品刀线工作台","title":"纸盒与书型产品的参数化刀线","work":"我定义裁切、折线、出血和安全线的图层规则，并设计用同一组板厚与盒型尺寸驱动展开图、折后预览和文件导出的流程。","card":["motion-dieline","飞机盒的展开刀线与开合预览","用板厚和盒型尺寸驱动展开与折后模型，定义裁切、折线、出血和安全线的图层规则。"],"delivery":"输出分层 DXF、可打印 PDF 和折后预览。我回读 4 份 DXF 核对图层、原生圆弧，审计零错误、零修复。另回读 4 份 PDF 核对尺寸、分页与图例。","documents":["参数化模板","刀线输出","立体预览"],"image":"motion-dieline","caption":"飞机盒的展开刀线与开合预览","study":{"title":"一套天地盖的刀线输出","states":[{"label":"裱面纸刀线","views":[["dieline-sheet-1","天盖裱面纸"],["dieline-sheet-2","地盒裱面纸"]]}]},"screen":["dieline-screen","飞机盒 · 输入 180 × 120 × 45 mm，同屏核对展开刀线和开盖状态"]},{"id":"packing-planner","image":"packed","caption":"装箱场景示意 · 全明星赛组合包的装配布局","kinds":["software"],"area":"个人工程工具","name":"智能装箱规划器","title":"从 SKU 组合到装箱布局","work":"我确定按 SKU 对照箱型、摆放朝向、护角和余隙填充，设计从导入清单、比较备选方案到保存方案及导出装配的流程。我用 AI 辅助实现规则和操作界面。","card":["packed","装箱场景示意 · 全明星赛组合包的装配布局","实现物料和 SKU 组合清单导入，将箱型、摆向、护角和余隙填充放入同一套比较流程。"],"delivery":"输出可保存的装箱方案与三维装配。我用组合包样例试算 4 套方案，并在方案 A 中逐件复核 3 件商品与 6 件填充物的摆放。","documents":["组合装箱","方案比较","CAD 导出"],"screen":["packing-screen","组合包试算 · 比较 4 个方案，查看方案 A 中 3 件商品和 6 件填充物的摆放"]},{"id":"cutt","image":"cutt-default-cover","caption":"CUTT 5.6 实录：确认长裙人物的摆位并生成一个布尔块，再旋转放大检查裙摆和底座。计算等待已压缩。蓝色是布尔减将去除的范围，金橙色是公仔。槽体使用 CUTT 默认的 25% 透明度。","kinds":["software"],"area":"个人工程工具","name":"CUTT 公仔处理工具","title":"用半透明布尔块查看人物公仔的贴合情况","work":"我定义 STL 减面、摆位、生成跟形布尔块的先后顺序，并设计在同一坐标叠放公仔与半透明布尔块的预览方式。我用 AI 辅助实现几何处理和预览交互。","card":["cutt-default-cover","CUTT 长裙人物公仔与半透明布尔块","在 CUTT 里确认摆位、生成一个布尔块，再转动放大检查裙摆和底座。"],"delivery":"本次生成一个闭合 STEP 布尔块。按槽口方向检查全部 50,000 个人物三角面，裙摆区域最小间隙约 1.00 mm，底座约 0.04 mm。","documents":["确认人物摆位","检查布尔块轮廓","单个闭合实体","STEP 导出"],"screen":["cutt-run-workbench","CUTT 5.6 摆放工作台。长裙公仔已就位，整件埋入比例设为 100%。"],"study":{"title":"贴合细节","states":[{"label":"裙摆与底座","views":[["cutt-default-skirt","裙摆与半透明布尔块 · 沿槽口方向，此区域最小间隙约 1.00 mm"],["cutt-default-base","底座与半透明布尔块 · 沿槽口方向，承托处最小间隙约 0.04 mm"]]}]},"film":"cutt-default-inspection"},{"id":"bom-workbench","codingCase":{"headline":"把一行配件清单变成数量准确的三维卡堆","short":"拆分整叠与余量，区分估算厚度和人工尺寸，并保留修改记录。","proof":"65 张卡片 · 30 + 30 + 5","decisions":[["我定义的规则","我先区分单件尺寸、总张数和每叠上限。65 张卡每叠最多 30 张，就应生成三叠，最后一叠只有 5 张。已有的人工尺寸优先保留。"],["与 AI 迭代","我把缺少厚度、已有实测值、人工改值后撤销等情况写成输入和预期结果，用这些样例约束 AI 辅助实现。采用估值时要留下依据，尺寸变动后要重新生成几何。"],["怎样验收","回归检查覆盖拆叠数量、估算标识、人工值保护和撤销记录。对卡牌样例逐叠比对数量，同时核对总数仍是 65。"]],"evidence":"厚度留痕测试还检查了输入变更后旧几何失效，以及异常来源记录在读取时被拒绝。历史读取器的兼容子检查因旧源码已移除而跳过。"},"kinds":["software"],"area":"个人工程工具","name":"桌游包装设计工作台","title":"把 BOM 转成可以排布的三维物料","work":"将 BOM 中的卡牌、册页和折页转为三维占位件，保留实测尺寸与估厚依据。用 65 张卡牌验证 30／30／5 拆叠。","delivery":"开发物料导入、类别与尺寸校核、三维建块及工程保存功能，供布局和后续 CAD 核对。","documents":["BOM 导入","估算值标记","物料建块"]},{"id":"prepack-ppt","image":"prepack-packed","caption":"通用预组装演示件的盒内布局","kinds":["software"],"area":"个人工程工具","name":"预组装规划器","title":"从装配模型生成预组装说明","work":"从装配模型和物料表生成装配图、爆炸图与分步装入视图，并输出预组装 PPT。","delivery":"开发结构展示与 PPT 生成功能，沿用既定预组装模板输出方案。","documents":["三维装配","爆炸视图","PPT 生成"]},{"id":"auto-dimension","image":"annotation-vrg-factory","caption":"女孩-VRG · 内层珍珠棉的七个分区及对应高度，左为俯视图，右为轴测图","kinds":["software"],"area":"个人工程工具","name":"尺寸自动标注工具","title":"为「女孩-VRG」的内层珍珠棉标注尺寸","work":"导入女孩-VRG 的 STEP 模型，选取 370 × 325 × 44 mm 的内层珍珠棉。先用俯视图定位台阶，再沿剖切线核对各区高度。","delivery":"5 处台阶和整体外形共选取 24 项尺寸，全部标注到图纸上。工厂简图用相同的颜色标出俯视图和轴测图中对应的区域。","documents":["STEP / STL 导入","实体与剖切面选择","尺寸检查","PDF 出图"],"screen":["annotation-vrg-ui","尺寸自动标注 1.1 · 左侧选择实体与剖切方向，中间预览图纸，右侧核对 24 项候选尺寸"],"study":{"title":"内层珍珠棉图纸","states":[{"label":"工程尺寸图","views":[["annotation-vrg-engineering","女孩-VRG · 内层珍珠棉台阶定位与轴测示意"]]}]}},{"id":"workflow","kinds":["software"],"area":"个人工程工具","name":"包装工作流项目助手","title":"在同一工程中衔接四种包装工具","work":"在同一工程中衔接 BOM 建块、公仔减面、CAD 往返、装箱和预组装演示，记录各阶段文件与复核结果。","delivery":"开发分步工作流、工程登记和工具间数据传递，让后续环节能接着前一步的文件工作。","documents":["工程登记","阶段衔接","版本记录"],"image":"workflow","caption":"项目助手中的分步工作流界面"},{"id":"tray-weight","kinds":["software"],"area":"工程工具","name":"吸塑重量预估工具","title":"按材料、片厚与模型估算用料","work":"参与工具迭代，将原片厚度、成品壁厚和模型实际体积分开计算；使用者可调整材料密度和输入单位。","delivery":"项目包含本地估算程序、示例模型和使用说明。结果随模型口径与材料参数变化。","documents":["协作工具","材料密度","重量估算"]},{"id":"lp-report","kinds":["software"],"area":"生产协作","name":"LP 报表一键更新","title":"从多份记录更新登记工作簿","work":"整理粘贴文本、识别结果与 Excel 来源，按记录核对和去重。更新时保留原工作簿布局，供人工查看差异。","delivery":"开发报表更新程序，并维护批量调用脚本，支持预览识别数量和生成更新后的工作簿。","documents":["报表更新","去重核对","自动化脚本"]},{"id":"drop-list","kinds":["software"],"area":"生产协作","name":"摔盒清单打印工具","title":"从库位清单生成现场小票","work":"粘贴或导入项目、库位与备注，识别列顺序后按库区排列，保持项目与备注逐行对应。","delivery":"开发清单编辑与小票输出桌面工具，供现场按库区查阅。","documents":["Excel 导入","库位排序","小票输出"]},{"id":"project-board","kinds":["software"],"area":"生产协作","name":"项目开发进度台","title":"共享进度与离线查阅","work":"在共享页面中记录项目目标、子功能、更新历史与验收状态。离线端保留快照，便于脱离共享环境时查阅。","delivery":"建设共享网页和只读离线看板，支持项目记录同步与更新历史查看。","documents":["共享页面","进度记录","离线快照"]},{"id":"watermark","kinds":["software"],"area":"生产协作","name":"朗印图片水印工具","title":"给静态图与 GIF 添加一致的水印","work":"把项目图片与动画纳入同一套水印处理流程，在导出前预览水印和画面之间的关系。","delivery":"开发桌面图片工具，支持静态图片和 GIF 的水印处理。","documents":["图片处理","GIF","水印预览"]},{"id":"supply-journey","kinds":["software"],"area":"交互展示","name":"桌游制造之旅","title":"把包装工位做成可浏览的制造流程","work":"将桌游制造中的工位组织成网页场景，让读者沿流程访问吸塑等环节，再用供应链图查看各环节的关系。","delivery":"制作交互网页、供应链关系图和网页演示视频。","documents":["交互网页","吸塑工位","制造流程"],"image":"supply","caption":"交互网页中的吸塑工位"},{"id":"company-showcase","kinds":["software"],"area":"交互展示","name":"LongPack 双语展示页","title":"用双语页面组织公司资料","work":"整理产品和制造资料，核对公司标识与页面视觉规范，形成可切换阅读的双语展示原型。","delivery":"制作网页源文件和资料来源页，供展示与内容核对。","documents":["双语网页","资料整理","展示原型"]},{"id":"name-picker","kinds":["software"],"area":"个人应用","name":"随机点名工具","title":"自定义名单与滚动抽取","work":"按使用场景配置名单、抽取人数和滚动速度，在结果显示前提供清楚的抽取过程。","delivery":"维护点名工具的界面和交互，形成可运行版本。","documents":["名单设置","滚动抽取","桌面应用"]},{"id":"paperang","kinds":["software"],"area":"个人应用","name":"喵喵轻印 P2","title":"面向窄纸的本地图文排版","work":"把图文混排、图片、文本、文档和标签编辑整理成五个入口，在手机和电脑上先查看适配纸宽的预览。","delivery":"制作 Android 与 Windows 版本，保留本地编辑与预览。P2 实机出纸尚待验证。","documents":["移动与桌面","图文排版","打印预览"]},{"id":"local-ledger","kinds":["software"],"area":"个人应用","name":"百事记账·本地版","title":"多账本收支与离线统计","work":"在 Android 端将账户、转账、预算和日历联动，用户可以从单笔记录回到对应账本查看统计。","delivery":"制作本地应用，支持 CSV 导入导出与 JSON 备份恢复。","documents":["个人记账","多账本","本地备份"]},{"id":"qing-tiao","kinds":["software"],"area":"个人应用","name":"轻跳","title":"自定义 Android 弹窗处理规则","work":"把规则启用范围细分到单个应用，在本地界面提供配置和测试入口。","delivery":"制作原生 Android 应用、使用文档和规则测试页面。","documents":["应用级开关","自定义规则","Android"]},{"id":"link-shelf","kinds":["software"],"area":"个人应用","name":"链接集","title":"Android 媒体下载记录管理","work":"将系统分享或粘贴的链接统一接入预览页，选择所需媒体，并通过任务记录查看进度、取消或重试。","delivery":"归档 Android 源码及使用说明，作为历史版本展示。","documents":["系统分享","媒体预览","任务记录"]},{"id":"values-local","kinds":["software"],"area":"个人应用","name":"8values 中文离线版","title":"开源问卷的本地化与跨端适配","work":"基于既有开源问卷完成中文离线适配，将答题过程和结果展示打包为不同设备可使用的形式。","delivery":"整理 Windows 和 Android 版本、源码及原项目许可。此处展示中文适配与打包工作。","documents":["开源适配","本地化","离线应用"]},{"id":"baikonur","kinds":["software"],"area":"交互展示","name":"拜科努尔航天主题展","title":"在网页中浏览航天历史与三维展品","work":"把专题文字、历史资料与三维展品放入同一浏览路径，并针对桌面和移动版整理导航与布局。","delivery":"制作专题网页、展品细节页与发射模拟演示，保留相应的交互核对记录。","documents":["主题网页","三维展品","移动适配"]},{"id":"pelican","kinds":["software"],"area":"交互展示","name":"鹈鹕骑行","title":"浏览器中的角色运动小品","work":"把角色和自行车动作放入一个独立 HTML 页面，作为浏览器动画呈现的个人练习。","delivery":"交付可在浏览器中打开的动画网页。","documents":["网页动画","角色运动","个人练习"]},{"id":"longpack-boardgame-icons","kinds":["graphics"],"name":"朗印文化桌游图标库","title":"180 个矢量母版 · 18 个类别","work":"为桌游配件、包装打样与生产流程开发图标。","delivery":"交付 180 个 SVG、对应的 PNG 和 14 页母版。","documents":["原始矢量图标及名称","适用于演示文稿和程序界面"],"image":"boardgame-icon-sheet","caption":"桌游图标库中的骰子、模型与包装图标"}];
 const featured=[
  {
    id:'avatar',cat:'carton',name:'阿凡达',title:'多组合装箱规划与箱规整合',
@@ -26,23 +28,25 @@ const featured=[
    facts:[['规划范围','1949 种 SKU'],['箱规整合','22 种']],
    photos:[['avatar-art','三维装箱图','阿凡达项目其中一组发货组合的三维装箱图']]
  },
- {id:'marine-dice',cat:'tray',name:'海洋生物骰子附加包',title:'七槽托盘与平盖',image:'sea',art:'sea',line:'七个骰子槽与一片 PET 平盖',date:'2026.10–11',problem:'七个骰子需要独立槽位，另一侧为平盖。展开时要清楚表达两侧的结构，并保留站立突出部与连通槽之间的间距。',decision:'采用名义 0.9 mm PET，把托盘和平盖建成两个独立实体。在展开状态核对槽位，在合盖状态检查模型干涉。下方网页模型展示展开构型。',delivery:'交付七骰空腔与平盖的展开 STEP，以及独立平盖模型，供工厂复核。成型壁厚与实际站立效果需结合样品确认。',facts:[['承托槽位','7 个'],['名义料厚','0.9 mm PET'],['展开模型','托盘与平盖']],model:'sea'},
- {id:'all-star',cat:'carton',name:'全明星赛',title:'组合包外箱与护角设计',image:'pack',art:'all',line:'用六套布局处理四种组合包',date:'2026.11',problem:'四种组合包的盒数与余隙不同。每种组合都要确定护角支撑位置、气泡垫的补空位置，以及外箱的内外尺寸。',decision:'方案 3.2 采用连续式护角，分别布置游戏盒与长条侧仓。背后余隙放入气泡垫，侧仓上方保留单独的待定材质填充件。可拆开模型观察各件位置。',delivery:'将 6 套布局汇总为一个 STEP 装配，在预组装说明中标注装箱和爆炸视图。网页提供开盖后的展示网格。',facts:[['组合包','4 种'],['装箱布局','6 套'],['交互模型','方案 3.2']],model:'pack',photos:[['packed','装箱图','全明星赛方案 3.2 的组装状态。'],['pack','爆炸图','同一方案的产品盒、护角与填充件。']]},
- {id:'figure-support',cat:'tray',name:'异形公仔',title:'吸塑内托承托优化',image:'',art:'fig',line:'从背部截面间隙判断槽形调整',date:'2026.11',problem:'初版槽形在公仔背部留下较大空隙，局部侧壁与轮廓的贴合也需要调整。',decision:'针对背部悬空区域调整槽腔轮廓。将修改前后的 STEP 放在相同坐标下比较，在同一躯干截面上读取背部中位间隙。',delivery:'输出更新后槽位的 STEP 和同坐标公仔模型。图中数值为截面几何测量，实物承托与成型效果需通过试装复核。',facts:[['调整前','49.16 mm'],['调整后','19.54 mm'],['测量口径','同一躯干截面']]}
+ {id:'marine-dice',cat:'blister',route:'/works/tray/marine-dice/',name:'海洋生物骰子附加包',title:'七槽 PET 吸塑泡壳与平盖',image:'sea',art:'sea',line:'七槽 PET 泡壳与平盖',date:'2026.10–11',problem:'七个骰子需要独立槽位，另一侧为平盖。展开时要清楚表达两侧的结构，并保留站立突出部与连通槽之间的间距。',decision:'采用名义 0.9 mm PET，把七槽泡壳和平盖建成两个独立实体。在展开状态核对槽位，在合盖状态检查模型干涉。下方网页模型展示展开构型。',delivery:'交付七骰空腔与平盖的展开 STEP，以及独立平盖模型，供工厂复核。成型壁厚与实际站立效果需结合样品确认。',facts:[['承托槽位','7 个'],['名义料厚','0.9 mm PET'],['展开模型','七槽泡壳与平盖']],model:'sea'},
+ {id:'all-star',cat:'carton',name:'全明星赛',title:'组合包外箱与护角设计',image:'pack',art:'all',line:'用六套布局处理四种组合包',date:'2026.11',problem:'四种组合包的盒数与余隙不同。每种组合都要确定护角支撑位置、气泡垫的补空位置，以及外箱的内外尺寸。',decision:'方案 3.2 采用连续式护角，分别布置游戏盒与长条侧仓。背后余隙放入气泡垫，侧仓上方保留单独的待定材质填充件。可拆开模型观察各件位置。',delivery:'将 6 套布局汇总为一个 STEP 装配，在预组装说明中标注装箱和爆炸视图。网页提供开盖后的展示网格。',facts:[['组合包','4 种'],['装箱布局','6 套'],['交互模型','方案 3.2']],model:'pack',photos:[['packed','装箱图','全明星赛方案 3.2 的组装状态。'],['pack','爆炸图','同一方案的产品盒、护角与填充件。']]}
 ];
-const cats={structure:'包装结构设计',tray:'吸塑内衬设计',carton:'装箱规划设计',software:'软件开发',commemorative:'纪念品设计'};
+const cats={structure:'包装结构设计',tray:'吸塑内衬设计',blister:'吸塑泡壳设计',carton:'装箱规划设计',software:'软件开发',commemorative:'纪念品设计',graphics:'图标设计'};
 const extraKinds={avatar:['structure'],'all-star':['structure','tray']};
 for(const entry of featured) entry.kinds=[entry.cat,...(extraKinds[entry.id]||[])];
 const items=[...featured,...catalog.map(entry=>({...entry,cat:entry.kinds[0]}))];
-const byKind=kind=>items.filter(entry=>!kind||entry.kinds.includes(kind));
-const asset=k=>ASSETS[k];const pathFor=p=>'/works/'+p.cat+'/'+p.id+'/';
+const trayCases=['archaeology','soul-song','besties','zombie-horde'].map(id=>items.find(entry=>entry.id===id));
+function byKind(kind){
+  const entries=items.filter(entry=>!kind||entry.kinds.includes(kind));
+  return kind==='tray'?[...trayCases,...entries.filter(entry=>!trayCases.includes(entry))]:entries;
+}
+const asset=k=>ASSETS[k];const pathFor=p=>p.route||'/works/'+p.cat+'/'+p.id+'/';
 function link(path){return OFFLINE?'#'+path:path==='/'?'./':path.slice(1);}
 const img=(k,alt,attrs='')=>'<img src="'+asset(k)+'" alt="'+alt+'" '+attrs+'>';
-function bars(){return '<div class="bars"><span>调整前　<strong>49.16</strong> mm</span><b></b><span>调整后　<strong>19.54</strong> mm</span><b class="after"></b></div>';}
-function viewer(model){let pack=model==='pack';let button=(a,t,name)=>'<button type="button" data-view-action="'+a+'" title="'+name+'" aria-label="'+name+'">'+t+'</button>';return '<div><div class="viewer" data-model="'+model+'"><div class="vheader"><div><small>3D 模型</small>　<b>'+(pack?'全明星赛 · 方案 3.2':'七骰泡壳 · 展开结构')+'</b></div><span class="viewer-status">交互视图</span></div><div class="scene">'+img(pack?'pack':'sea',pack?'产品盒、护角与气泡垫的拆解图':'七槽托盘与平盖的展开图','class="model-fallback"')+'<canvas hidden tabindex="0" aria-label="三维模型，拖动或使用方向键旋转，加减键缩放，数字零复位"></canvas></div><div class="vtools"><div class="mode-buttons">'+(pack?button('closed','装配','查看装配状态')+button('open','拆解','查看拆解状态'):button('left','↶','向左旋转')+button('right','↷','向右旋转'))+'</div><div class="view-actions">'+button('auto','⟳','自动旋转')+button('out','−','缩小模型')+button('in','+','放大模型')+button('reset','复位','复位视角')+'</div></div></div><div class="vcaption"><label class="picker-label">部件 <select class="part-picker" aria-label="查看或突出显示部件"><option value="-1">全部部件</option></select></label><span>点选识别 · 拖动旋转 · 双指缩放</span></div></div>';}
+function viewer(model){let pack=model==='pack';let button=(a,t,name)=>'<button type="button" data-view-action="'+a+'" title="'+name+'" aria-label="'+name+'">'+t+'</button>';return '<div><div class="viewer" data-model="'+model+'"><div class="vheader"><div><small>3D 模型</small>　<b>'+(pack?'全明星赛 · 方案 3.2':'七骰泡壳 · 展开结构')+'</b></div><span class="viewer-status">交互视图</span></div><div class="scene">'+img(pack?'pack':'sea',pack?'产品盒、护角与气泡垫的拆解图':'七槽泡壳与平盖的展开图','class="model-fallback"')+'<canvas hidden tabindex="0" aria-label="三维模型，拖动或使用方向键旋转，加减键缩放，数字零复位"></canvas></div><div class="vtools"><div class="mode-buttons">'+(pack?button('closed','装配','查看装配状态')+button('open','拆解','查看拆解状态'):button('left','↶','向左旋转')+button('right','↷','向右旋转'))+'</div><div class="view-actions">'+button('auto','⟳','自动旋转')+button('out','−','缩小模型')+button('in','+','放大模型')+button('reset','复位','复位视角')+'</div></div></div><div class="vcaption"><label class="picker-label">部件 <select class="part-picker" aria-label="查看或突出显示部件"><option value="-1">全部部件</option></select></label><span>点选识别 · 拖动旋转 · 双指缩放</span></div></div>';}
 function home(){
   const template=coverTemplates[OFFLINE?'offline':'hosted'];
-  const fields={__HERO_ART__:asset('cover-portrait-rest'),__HERO_BG__:asset('orbit-sky'),__EXPLORER__:asset('orbit-explorer-rest'),__NAME__:'陈嘉琛'};
+  const fields={__HERO_BG__:asset('orbit-sky'),__FILM_TALL_POSTER__:asset('hero-rigid-tall-poster'),__FILM_WIDE_POSTER__:asset('hero-rigid-wide-poster'),__RIG_TALL_PLATE__:asset('hero-rigid-tall-plate'),__RIG_WIDE_PLATE__:asset('hero-rigid-wide-plate'),__NAME__:'陈嘉琛'};
   return template.replace(/__([A-Z_]+)__/g,token=>fields[token]||token)+
     '<div class="home-resume" id="home-resume" tabindex="-1" aria-label="个人履历"><div class="wrap cv-page about-resume">'+
     '<nav class="resume-jumps" aria-label="首页内容"><button type="button" data-scroll-resume="experience">个人简介</button>'+
@@ -52,36 +56,37 @@ function home(){
     '<section class="cv-section resume-tools" id="tools" tabindex="-1">'+codingShowcase()+'</section></div></div></div>';
 }
 function photos(p){return '<div class="photos"><div class="gallery-tools" hidden>'+p.photos.map(([k,t],i)=>'<button type="button" data-photo="'+i+'" aria-pressed="'+(i===0)+'">'+t+'</button>').join('')+'</div><div class="gallery-images">'+p.photos.map(([k,t,c])=>'<figure class="photofig">'+img(k,c)+'<figcaption>'+t+'　·　'+c+'</figcaption></figure>').join('')+'</div></div>';}
-function project(p){if(p.work)return archiveProject(p);let view=p.model?viewer(p.model):p.image?photos(p):'<figure class="metric">'+bars()+'<figcaption>同一躯干截面 · 背部中位间隙（模型测量）</figcaption></figure>';return '<header class="pagehead"><div class="crumb"><a href="'+link('/works/')+'">作品</a> / <a href="'+link('/works/'+p.cat+'/')+'">'+cats[p.cat]+'</a> / '+p.name+'</div><h1>'+p.name+'</h1><p>'+p.title+'　·　'+p.date+'</p></header><div class="projectlayout">'+view+'<section class="meta"><h2>设计任务</h2><p>'+p.problem+'</p><dl class="facts">'+p.facts.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></section></div><div class="copy"><section><h2>结构选择</h2><p>'+p.decision+'</p></section><section><h2>项目交付</h2><p>'+p.delivery+'</p></section></div>'+(p.model&&p.photos?'<section class="worksec"><div class="sectop"><h2>原方案视图</h2></div>'+photos(p)+'</section>':'')+(p.id==='all-star'?'<section class="morework"><h2>同项目的吸塑设计</h2><p>双人入门套装另有吸塑设计稿。冠军拓展包与队伍包各有独立结构模型，和整箱护角方案一并归入本项目。</p></section>':'')+categoryLinks(p)+'<p style="margin:8px 0 30px"><a class="textlink" href="'+link('/works/'+p.cat+'/')+'">← 返回'+cats[p.cat]+'</a></p>';}
+function project(p){if(p.work)return archiveProject(p);let view=p.model?viewer(p.model):photos(p);return '<header class="pagehead"><div class="crumb"><a href="'+link('/works/')+'">作品</a> / <a href="'+link('/works/'+p.cat+'/')+'">'+cats[p.cat]+'</a> / '+p.name+'</div><h1>'+p.name+'</h1><p>'+p.title+'　·　'+p.date+'</p></header><div class="projectlayout">'+view+'<section class="meta"><h2>设计任务</h2><p>'+p.problem+'</p><dl class="facts">'+p.facts.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></section></div><div class="copy"><section><h2>结构选择</h2><p>'+p.decision+'</p></section><section><h2>项目交付</h2><p>'+p.delivery+'</p></section></div>'+(p.model&&p.photos?'<section class="worksec"><div class="sectop"><h2>原方案视图</h2></div>'+photos(p)+'</section>':'')+(p.id==='all-star'?'<section class="morework"><h2>同项目的吸塑设计</h2><p>双人入门套装另有吸塑设计稿。冠军拓展包与队伍包各有独立结构模型，和整箱护角方案一并归入本项目。</p></section>':'')+categoryLinks(p)+'<p style="margin:8px 0 30px"><a class="textlink" href="'+link('/works/'+p.cat+'/')+'">← 返回'+cats[p.cat]+'</a></p>';}
 const jobs=[
- ['2026.05–2026.12','上海朗印文化有限公司','助理包装工程师','核对桌游配件的 BOM、尺寸和材质，用 NX 设计和复核纸内衬、吸塑槽腔及盒内布局。按 SKU 比较装箱方案，检查箱规、产品限位与缓冲填充。曾到装配工厂观察《这是我的战争》的组装、换线、箱标和打托流程，并整理周会分享。'],
- ['2026.03–2026.05','上海精智实业股份有限公司','制造工艺工程师实习生','审核机械图纸中的尺寸、公差、材料及加工要求，为蓝沃 AI 图纸识别系统核验结果、修正错误并标注样本。'],
- ['2025.02–2025.07','博世（中国）投资有限公司','质量部实习生','使用 Excel 和 Power BI 制作 2 份质量指标看板，组织 3 场供应商质量培训，协调科学注塑和模具维护交流。']
+ ['2026.05–2026.12','上海朗印文化有限公司','助理包装工程师','按 BOM 核对配件数量、材质和尺寸，用 UG/NX 设计吸塑内托及盒内布局。按配件轮廓和取件方向设计槽腔，校核筋宽、取放净空和公仔承托。按 SKU 比较装箱方向和箱规，复核限位、支撑及缓冲填充。编写《产品跌落测试操作规范》，作为企业摔盒测试的标准作业程序（SOP）。走访桌游装配产线，记录组装、换线、箱标和打托流程并整理周会分享。'],
+ ['2026.03–2026.05','上海精智实业股份有限公司','制造工艺工程师实习生','审核机械图纸的尺寸、公差、材料和加工要求，核验蓝沃 AI 识别结果并标注样本。'],
+ ['2025.02–2025.07','博世（中国）投资有限公司','质量部实习生','用 Excel 和 Power BI 制作 2 份质量看板，组织 3 场供应商质量培训，协调科学注塑与模具维护交流。']
 ];
 const mainCourses=['工程制图','机械设计','机械原理','材料力学','有限元分析','互换性与技术测量'];
 const otherCourses=['理论力学','工程材料基础','数控技术','电气控制与 PLC','单片机原理与接口技术','工程德语','企业管理','项目管理'];
 function studyCourses(){return '<div class="study-courses"><h4>主修课程</h4><p>'+mainCourses.join('、')+'</p><details><summary>其他主修课程</summary><p>'+otherCourses.join('、')+'</p></details></div>'; }
 const studies=[
- ['2022.09–2026.07','上海理工大学','机械设计制造及其自动化（中德合作） · 本科','获二、三等奖学金及优秀学生称号。曾任中德国际学院学生会主席。',true],
+ ['2022.09–2026.07','上海理工大学','机械设计制造及其自动化（中德合作） · 本科','获二、三等奖学金及优秀学生称号。曾任中德国际学院学生会主席，统筹 400 余人参加的学院晚会。曾参与校级活动摄影与视频制作。',true],
  ['2019.09–2021.02','中国人民解放军战略支援部队航天工程大学','光电信息科学与技术','']
 ];
 function careerProjects(){
   const examples=[
-    ['all-star','用 6 套装箱布局处理 4 种组合包，展示外箱、护角与填充件的装配关系。'],
+    ['zombie-horde','按公仔轮廓布置跟形槽，复核 007 款筋宽与留边，微调 010 款局部摆位。'],
+    ['sovereign-chess','为 140 枚棋子设计分区，复核承托与取件空间，对照铜模和铝模方案。'],
+    ['soul-song','逐层展开棋盘、卡牌和骰子，查看上层棋盘与卡槽之间的叠放空间。','motion-soul-song'],
+    ['archaeology','展开盒内配件，查看吸塑内衬的位置与限位结构。','motion-archaeology'],
+    ['marine-dice','以名义片厚 0.9 mm PET 设计七槽泡壳与平盖，分别建模并检查合盖干涉。'],
+    ['all-star','为 4 种组合包规划 6 套布局，确定护角和气泡垫位置，交付 STEP 装配及预组装说明。'],
     ['longpack-anniversary-badges','为 LongPack 设计 1、3、5、10 周年纪念奖章，获公司周年徽章设计比赛一等奖。'],
     ['box-opening','并排对照两种盒型的开合状态，展示盒盖连接方式和打开后露出的内衬。'],
-    ['marine-dice','为七颗骰子分别设计槽位，将托盘和平盖拆为两个实体，合盖检查模型干涉。'],
-    ['avatar','将 1949 种 SKU 的装箱方案归并为 22 种箱规，覆盖全部 SKU。'],
-    ['stone-legend','整理双扩展包的 SKU 与装箱方案，用数字试装和样箱试装核对装入顺序与支撑。'],
-    ['zombie-horde','分款核对公仔槽位，010 款保留既定布局，仅微调局部位置。'],
-    ['sovereign-chess','为 140 枚棋子分区，比较铜模与铝模方案的承托和取件空间。'],
-
+    ['avatar','以 22 种箱规覆盖全部 1949 种 SKU，交付箱规对照表、三维装箱图和各组合 STEP 模型。'],
+    ['stone-legend','按 SKU 管理配方、方案与箱规。数字试装检查余隙，样箱确认装入顺序和支撑。'],
   ];
-  const cards=examples.map(([id,summary],index)=>{
+  const cards=examples.map(([id,summary,poster],index)=>{
     const p=items.find(item=>item.id===id);
-    return '<a class="case-card" style="--case-order:'+index+'" href="'+link(pathFor(p))+'"><div class="case-art">'+img(p.image,'','decoding="async"')+'</div><div class="case-text"><span class="case-kind">'+cats[p.cat]+'</span><h3>'+p.name+'</h3><p>'+summary+'</p><span class="case-open" aria-hidden="true">查看项目'+portfolioIcons['arrow-up-right']+'</span></div></a>';
+    return '<a class="case-card" style="--case-order:'+index+'" href="'+link(pathFor(p))+'"><div class="case-art">'+img(poster||p.image,poster?p.name+'吸塑内衬爆炸视图':'','decoding="async"')+'</div><div class="case-text"><span class="case-kind">'+cats[p.cat]+'</span><h3>'+p.name+'</h3><p>'+summary+'</p><span class="case-open" aria-hidden="true">查看项目'+portfolioIcons['arrow-up-right']+'</span></div></a>';
   });
-  return '<section class="cv-section" id="projects" tabindex="-1"><div class="cv-heading"><h2>代表项目</h2><a href="'+link('/works/')+'">全部 '+items.length+' 项作品 ↗</a></div><div class="career-links cv-projects packaging-cases">'+cards.join('')+'</div></section>';
+  return '<section class="cv-section" id="projects" tabindex="-1"><div class="cv-heading"><h2>代表项目</h2><a class="project-library-link" href="'+link('/works/')+'"><span aria-hidden="true" data-sketch="folder"></span>全部 '+items.length+' 项作品 ↗</a></div><div class="career-links cv-projects packaging-cases">'+cards.join('')+'<a class="case-card bi-home-link" style="--case-order:'+cards.length+'" href="'+link('/works/graphics/longpack-boardgame-icons/')+'"><div class="bi-home-preview" aria-hidden="true">'+['lp-002','lp-013','lp-019','lp-031','lp-043','lp-073'].map(key=>img(key,'','loading="lazy"')).join('')+'</div><div><h3>180 个桌游图标</h3><p>从骰子、卡牌和棋子，到打样与包装。</p><span>浏览图标库 ↗</span></div></a></div></section>';
 }
 function workWall(){
   const rows=[
@@ -95,7 +100,7 @@ function workWall(){
 function resumeLead(){
   return '<header class="resume-lead" data-enter>'+
     '<div class="resume-lead-copy"><p class="resume-person">陈嘉琛 <span lang="en">Jiachen Chen</span></p><h1>桌游包装设计<span>与独立工具开发</span></h1>'+
-    '<p class="resume-summary">我用 NX 设计桌游内衬和装箱方案，关注配件取放、公仔承托与运输防护。工作之余，我独立开发纸制品刀线、公仔处理、智能装箱和尺寸标注工具。</p>'+
+    '<p class="resume-summary">我用 UG/NX 设计桌游吸塑内衬，代表项目有《考古寻宝》《灵魂之歌》《闺蜜局》和《僵尸部落》。我也负责组合包装箱与防护，工作之余独立开发物料建块、参数化刀线和装箱工具。</p>'+
     '<div class="resume-actions"><a class="resume-action primary" href="'+link('/works/')+'">查看全部作品 <span aria-hidden="true">↗</span></a><button class="resume-action" type="button" data-print>打印简历</button></div></div></header>';
 }
 const resumeInterests=[
@@ -105,23 +110,23 @@ const resumeInterests=[
   {key:'airsoft',name:'Airsoft',place:'Airsoft 活动营地',description:'我也喜欢 Airsoft。这项爱好里，我享受的是和同伴一起活动的过程，以及团队配合带来的乐趣。'},
   {key:'travel',name:'旅行',place:'旅行足迹馆',description:'把去过的地方和沿途拍下的画面，收进我的旅行相册。'}
 ];
-function interests(){
+function interests(entries){
   const card=h=>'<figure id="interest-'+h.key+'" tabindex="-1">'+(h.image?img(h.image,h.alt,'loading="lazy" width="840" height="840"'):'')+'<figcaption><h3>'+h.name+'</h3><p>'+h.description+'</p><button type="button" class="album-open" data-album="'+h.key+'">查看'+h.name+'相册</button></figcaption></figure>';
-  return '<section class="cv-section"><div class="cv-heading"><h2>兴趣爱好</h2></div><div class="hobby-scenes">'+resumeInterests.map(card).join('')+'</div></section>';
+  return '<section class="cv-section"><div class="cv-heading"><h2>兴趣爱好</h2></div><div class="hobby-scenes">'+entries.map(card).join('')+'</div></section>';
 }
 function resumeCards(homepage=false){
+  const caseLinks=entries=>entries.map(entry=>'<li><a href="'+link(pathFor(entry))+'"><strong>《'+entry.name+'》</strong><span>'+entry.title+'</span>'+portfolioIcons['arrow-up-right']+'</a></li>').join('');
   const skills=[
-    ['包装结构与防护','核对配件材质与尺寸，检查吸塑筋宽、取放净空和公仔承托，按 SKU 比较装箱方向与防护方案。'],
-    ['三维设计与工程工具','使用 UG / NX 等工具处理 STEP 装配、DXF 刀线和 STL 网格。'],
+    ['三维设计与工程工具','用 UG/NX、SolidWorks 和 CATIA 处理三维模型与工程图，使用 ANSYS Workbench。'],
     ['数据与编程','使用 Excel、Power BI 制作指标看板，掌握 C 语言。'],
-    ['语言','英语 CET-6，德语 B1。']
+    ['语言与证书','英语 CET-6、德语 B1、退伍证、C2 驾照、A 类业余无线电操作证。']
   ];
-  const cards=rows=>rows.map(([date,name,role,description,hasCourses])=>'<article class="cv-card"><span class="cv-date">'+date+'</span><h3>'+name+'</h3><strong>'+role+'</strong>'+(description?'<p>'+description+'</p>':'')+(hasCourses?studyCourses():'')+'</article>').join('');
+  const cards=(rows,icon)=>rows.map(([date,name,role,description,hasCourses])=>'<article class="cv-card"><span class="career-node" aria-hidden="true">'+portfolioIcons[icon]+'</span><span class="cv-date">'+date+'</span><h3>'+name+'</h3><strong>'+role+'</strong>'+(description?'<p>'+description+'</p>':'')+(hasCourses?studyCourses():'')+'</article>').join('');
   return '<section class="cv-section" id="experience" tabindex="-1"><div class="cv-heading"><h2>工作与实习经历</h2>'+
-    (homepage?'<a class="profile-mail" href="mailto:1507948184@qq.com"><span data-sketch="mail"></span>邮件联系我</a>':'')+'</div><div class="cv-jobs">'+cards(jobs)+'</div></section>'+
-    '<section class="cv-section"><div class="cv-heading"><h2>教育背景</h2></div><div class="cv-education">'+cards(studies)+'</div></section>'+
-    '<section class="cv-section"><div class="cv-heading"><h2>特长与技能</h2></div><div class="cv-skills">'+skills.map(([name,text])=>'<article class="cv-card"><h3>'+name+'</h3><p>'+text+'</p></article>').join('')+'</div></section>'+
-    interests();
+    (homepage?'<a class="profile-mail" href="mailto:1507948184@qq.com"><span data-sketch="mail"></span>邮件联系我</a>':'')+'</div><div class="cv-jobs">'+cards(jobs,'timeline-briefcase-business')+'</div></section>'+
+    '<section class="cv-section"><div class="cv-heading"><h2>教育背景</h2></div><div class="cv-education">'+cards(studies,'timeline-graduation-cap')+'</div></section>'+
+    '<section class="cv-section"><div class="cv-heading"><h2>特长与技能</h2></div><div class="cv-skills"><article class="cv-card packaging-skill"><h3>吸塑内衬设计</h3><p>按配件轮廓设计槽位，核对承托、限位和取件空间。</p><ul class="skill-case-links">'+caseLinks(trayCases)+'</ul></article><article class="cv-card packaging-skill"><h3>装箱防护</h3><p>按 SKU 比较装箱方向与箱规，根据箱内余隙安排限位、护角和缓冲填充，并编写包装跌落测试 SOP。</p><ul class="skill-case-links">'+caseLinks(['avatar','all-star','stone-legend'].map(id=>items.find(entry=>entry.id===id)))+'</ul></article>'+skills.map(([name,text])=>'<article class="cv-card"><h3>'+name+'</h3><p>'+text+'</p></article>').join('')+'</div></section>'+
+    interests(homepage ? resumeInterests.filter(h=>['ride','film'].includes(h.key)) : resumeInterests);
 }
 function about(){return '<div class="cv-page about-resume">'+resumeLead()+'<div class="resume-flow">'+resumeCards()+'</div></div>';}
 function notFound(){return '<div class="empty"><h1>找不到这个页面</h1><p>可以从作品列表重新选择一个案例。</p><a class="solid" href="'+link('/works/')+'">返回作品列表 →</a></div>';}
@@ -134,16 +139,31 @@ function nav(route){
     '<button type="button" class="menu" aria-controls="nav" aria-expanded="false">菜单 <svg class="nav-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2.75 3.75h10.5M2.75 8h10.5M2.75 12.25h10.5"/></svg></button>'+
     '<nav id="nav" aria-label="主导航">'+links+'</nav>'+(route==='/about/'?'':'<button type="button" data-print class="pill">打印简历</button>')+'</div>';
 }
-function printSheet(){return img('portrait','个人形象','class="portrait-print"')+'<h1>陈嘉琛</h1><p>桌游包装设计 · 独立工具开发</p><h2>教育背景</h2><p>'+studies.map(j=>j[1]+'　'+j[2]+'　'+j[0]+(j[4]?'<br>主修课程　'+mainCourses.join('、'):'' )).join('<br>')+'</p><h2>工作与实习经历</h2>'+jobs.map(j=>'<article><h3>'+j[1]+'　'+j[2]+'</h3><p>'+j[0]+'　'+j[3]+'</p></article>').join('')+'<h2>特长与技能</h2><p>UG / NX、SolidWorks、CATIA、ANSYS Workbench、Excel、Power BI。英语 CET-6，德语 B1。</p><h2>项目经历</h2><article><h3>包装工程工具系列 · 工作之余独立开发</h3><p>从 BOM 生成三维物料并保留估厚依据。生成参数化刀线，回读核验 4 份 DXF。</p><p>开发公仔 STL 减面、SKU 装箱方案比较与预组装 PPT 生成工具。</p></article>'+featured.map(p=>'<article><h3>'+p.name+'　'+p.title+(p.id==='avatar'?'　·　'+p.date:'')+'</h3><p>'+p.facts.map(([k,v])=>k+' '+v).join('　·　')+'。'+p.delivery+'</p></article>').join('')+'<article><h3>《顽石传奇》　双扩展包预组装与装箱布局</h3><p>分开管理 SKU、装箱方案与箱规，并用数字试装和样箱试装复核布局、装入顺序与支撑。</p></article><h2>兴趣爱好</h2><p>公路骑行、摄影</p>';}
+function printSheet(){
+  return '<header class="print-identity">'+img('portrait','个人形象','class="portrait-print"')+
+    '<h1>陈嘉琛</h1><p>包装结构设计 · 吸塑内衬与运输装箱</p></header>'+
+    '<h2>工作与实习经历</h2>'+jobs.map(j=>'<article><h3 class="print-dated"><span>'+j[1]+'　'+j[2]+'</span><span>'+j[0]+'</span></h3><p>'+j[3]+'</p></article>').join('')+
+    '<h2>包装设计代表项目</h2>'+
+    '<article><h3>吸塑内衬设计</h3><div class="print-trays"><p><strong>《考古寻宝》</strong>局部抬高槽底，用剖面对照核对侧向限位。</p><p><strong>《灵魂之歌》</strong>核对卡槽净深、棋盘叠放和骰子占位。</p><p><strong>《闺蜜局》</strong>按卡牌分组设深浅槽，核对合盖空间。</p><p><strong>《僵尸部落》</strong>按款布置跟形槽，复核筋宽与留边。</p></div></article>'+
+    '<article><h3>《阿凡达》　多组合装箱规划与箱规整合　·　2026.11</h3><p>以 <strong>22 种箱规</strong>覆盖全部 <strong>1949 种 SKU</strong>，交付箱规对照表、三维装箱图和各组合 STEP 模型。按配件数量、盒体尺寸与组合关系归并布局，检查箱内余隙和限位。</p></article>'+
+    '<article><h3>《全明星赛》　组合包外箱与护角</h3><p>为 4 种组合包规划 6 套布局，确定护角和气泡垫位置，交付 STEP 装配及预组装说明。</p></article>'+
+    '<article><h3>《顽石传奇》　双扩展包预组装与装箱布局</h3><p>按 SKU 管理配方、装箱方案与箱规，逐单核对箱数。数字试装检查余隙，样箱确认装入顺序与支撑。</p></article>'+
+    '<h2>个人工程项目</h2><article><h3>包装工程工具系列 · 工作之余独立开发。我定规则、设计流程并验收，用 AI 辅助编码。</h3><p><strong>智能装箱规划器</strong>　设定箱型、朝向、护角及填充的比较规则，设计 SKU 清单导入到三维装配导出流程。用组合包试算比较 4 套方案，逐件核对摆放。</p><p><strong>CUTT 公仔处理工具</strong>　定义 STL 减面、摆位及跟形块体生成的顺序，设计公仔与块体同位置切换预览，输出 STEP。用长裙样例检查闭合性、裙摆和底座。</p><p><strong>纸制品刀线工作台</strong>　定义裁切、折线、出血和安全线的分层规则，由板厚与盒型尺寸驱动 DXF、PDF 和折后预览。回读 4 份 DXF 查图层与圆弧，审计零错误。</p><p>另开发 BOM 建块与预组装 PPT 生成工具，曾协助团队开发纸内衬相关程序。</p></article>'+ 
+    '<h2>教育背景</h2><p>'+studies.map((j,i)=>j[1]+'　'+j[2]+'　'+j[0]+(i===0?'<br>获二、三等奖学金及优秀学生称号。曾任学生会主席，统筹 400 余人的活动。':'' )).join('<br>')+'</p>'+
+    '<h2>特长与技能</h2><p>吸塑内衬设计（槽位、承托与取件空间）；装箱防护（箱规、限位与缓冲）。</p><p>UG/NX、SolidWorks、CATIA、ANSYS Workbench、Excel、Power BI、C 语言。英语 CET-6，德语 B1。</p>'+
+    '<h2>兴趣爱好</h2><p>公路骑行、摄影</p>';
+}
 function pageName(route){return route==='/'?'交互式个人简历':route==='/about/'?'关于陈嘉琛':items.find(p=>pathFor(p)===route)?.name||(route==='/works/'?'全部作品':Object.keys(cats).find(k=>route==='/works/'+k+'/')?cats[route.split('/')[2]]:'页面未找到');}
 
 
 const categoryNotes = {
   structure: '盒型、分隔、珍珠棉和瓦楞护件',
   tray: '从公仔轮廓、卡堆尺寸到托盘槽位',
+  blister: 'PET 泡壳的成型槽位与合盖结构',
   carton: '不同组合的摆放方向、箱规和防护',
   software: '工程工具、生产协作与个人应用',
-  commemorative: '公司周年纪念奖章与系列设计'
+  commemorative: '公司周年纪念奖章与系列设计',
+  graphics: '桌游配件、包装开发与生产场景的矢量图标'
 };
 const galleryPath = kind => '/works/' + (kind ? kind + '/' : '');
 const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -200,7 +220,7 @@ function studyViews(study){
 }
 
 const personalToolArea='个人工程工具';
-const personalToolIntro='我在工作之余独立开发这些工具，自己定义工程规则和验收标准，用 AI 辅助编码。';
+const personalToolIntro='我在工作之余独立开发这些工具，自己定义工程规则、设计操作流程并验收结果，用 AI 辅助编码和迭代。另曾协助团队开发纸内衬相关程序。';
 const featuredToolIds=['dieline','cutt','prepack-ppt','auto-dimension','packing-planner'];
 
 function projectGallery(gallery){
@@ -211,12 +231,12 @@ function projectGallery(gallery){
   return '<section class="project-gallery" aria-labelledby="project-gallery-title"><h2 id="project-gallery-title">设计图</h2><div class="project-gallery-grid">'+figures+'</div></section>';
 }
 
-function toolScreen(entry){
+function toolScreen(entry,withCaption=true){
   if(!entry.screen)return '';
   const [key,caption]=entry.screen;
   return '<section class="tool-screen" aria-labelledby="tool-screen-title"><h2 id="tool-screen-title">软件界面</h2>'+
     '<figure class="archive-figure">'+img(key,esc(caption),'loading="lazy" decoding="async"')+
-    '<figcaption>'+esc(caption)+'</figcaption></figure></section>';
+    (withCaption?'<figcaption>'+esc(caption)+'</figcaption>':'')+'</figure></section>';
 }
 function inspectionFilm(entry){
   const label=esc(entry.caption);
@@ -225,6 +245,7 @@ function inspectionFilm(entry){
     '<figcaption>'+label+'</figcaption></figure>';
 }
 function archiveProject(entry){
+  if(entry.id==='longpack-boardgame-icons')return boardgameIconProject(entry);
   const showcase=toolProjectPages[entry.id];
   if(showcase)return toolProjectPage(entry,showcase);
   const soft=entry.cat==='software';
@@ -237,7 +258,7 @@ function archiveProject(entry){
 }
 
 function attachDesignViews(main){
-  attachToolProjectJump(main);
+  attachBoardgameIcons(main);
   attachStackDemo(main);
   const film=main.querySelector('.tool-film video');
   if(film&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -254,13 +275,24 @@ function attachDesignViews(main){
     };
     buttons.hidden=false;select('0');
     buttons.onclick=e=>{const button=e.target.closest('button');if(button)select(button.dataset.stateButton);};
+    if(board.matches('.tool-project-showcase')){
+      const tabs=[...buttons.querySelectorAll('button')];
+      buttons.onkeydown=e=>{
+        const current=tabs.indexOf(e.target);
+        if(current===-1||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+        e.preventDefault();
+        const next=tabs[(current+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];
+        select(next.dataset.stateButton);
+        next.focus();
+      };
+    }
   }
   const pictures=main.querySelectorAll('.archive-figure img,.study-figure img,.photofig img,.tool-project-view img');
   if(!pictures.length||typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return;
   const dialog=document.createElement('dialog');
   dialog.className='drawing-dialog';
   dialog.setAttribute('aria-label','设计稿大图');
-  dialog.innerHTML='<div class="drawing-tools"><b class="drawing-name"></b><button type="button" class="drawing-scale" aria-pressed="false">实际大小</button><button type="button" class="drawing-close" autofocus>关闭</button></div><div class="drawing-scroll"><img alt=""></div>';
+  dialog.innerHTML='<div class="drawing-tools"><b class="drawing-name"></b><button type="button" class="drawing-scale" aria-pressed="false">实际大小</button><button type="button" class="drawing-close" autofocus>关闭</button></div><div class="drawing-scroll" role="region" aria-label="大图查看区域" tabindex="0"><img alt=""></div>';
   main.append(dialog);
   const large=dialog.querySelector('img'),scale=dialog.querySelector('.drawing-scale'),close=dialog.querySelector('.drawing-close'),scroll=dialog.querySelector('.drawing-scroll');
   function zoom(actual){
@@ -268,6 +300,14 @@ function attachDesignViews(main){
     scale.setAttribute('aria-pressed',String(actual));
     scale.textContent=actual?'适合屏幕':'实际大小';
     scroll.scrollTop=scroll.scrollLeft=0;
+  }
+  function openPicture(pic,trigger){
+    large.src=pic.currentSrc||pic.src;large.alt=pic.alt;
+    dialog.querySelector('.drawing-name').textContent=pic.alt;
+    zoom(false);
+    trigger.focus({preventScroll:true});
+    dialog.showModal();
+    close.focus({preventScroll:true});
   }
   // The hidden preview also needs a valid source for static HTML/image audits.
   // Set it on demand to avoid fetching an image solely for a closed dialog.
@@ -278,10 +318,14 @@ function attachDesignViews(main){
     button.setAttribute('aria-haspopup','dialog');
     pic.before(button);button.append(pic);
     const sign=document.createElement('span');sign.textContent='放大';sign.setAttribute('aria-hidden','true');button.append(sign);
-    button.onclick=()=>{
-      large.src=pic.currentSrc||pic.src;large.alt=pic.alt;
-      dialog.querySelector('.drawing-name').textContent=pic.alt;
-      zoom(false);dialog.showModal();close.focus({preventScroll:true});
+    button.onclick=()=>openPicture(pic,button);
+  }
+  for(const trigger of main.querySelectorAll('[data-project-zoom]')){
+    const showcase=trigger.closest('.tool-project-showcase');
+    trigger.hidden=false;
+    trigger.onclick=()=>{
+      const pic=showcase.querySelector('.study-pair:not([hidden]) img');
+      if(pic)openPicture(pic,trigger);
     };
   }
   scale.onclick=()=>zoom(!dialog.classList.contains('actual-size'));
@@ -338,11 +382,12 @@ function attachArchive(main) {
 }
 
 function codingShowcase(){
-  const cards=featuredToolIds.map(id=>{
+  const cards=featuredToolIds.map((id,index)=>{
     const tool=items.find(item=>item.id===id);
-    const visual=img(tool.image,esc(tool.caption));
-    return '<a class="coding-card" href="'+link(pathFor(tool))+'"><div class="coding-art">'+visual+'</div>'+
-      '<div class="coding-copy"><h3>'+esc(tool.name)+'</h3><p>'+esc(tool.work)+'</p>'+
+    const [cover,description,summary]=tool.card||[tool.image,tool.caption,tool.work];
+    const visual=img(cover,esc(description));
+    return '<a class="coding-card" style="--case-order:'+index+'" href="'+link(pathFor(tool))+'"><div class="coding-art">'+visual+'</div>'+
+      '<div class="coding-copy"><h3>'+esc(tool.name)+'</h3><p>'+esc(summary)+'</p>'+
       '<footer><span>查看工具详情'+portfolioIcons['arrow-up-right']+'</span></footer></div></a>';
   });
   return '<section class="coding-picks"><h2 class="project-subtitle">个人工程工具</h2><p class="personal-tool-intro">'+personalToolIntro+'</p><div class="coding-grid">'+cards.join('')+'</div></section>';
@@ -354,106 +399,6 @@ function codingStory(entry){
   const demo=entry.id==='bom-workbench' ? '<section class="stack-demo"><h3>试算卡片分叠</h3><p>复现回归样例：每叠上限 30 张。调整总张数，观察最后一叠怎样变化。</p><label>卡片总数 <input type="range" min="1" max="90" step="1" value="65" data-stack-count disabled> <output data-stack-total>65 张</output></label><p class="stack-result" aria-live="polite">3 叠：30 + 30 + 5 张</p></section>' : '';
   return '<section class="coding-story"><h2>AI 辅助开发过程</h2><div class="decision-grid">'+c.decisions.map(([t,v])=>'<section><h3>'+esc(t)+'</h3><p>'+esc(v)+'</p></section>').join('')+'</div><details class="test-notes"><summary>查看验证记录</summary><p>'+esc(c.evidence)+'</p></details>'+demo+'</section>';
 }
-
-const toolProjectPages = {
-  cutt: {
-    summary:'从公仔模型生成可用于 NX 布尔减的槽腔布尔块，并检查裙摆和底座的贴合。',
-    action:'查看公仔与槽腔块',
-    visualTitle:'看清公仔和槽腔的贴合',
-    visualIntro:'先看半透明叠放，再切换到同角度的公仔和独立块体，对照裙摆、底座和槽腔外轮廓。',
-    views:[
-      ['cutt-overlay-cover','半透明叠放','长裙人物公仔叠放于半透明槽腔布尔块内'],
-      ['cutt-view-solid','槽腔布尔块','长裙人物对应的独立槽腔布尔块'],
-      ['cutt-view-figure','原始公仔','同角度的长裙人物公仔模型']
-    ],
-    steps:[
-      ['确认摆位','确定人物和底座在槽位里的方向。'],
-      ['检查轮廓','对照裙摆、底座和轮廓转折，查看生成的块体。'],
-      ['导出 STEP','以闭合实体交给 NX，用布尔减生成槽位。']
-    ],
-    outcome:'这个案例的块体外廓约 30.77 × 36.62 × 25.98 mm。'
-  },
-  'prepack-ppt': {
-    summary:'把装配模型和物料表转成装配图、爆炸图和分步装入视图，整理成预组装说明。',
-    action:'查看装入演示',
-    visualTitle:'从盒内布局到装入顺序',
-    visualIntro:'以通用演示件说明预组装方案的表达方式。切换视图，查看盒内位置、零件层级和装入顺序。',
-    views:[
-      ['prepack-packed','装配视图','通用演示件装入盒内后的完整布局'],
-      ['prepack-exploded','爆炸视图','通用演示件分层展开，展示底托、主件、上层配件的关系'],
-      ['prepack-sequence','装入顺序','通用演示件按底托、主件、上层配件的顺序装入']
-    ],
-    steps:[
-      ['核对输入','以三维装配和物料表确认配件与位置。'],
-      ['拆分装入步骤','用爆炸图说明层级，用分步图逐项交代装入顺序。'],
-      ['整理预组装 PPT','把装配图、爆炸图和分步视图编排进演示模板。']
-    ],
-    outcome:'演示图采用通用示例结构，展示方案如何表达。'
-  },
-  'auto-dimension': {
-    summary:'从 STEP 或 STL 模型生成待核对的尺寸，结合俯视和剖切检查后输出图纸。',
-    action:'查看标注图纸',
-    visualTitle:'同一件珍珠棉的两种图纸',
-    visualIntro:'女孩-VRG 内层珍珠棉，外廓 370 × 325 × 44 mm。切换工程尺寸图和工厂简图，查看台阶定位与对应高度。',
-    views:[
-      ['annotation-vrg-engineering','工程尺寸图','女孩-VRG 内层珍珠棉的工程尺寸图与台阶定位'],
-      ['annotation-vrg-factory','工厂简图','女孩-VRG 内层珍珠棉的俯视、轴测和颜色分区']
-    ],
-    steps:[
-      ['选择零件与剖切方向','导入模型，在俯视图上定位需要核对的台阶。'],
-      ['复核候选尺寸','检查 5 处台阶和整体外廓，共选取 24 项尺寸。'],
-      ['输出图纸','导出 PDF，工厂简图用同色标出俯视与轴测的对应区域。']
-    ]
-  }
-};
-
-function toolProjectShowcase(project){
-  const views=project.views.map(([key,label,alt],index)=>
-    '<div class="study-pair" data-state="'+index+'"><figure class="tool-project-view">'+
-    '<figcaption>'+esc(label)+'</figcaption>'+
-    img(key,esc(alt),index===0?'decoding="async" fetchpriority="high"':'loading="lazy" decoding="async"')+
-    '</figure></div>').join('');
-  const controls=project.views.map(([,label],index)=>
-    '<button type="button" data-state-button="'+index+'" aria-pressed="'+(index===0)+'">'+esc(label)+'</button>').join('');
-  return '<section class="study-board tool-project-showcase" id="tool-demo" aria-labelledby="tool-demo-title" tabindex="-1">'+
-    '<div class="tool-project-section-head"><h2 id="tool-demo-title">'+esc(project.visualTitle)+'</h2><p>'+esc(project.visualIntro)+'</p></div>'+
-    '<div class="tool-project-frame"><div class="study-switch" role="group" aria-label="切换演示视图" hidden>'+controls+'</div>'+views+'</div></section>';
-}
-
-function toolProjectPage(entry,project){
-  const home=link('/');
-  const software=link(galleryPath('software'));
-  const related=Object.keys(toolProjectPages).filter(id=>id!==entry.id).map(id=>items.find(item=>item.id===id));
-  const steps=project.steps.map(([label,description])=>'<li><h3>'+esc(label)+'</h3><p>'+esc(description)+'</p></li>').join('');
-  return '<article class="archive-detail tool-project">'+
-    '<div class="crumb tool-project-crumb"><a href="'+home+'">首页</a> / <a href="'+software+'">软件开发</a></div>'+
-    '<header class="pagehead tool-project-hero"><h1>'+esc(entry.name)+'</h1><p>'+esc(project.summary)+'</p>'+
-      '<div class="tool-project-actions">'+
-      '<a class="tool-project-primary" href="'+(OFFLINE?'#tool-demo':link(pathFor(entry))+'#tool-demo')+'" data-tool-jump>'+esc(project.action)+' <span aria-hidden="true">↓</span></a>'+
-      '<a class="tool-project-secondary" href="'+software+'">所有工程工具</a></div></header>'+
-    toolProjectShowcase(project)+
-    '<section class="tool-project-workflow"><div class="tool-project-section-head"><h2>工程流程</h2>'+
-      (project.outcome?'<p>'+esc(project.outcome)+'</p>':'')+'</div><ol>'+steps+'</ol></section>'+
-    (entry.film?'<section class="tool-project-inspection"><h2>旋转查看裙摆与底座</h2>'+inspectionFilm(entry)+'</section>':'')+
-    (entry.id==='cutt'?studyViews(entry.study):'')+
-    toolScreen(entry)+
-    '<nav class="tool-project-related" aria-label="更多个人工程工具"><h2>更多个人工程工具</h2><div>'+
-      related.map(item=>'<a href="'+link(pathFor(item))+'">'+esc(item.name)+' <span aria-hidden="true">↗</span></a>').join('')+
-      '<a href="'+home+'">返回个人主页 <span aria-hidden="true">↗</span></a></div></nav></article>';
-}
-
-function attachToolProjectJump(main){
-  const trigger=main.querySelector('[data-tool-jump]');
-  if(!trigger)return;
-  trigger.addEventListener('click',event=>{
-    if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-    event.preventDefault();
-    const target=main.querySelector('#tool-demo');
-    target.focus({preventScroll:true});
-    target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  });
-}
-
 
 function attachStackDemo(main){
   const slider=main.querySelector('[data-stack-count]');
@@ -467,6 +412,1545 @@ function attachStackDemo(main){
   };
 }
 
+const toolProjectPages = {
+  cutt: {
+    layout:'comparison',
+    summary:'把公仔 STL 减面、摆位并生成跟形槽腔布尔块，导出一个可在 NX 中做布尔减的闭合 STEP 实体。',
+    facts:[['项目','独立开发'],['输入','公仔 STL'],['交付','STEP 实体']],
+    visualTitle:'公仔与槽腔对照',
+    views:[
+      ['cutt-default-cover','半透明叠放','长裙公仔与半透明槽腔布尔块叠放'],
+      ['cutt-default-solid','槽腔布尔块','同角度的独立槽腔布尔块'],
+      ['cutt-default-figure','原始公仔','同角度的长裙人物公仔模型']
+    ],
+    steps:[
+      ['减面与摆位','先对 STL 减面，再确定人物及底座朝向。'],
+      ['检查槽腔贴合','在同一视角切换公仔、叠放和独立块体，检查裙摆和底座。'],
+      ['核验并导出','检查块体闭合性，导出单个 STEP 实体。']
+    ],
+    outcome:'沿槽口方向检查全部 50,000 个人物三角面。裙摆区域最小间隙约 1.00 mm，底座约 0.04 mm。'
+  },
+  'prepack-ppt': {
+    layout:'sequence',
+    summary:'把三维装配和物料表转成能按顺序查阅的预组装说明，交付装配图、爆炸图和分步图。',
+    visualTitle:'从盒内布局到装入顺序',
+    visualIntro:'用同一套演示件看最终位置、零件层级和装入先后。',
+    views:[
+      ['prepack-packed','装配视图','装配视图，通用演示件装入盒内后的完整布局','确认各件装好后的盒内位置。'],
+      ['prepack-exploded','爆炸视图','爆炸视图，通用演示件的分层展开','区分底托、主件和上层配件。'],
+      ['prepack-sequence','装入顺序','装入顺序，先放底托，再装主件，最后补齐上层配件','依次放入底托、主件和上层配件。']
+    ],
+    steps:[
+      ['核对装配与物料表','从三维装配确认零件位置，从物料表核对配件。'],
+      ['编排分步视图','按实际装入顺序组合装配图、爆炸图和分步图。'],
+      ['整理预组装 PPT','将视图编入模板，方便在评审时逐步说明。']
+    ]
+  },
+  'auto-dimension': {
+    layout:'drawing',
+    summary:'从三维零件生成候选尺寸，结合俯视和剖切逐项复核，再输出可用于工程核对和车间读图的 PDF。',
+    facts:[['输入','STEP / STL'],['输出','PDF 图纸']],
+    visualTitle:'女孩-VRG 内层珍珠棉',
+    drawingDetails:[['外廓尺寸','370 × 325 × 44 mm'],['已复核尺寸','24 项']],
+    views:[
+      ['annotation-vrg-engineering','工程尺寸图','女孩-VRG 内层珍珠棉的工程尺寸图与台阶定位'],
+      ['annotation-vrg-factory','工厂简图','女孩-VRG 内层珍珠棉的俯视、轴测和颜色分区']
+    ],
+    steps:[
+      ['选择零件与剖切方向','导入模型，在俯视图上定位需要核对的台阶。'],
+      ['复核候选尺寸','检查 5 处台阶以及整体外廓。'],
+      ['输出两种图纸','工程图用于精确核对。工厂简图用同色标出俯视图与轴测图的对应区域。']
+    ]
+  }
+};
+
+function toolProjectFacts(rows,className){
+  return '<dl class="'+className+'">'+rows.map(([label,value])=>
+    '<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
+}
+
+function toolProjectSectionHead(title,description,id){
+  return '<div class="tool-project-section-head"><h2'+(id?' id="'+id+'"':'')+'>'+esc(title)+'</h2>'+
+    (description?'<p>'+esc(description)+'</p>':'')+'</div>';
+}
+
+function toolProjectImage(key,alt,priority){
+  return '<figure class="tool-project-view">'+
+    img(key,esc(alt),priority?'decoding="async" fetchpriority="high"':'decoding="async" loading="lazy"')+'</figure>';
+}
+
+function toolProjectViewer(project){
+  const views=project.views.map(([key,,alt],index)=>
+    '<div class="study-pair" id="tool-view-'+index+'" data-state="'+index+'"'+(index?' hidden':'')+'>'+
+    toolProjectImage(key,alt,index===0)+'</div>').join('');
+  const controls=project.views.map(([,label],index)=>
+    '<button type="button" data-state-button="'+index+'" aria-controls="tool-view-'+index+
+    '" aria-pressed="'+(index===0)+'">'+esc(label)+'</button>').join('');
+  return '<section class="study-board tool-project-showcase" id="tool-demo" aria-labelledby="tool-demo-title">'+
+    '<div class="tool-project-frame"><div class="tool-project-toolbar">'+
+    '<p class="tool-project-view-label" id="tool-demo-title">'+esc(project.visualTitle)+'</p>'+
+    '<div class="tool-project-view-actions"><div class="study-switch" role="group" aria-label="切换视图" hidden>'+controls+'</div>'+
+    '<button type="button" class="tool-project-zoom" data-project-zoom aria-haspopup="dialog" hidden>放大</button></div></div>'+
+    '<div class="tool-project-canvas">'+views+'</div>'+
+    (project.drawingDetails?toolProjectFacts(project.drawingDetails,'tool-project-drawing-details'):'')+'</div></section>';
+}
+
+function toolProjectSequence(project){
+  const cards=project.views.map(([key,label,alt,description],index)=>
+    '<li><div class="tool-project-sequence-copy"><span class="sequence-number" aria-hidden="true">'+
+    String(index+1).padStart(2,'0')+'</span><h3>'+esc(label)+'</h3><p>'+esc(description)+'</p></div>'+
+    toolProjectImage(key,alt,index===0)+'</li>').join('');
+  return '<section class="tool-project-sequence" id="tool-demo" aria-labelledby="tool-demo-title">'+
+    toolProjectSectionHead(project.visualTitle,project.visualIntro,'tool-demo-title')+'<ol>'+cards+'</ol></section>';
+}
+
+function toolProjectPage(entry,project){
+  const home=link('/');
+  const software=link(galleryPath('software'));
+  const related=Object.keys(toolProjectPages).filter(id=>id!==entry.id).map(id=>items.find(item=>item.id===id));
+  const steps=project.steps.map(([label,description])=>'<li><h3>'+esc(label)+'</h3><p>'+esc(description)+'</p></li>').join('');
+  const name=entry.id==='cutt'?'<span class="tool-project-brand-name">CUTT</span> '+esc(entry.name.slice(5)):esc(entry.name);
+  const intro='<header class="pagehead tool-project-hero"><h1>'+name+'</h1><p>'+esc(project.summary)+'</p>'+
+    (project.facts?toolProjectFacts(project.facts,'tool-project-facts'):'')+'</header>';
+  return '<article class="archive-detail tool-project tool-project--'+project.layout+'">'+
+    '<div class="crumb tool-project-crumb"><a href="'+home+'">首页</a> / <a href="'+software+'">软件开发</a></div>'+
+    '<div class="tool-project-lead" data-enter>'+intro+
+      (project.layout==='sequence'?toolProjectSequence(project):toolProjectViewer(project))+'</div>'+
+    '<section class="tool-project-workflow">'+toolProjectSectionHead('工程流程',project.outcome)+'<ol>'+steps+'</ol></section>'+
+    (entry.film?'<section class="tool-project-inspection"><h2>裙摆与底座贴合演示</h2>'+inspectionFilm(entry)+'</section>':'')+
+    (entry.id==='cutt'?studyViews(entry.study):'')+toolScreen(entry,false)+
+    '<nav class="tool-project-related" aria-label="更多个人工程工具"><h2>更多个人工程工具</h2><div>'+
+      related.map(item=>'<a href="'+link(pathFor(item))+'">'+esc(item.name)+' <span aria-hidden="true">↗</span></a>').join('')+
+      '<a href="'+home+'">返回个人主页 <span aria-hidden="true">↗</span></a></div></nav></article>';
+}
+
+const boardgameIcons=[
+ {
+  "id": "lp-001",
+  "name": "四面骰 D4",
+  "category": "骰子",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-002",
+  "name": "点数骰 D6",
+  "category": "骰子",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-003",
+  "name": "八面骰 D8",
+  "category": "骰子",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-004",
+  "name": "十面骰 D10",
+  "category": "骰子",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-005",
+  "name": "十二面骰 D12",
+  "category": "骰子",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-006",
+  "name": "二十面骰 D20",
+  "category": "骰子",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-007",
+  "name": "便携沙漏",
+  "category": "计时与回合",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-008",
+  "name": "木架沙漏",
+  "category": "计时与回合",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-009",
+  "name": "回合计数盘",
+  "category": "计时与回合",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-010",
+  "name": "随机转盘",
+  "category": "计时与回合",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-011",
+  "name": "首位玩家标记",
+  "category": "计时与回合",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-012",
+  "name": "计分轨与指示棋",
+  "category": "计时与回合",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-013",
+  "name": "单张游戏牌",
+  "category": "卡牌",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-014",
+  "name": "单张牌背",
+  "category": "卡牌",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-015",
+  "name": "抽牌堆",
+  "category": "卡牌",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-016",
+  "name": "扇形手牌",
+  "category": "卡牌",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-017",
+  "name": "方形状态牌",
+  "category": "卡牌",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-018",
+  "name": "入套卡牌",
+  "category": "卡牌",
+  "page": 1,
+  "section": "骰子、计时与卡牌"
+ },
+ {
+  "id": "lp-019",
+  "name": "木质玩家米宝",
+  "category": "公仔与棋子",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-020",
+  "name": "探险家公仔",
+  "category": "公仔与棋子",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-021",
+  "name": "法师公仔",
+  "category": "公仔与棋子",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-022",
+  "name": "机器人公仔",
+  "category": "公仔与棋子",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-023",
+  "name": "幼龙公仔",
+  "category": "公仔与棋子",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-024",
+  "name": "人物纸立牌",
+  "category": "公仔与棋子",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-025",
+  "name": "资源木方",
+  "category": "资源与地图",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-026",
+  "name": "金币筹码",
+  "category": "资源与地图",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-027",
+  "name": "木材资源",
+  "category": "资源与地图",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-028",
+  "name": "宝石资源",
+  "category": "资源与地图",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-029",
+  "name": "六角地形板块",
+  "category": "资源与地图",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-030",
+  "name": "抽取布袋",
+  "category": "资源与地图",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-031",
+  "name": "规则书",
+  "category": "基础配件",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-032",
+  "name": "折叠版图",
+  "category": "基础配件",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-033",
+  "name": "卡牌堆",
+  "category": "基础配件",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-034",
+  "name": "木质米宝",
+  "category": "基础配件",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-035",
+  "name": "六面骰",
+  "category": "基础配件",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-036",
+  "name": "冲切板",
+  "category": "基础配件",
+  "page": 2,
+  "section": "棋子、资源与基础配件"
+ },
+ {
+  "id": "lp-037",
+  "name": "公仔",
+  "category": "开发与打样",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-038",
+  "name": "物料清单",
+  "category": "开发与打样",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-039",
+  "name": "印刷色样",
+  "category": "开发与打样",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-040",
+  "name": "刀模展开图",
+  "category": "开发与打样",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-041",
+  "name": "签样卡",
+  "category": "开发与打样",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-042",
+  "name": "配件袋",
+  "category": "开发与打样",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-043",
+  "name": "吸塑底托",
+  "category": "包装与装箱",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-044",
+  "name": "彩盒底盒",
+  "category": "包装与装箱",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-045",
+  "name": "彩盒盒盖",
+  "category": "包装与装箱",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-046",
+  "name": "纸内衬",
+  "category": "包装与装箱",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-047",
+  "name": "运输外箱",
+  "category": "包装与装箱",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-048",
+  "name": "木托盘",
+  "category": "包装与装箱",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-049",
+  "name": "印刷机",
+  "category": "生产与物流",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-050",
+  "name": "模切机",
+  "category": "生产与物流",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-051",
+  "name": "分拣工作台",
+  "category": "生产与物流",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-052",
+  "name": "检重秤",
+  "category": "生产与物流",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-053",
+  "name": "厢式货车",
+  "category": "生产与物流",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-054",
+  "name": "仓储货架",
+  "category": "生产与物流",
+  "page": 3,
+  "section": "开发、包装与生产"
+ },
+ {
+  "id": "lp-055",
+  "name": "木屋",
+  "category": "异形木件",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-056",
+  "name": "城堡",
+  "category": "异形木件",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-057",
+  "name": "蒸汽机车",
+  "category": "异形木件",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-058",
+  "name": "帆船",
+  "category": "异形木件",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-059",
+  "name": "松树",
+  "category": "异形木件",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-060",
+  "name": "马形棋",
+  "category": "异形木件",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-061",
+  "name": "手牌架",
+  "category": "玩家工具",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-062",
+  "name": "骰塔",
+  "category": "玩家工具",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-063",
+  "name": "掷骰盘",
+  "category": "玩家工具",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-064",
+  "name": "玩家屏风",
+  "category": "玩家工具",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-065",
+  "name": "双层玩家板",
+  "category": "玩家工具",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-066",
+  "name": "筹码架",
+  "category": "玩家工具",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-067",
+  "name": "生命标记",
+  "category": "状态标记与地图",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-068",
+  "name": "行动标记",
+  "category": "状态标记与地图",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-069",
+  "name": "目标旗",
+  "category": "状态标记与地图",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-070",
+  "name": "钥匙标记",
+  "category": "状态标记与地图",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-071",
+  "name": "拼接地图板",
+  "category": "状态标记与地图",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-072",
+  "name": "生命计数转盘",
+  "category": "状态标记与地图",
+  "page": 4,
+  "section": "木件、玩家工具与标记"
+ },
+ {
+  "id": "lp-073",
+  "name": "EVA 公仔内衬",
+  "category": "包装与防护",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-074",
+  "name": "珍珠棉护角",
+  "category": "包装与防护",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-075",
+  "name": "气泡袋",
+  "category": "包装与防护",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-076",
+  "name": "天地盖套盒",
+  "category": "包装与防护",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-077",
+  "name": "卡牌纸盒",
+  "category": "包装与防护",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-078",
+  "name": "预组装分件盘",
+  "category": "包装与防护",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-079",
+  "name": "机制草图",
+  "category": "设计阶段",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-080",
+  "name": "回合流程板",
+  "category": "设计阶段",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-081",
+  "name": "白模原型",
+  "category": "设计阶段",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-082",
+  "name": "卡牌版式稿",
+  "category": "设计阶段",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-083",
+  "name": "配件尺寸图",
+  "category": "设计阶段",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-084",
+  "name": "盒内布局稿",
+  "category": "设计阶段",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-085",
+  "name": "试玩记录桌",
+  "category": "测试阶段",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-086",
+  "name": "规则盲测",
+  "category": "测试阶段",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-087",
+  "name": "平衡性对照",
+  "category": "测试阶段",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-088",
+  "name": "实物试装",
+  "category": "测试阶段",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-089",
+  "name": "运输测试",
+  "category": "测试阶段",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-090",
+  "name": "修订复测单",
+  "category": "测试阶段",
+  "page": 5,
+  "section": "包装防护、设计与测试"
+ },
+ {
+  "id": "lp-091",
+  "name": "场景部件·场地底板",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-092",
+  "name": "场景部件·工作室采光窗",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-093",
+  "name": "场景部件·卡稿灵感墙",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-094",
+  "name": "场景部件·回合流程白板",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-095",
+  "name": "场景部件·参考游戏书架",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-096",
+  "name": "场景部件·观察员座椅",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-097",
+  "name": "场景部件·灰蓝上衣观察员",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-098",
+  "name": "场景部件·试玩主持人",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-099",
+  "name": "场景部件·中央试玩长桌",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-100",
+  "name": "场景部件·桌面地图白模",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-101",
+  "name": "场景部件·行动米宝组",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-102",
+  "name": "场景部件·抽牌堆",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-103",
+  "name": "场景部件·弃牌堆",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-104",
+  "name": "场景部件·桌面点数骰",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-105",
+  "name": "场景部件·规则手册",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-106",
+  "name": "场景部件·玩家座椅",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-107",
+  "name": "场景部件·测试玩家",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-108",
+  "name": "场景部件·记录员工位",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-109",
+  "name": "场景部件·卡表显示器",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-110",
+  "name": "场景部件·待修改卡牌",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-111",
+  "name": "场景部件·卡表编辑",
+  "category": "场景部件",
+  "page": 9,
+  "section": "设计工作室与试玩桌"
+ },
+ {
+  "id": "lp-112",
+  "name": "场景部件·样品室采光窗",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-113",
+  "name": "场景部件·工程样架",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-114",
+  "name": "场景部件·平板裁切打样台",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-115",
+  "name": "场景部件·打样技术员",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-116",
+  "name": "场景部件·样盒试装台",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-117",
+  "name": "场景部件·开盖样盒",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-118",
+  "name": "场景部件·分格吸塑样托",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-119",
+  "name": "场景部件·样卡堆",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-120",
+  "name": "场景部件·尺寸量尺",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-121",
+  "name": "场景部件·试装工程师",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-122",
+  "name": "场景部件·待核对样件推车",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-123",
+  "name": "场景部件·样盒留样台",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-124",
+  "name": "场景部件·样盒称重台",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-125",
+  "name": "场景部件·带盖样盒",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-126",
+  "name": "场景部件·留样记录",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-127",
+  "name": "场景部件·质量记录员",
+  "category": "场景部件",
+  "page": 10,
+  "section": "工程打样与样盒试装"
+ },
+ {
+  "id": "lp-128",
+  "name": "场景部件·装配区采光窗",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-129",
+  "name": "场景部件·配件备料架",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-130",
+  "name": "场景部件·待用里盒架",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-131",
+  "name": "场景部件·配料工位",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-132",
+  "name": "场景部件·木件料盘",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-133",
+  "name": "场景部件·骰子料盘",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-134",
+  "name": "场景部件·配料员工",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-135",
+  "name": "场景部件·装配员",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-136",
+  "name": "场景部件·装盒滚道",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-137",
+  "name": "场景部件·待装内衬",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-138",
+  "name": "场景部件·半成品开盒",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-139",
+  "name": "场景部件·待装卡牌",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-140",
+  "name": "场景部件·已合盖桌游",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-141",
+  "name": "场景部件·装盒操作员",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-142",
+  "name": "场景部件·外箱封装台",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-143",
+  "name": "场景部件·封箱压带器",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-144",
+  "name": "场景部件·待复核外箱",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-145",
+  "name": "场景部件·复核员",
+  "category": "场景部件",
+  "page": 11,
+  "section": "配件齐套与预组装线"
+ },
+ {
+  "id": "lp-146",
+  "name": "场景部件·场地底板（室外）",
+  "category": "场景部件",
+  "page": 12,
+  "section": "成品仓库与装车月台"
+ },
+ {
+  "id": "lp-147",
+  "name": "场景部件·双门仓库与月台",
+  "category": "场景部件",
+  "page": 12,
+  "section": "成品仓库与装车月台"
+ },
+ {
+  "id": "lp-148",
+  "name": "场景部件·仓库货架",
+  "category": "场景部件",
+  "page": 12,
+  "section": "成品仓库与装车月台"
+ },
+ {
+  "id": "lp-149",
+  "name": "场景部件·库门待运托盘",
+  "category": "场景部件",
+  "page": 12,
+  "section": "成品仓库与装车月台"
+ },
+ {
+  "id": "lp-150",
+  "name": "场景部件·厢式货车",
+  "category": "场景部件",
+  "page": 12,
+  "section": "成品仓库与装车月台"
+ },
+ {
+  "id": "lp-151",
+  "name": "场景部件·空木托盘",
+  "category": "场景部件",
+  "page": 12,
+  "section": "成品仓库与装车月台"
+ },
+ {
+  "id": "lp-152",
+  "name": "场景部件·仓储叉车",
+  "category": "场景部件",
+  "page": 12,
+  "section": "成品仓库与装车月台"
+ },
+ {
+  "id": "lp-153",
+  "name": "整景·设计工作室与试玩桌",
+  "category": "整景",
+  "page": 13,
+  "section": "设计试玩与样盒试装"
+ },
+ {
+  "id": "lp-154",
+  "name": "整景·工程打样与样盒试装",
+  "category": "整景",
+  "page": 13,
+  "section": "设计试玩与样盒试装"
+ },
+ {
+  "id": "lp-155",
+  "name": "整景·配件齐套与预组装线",
+  "category": "整景",
+  "page": 14,
+  "section": "预组装与仓储交运"
+ },
+ {
+  "id": "lp-156",
+  "name": "整景·成品仓库与装车月台",
+  "category": "整景",
+  "page": 14,
+  "section": "预组装与仓储交运"
+ },
+ {
+  "id": "lp-157",
+  "name": "瓦楞护角",
+  "category": "包装与防护",
+  "page": 6,
+  "section": "包装与防护 · 缓冲与固定"
+ },
+ {
+  "id": "lp-158",
+  "name": "瓦楞护边",
+  "category": "包装与防护",
+  "page": 6,
+  "section": "包装与防护 · 缓冲与固定"
+ },
+ {
+  "id": "lp-159",
+  "name": "瓦楞井字隔板",
+  "category": "包装与防护",
+  "page": 6,
+  "section": "包装与防护 · 缓冲与固定"
+ },
+ {
+  "id": "lp-160",
+  "name": "瓦楞围框",
+  "category": "包装与防护",
+  "page": 6,
+  "section": "包装与防护 · 缓冲与固定"
+ },
+ {
+  "id": "lp-161",
+  "name": "蜂窝纸板垫",
+  "category": "包装与防护",
+  "page": 6,
+  "section": "包装与防护 · 缓冲与固定"
+ },
+ {
+  "id": "lp-162",
+  "name": "EPE 定位端衬",
+  "category": "包装与防护",
+  "page": 6,
+  "section": "包装与防护 · 缓冲与固定"
+ },
+ {
+  "id": "lp-163",
+  "name": "充气葫芦膜",
+  "category": "包装与防护",
+  "page": 6,
+  "section": "包装与防护 · 缓冲与固定"
+ },
+ {
+  "id": "lp-164",
+  "name": "托盘缠绕膜",
+  "category": "包装与防护",
+  "page": 6,
+  "section": "包装与防护 · 缓冲与固定"
+ },
+ {
+  "id": "lp-165",
+  "name": "裁切与压痕线",
+  "category": "刀线设计",
+  "page": 7,
+  "section": "刀线设计 · 结构与线型"
+ },
+ {
+  "id": "lp-166",
+  "name": "半穿切（吻切）",
+  "category": "刀线设计",
+  "page": 7,
+  "section": "刀线设计 · 结构与线型"
+ },
+ {
+  "id": "lp-167",
+  "name": "打孔撕线",
+  "category": "刀线设计",
+  "page": 7,
+  "section": "刀线设计 · 结构与线型"
+ },
+ {
+  "id": "lp-168",
+  "name": "插舌与锁口",
+  "category": "刀线设计",
+  "page": 7,
+  "section": "刀线设计 · 结构与线型"
+ },
+ {
+  "id": "lp-169",
+  "name": "糊口与粘接区",
+  "category": "刀线设计",
+  "page": 7,
+  "section": "刀线设计 · 结构与线型"
+ },
+ {
+  "id": "lp-170",
+  "name": "出血与安全区",
+  "category": "刀线设计",
+  "page": 7,
+  "section": "刀线设计 · 结构与线型"
+ },
+ {
+  "id": "lp-171",
+  "name": "刀线拼版与排废",
+  "category": "刀线设计",
+  "page": 7,
+  "section": "刀线设计 · 结构与线型"
+ },
+ {
+  "id": "lp-172",
+  "name": "瓦楞楞向标注",
+  "category": "刀线设计",
+  "page": 7,
+  "section": "刀线设计 · 结构与线型"
+ },
+ {
+  "id": "lp-173",
+  "name": "产品定位简报",
+  "category": "设计阶段",
+  "page": 8,
+  "section": "设计阶段 · 从定位到改版"
+ },
+ {
+  "id": "lp-174",
+  "name": "玩家旅程图",
+  "category": "设计阶段",
+  "page": 8,
+  "section": "设计阶段 · 从定位到改版"
+ },
+ {
+  "id": "lp-175",
+  "name": "胜利条件树",
+  "category": "设计阶段",
+  "page": 8,
+  "section": "设计阶段 · 从定位到改版"
+ },
+ {
+  "id": "lp-176",
+  "name": "卡牌信息层级",
+  "category": "设计阶段",
+  "page": 8,
+  "section": "设计阶段 · 从定位到改版"
+ },
+ {
+  "id": "lp-177",
+  "name": "图标语义对照",
+  "category": "设计阶段",
+  "page": 8,
+  "section": "设计阶段 · 从定位到改版"
+ },
+ {
+  "id": "lp-178",
+  "name": "组件数量矩阵",
+  "category": "设计阶段",
+  "page": 8,
+  "section": "设计阶段 · 从定位到改版"
+ },
+ {
+  "id": "lp-179",
+  "name": "模块爆炸图",
+  "category": "设计阶段",
+  "page": 8,
+  "section": "设计阶段 · 从定位到改版"
+ },
+ {
+  "id": "lp-180",
+  "name": "版本差异审阅",
+  "category": "设计阶段",
+  "page": 8,
+  "section": "设计阶段 · 从定位到改版"
+ }
+]
+;
+function boardgameIconProject(entry) {
+  const categories = [...new Set(boardgameIcons.map(icon => icon.category))];
+  const options = categories.map(name => '<option>'+esc(name)+'</option>').join('');
+  const cards = boardgameIcons.map(icon => {
+    const number = icon.id.slice(3);
+    return '<button class="bi-card" type="button" data-board-icon="'+icon.id+'" data-category="'+esc(icon.category)+'" data-number="'+number+'" data-page="'+icon.page+'">'+
+      '<span class="bi-frame">'+img(icon.id,'','loading="lazy" decoding="async"')+'</span>'+
+      '<span class="bi-number">'+number+'</span><span class="bi-name">'+esc(icon.name)+'</span></button>';
+  }).join('');
+  return '<article class="boardgame-library"><header class="pagehead"><div class="crumb"><a href="'+link('/works/')+'">作品</a> / <a href="'+link(galleryPath(entry.cat))+'">'+cats[entry.cat]+'</a></div>'+
+    '<h1>'+esc(entry.name)+'</h1><p>我为桌游配件、包装打样和生产场景开发了 180 个图标。每个图标都可以单独放大查看。</p>'+
+    '<a class="textlink" href="'+asset('boardgame-master')+'" download="朗印文化桌游图标库（180个母版）.pdf">下载 14 页母版 PDF ↓</a></header>'+
+    '<section aria-label="图标目录"><div class="bi-tools"><label>图标类别<select class="bi-filter"><option value="">全部类别</option>'+options+'</select></label>'+
+    '<label>查找图标<input class="bi-search" type="search" placeholder="名称或编号" autocomplete="off"></label>'+
+    '<span class="bi-count" role="status" aria-live="polite">180 个图标</span></div><div class="bi-grid">'+cards+'</div>'+
+    '<p class="bi-empty" hidden>没有匹配的图标。可以换一个名称或编号。</p></section>'+
+    '<dialog class="bi-dialog" aria-labelledby="bi-dialog-title"><div class="bi-bar"><strong id="bi-dialog-title"></strong><button type="button" data-bi-close autofocus>关闭</button></div>'+
+    '<div class="bi-stage"><img alt=""></div><div class="bi-controls"><button type="button" data-bi-prev>上一个</button><span class="bi-caption"></span><button type="button" data-bi-next>下一个</button></div></dialog>'+
+    '<a class="textlink return-archive" href="'+link('/works/')+'">← 返回全部作品</a></article>';
+}
+
+function attachBoardgameIcons(main) {
+  const library = main.querySelector('.boardgame-library');
+  if (!library) return;
+  const cards = [...library.querySelectorAll('[data-board-icon]')];
+  const filter = library.querySelector('.bi-filter'), search = library.querySelector('.bi-search');
+  const dialog = library.querySelector('dialog'), large = dialog.querySelector('img');
+  const name = dialog.querySelector('strong'), caption = dialog.querySelector('.bi-caption');
+  const previous = dialog.querySelector('[data-bi-prev]'), next = dialog.querySelector('[data-bi-next]');
+  let visible = cards, active = 0, opener;
+  function update() {
+    const query = search.value.trim().toLowerCase();
+    visible = cards.filter(card => {
+      const matches = (!filter.value || filter.value===card.dataset.category) &&
+        [card.dataset.boardIcon,card.dataset.category,card.querySelector('.bi-name').textContent].some(value => value.toLowerCase().includes(query));
+      card.hidden = !matches;
+      return matches;
+    });
+    library.querySelector('.bi-count').textContent = visible.length+' 个图标';
+    library.querySelector('.bi-empty').hidden = visible.length>0;
+  }
+  function show(index) {
+    active = Math.max(0, Math.min(index, visible.length-1));
+    const card = visible[active];
+    const title = card.querySelector('.bi-name').textContent;
+    large.src = card.querySelector('img').src;
+    large.alt = title;
+    name.textContent = card.dataset.number+' · '+title;
+    caption.textContent = card.dataset.category+' · 母版第 '+card.dataset.page+' 页';
+    previous.disabled = active===0; next.disabled = active===visible.length-1;
+  }
+  filter.addEventListener('change',update);
+  search.addEventListener('input',update);
+  library.querySelector('.bi-grid').addEventListener('click', event => {
+    const card = event.target.closest('[data-board-icon]');
+    if (!card) return;
+    opener = card;
+    show(visible.indexOf(card));
+    dialog.showModal();
+  });
+  previous.addEventListener('click',()=>show(active-1));
+  next.addEventListener('click',()=>show(active+1));
+  dialog.querySelector('[data-bi-close]').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('keydown',event=>{
+    if (event.key==='ArrowLeft' || event.key==='ArrowRight') {
+      event.preventDefault();
+      show(active+(event.key==='ArrowLeft'?-1:1));
+    }
+  });
+  dialog.addEventListener('click',event=>{
+    const r=dialog.getBoundingClientRect();
+    if (event.target===dialog && (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)) dialog.close();
+  });
+  dialog.addEventListener('close',()=>{
+    if (!dialog.open && document.activeElement===document.body) opener?.focus({preventScroll:true});
+  });
+}
+
+const HERO_POSE={
+  "fps": 30,
+  "frames": 151,
+  "centerFrame": 75,
+  "centerPitchIndex": 4,
+  "wide": {
+    "width": 1600,
+    "height": 900
+  },
+  "tall": {
+    "width": 720,
+    "height": 1280
+  }
+}
+;
+const HERO_IDENTITY={"yawMin":-26,"yawMax":26,"pitchMin":-11,"pitchMax":11,"yawAtFirstColumn":-26,"pitchAtFirstRow":-11,"columns":49,"rows":13,"tileWidth":352,"tileHeight":352,"tilesPerSheet":13,"sheetColumns":7,"sourceRect":[233,251,384,384],"sourceScreenshotSize":[867,841],"sheetKeys":[["hero-identity-r0-s0","hero-identity-r0-s1","hero-identity-r0-s2","hero-identity-r0-s3"],["hero-identity-r1-s0","hero-identity-r1-s1","hero-identity-r1-s2","hero-identity-r1-s3"],["hero-identity-r2-s0","hero-identity-r2-s1","hero-identity-r2-s2","hero-identity-r2-s3"],["hero-identity-r3-s0","hero-identity-r3-s1","hero-identity-r3-s2","hero-identity-r3-s3"],["hero-identity-r4-s0","hero-identity-r4-s1","hero-identity-r4-s2","hero-identity-r4-s3"],["hero-identity-r5-s0","hero-identity-r5-s1","hero-identity-r5-s2","hero-identity-r5-s3"],["hero-identity-r6-s0","hero-identity-r6-s1","hero-identity-r6-s2","hero-identity-r6-s3"],["hero-identity-r7-s0","hero-identity-r7-s1","hero-identity-r7-s2","hero-identity-r7-s3"],["hero-identity-r8-s0","hero-identity-r8-s1","hero-identity-r8-s2","hero-identity-r8-s3"],["hero-identity-r9-s0","hero-identity-r9-s1","hero-identity-r9-s2","hero-identity-r9-s3"],["hero-identity-r10-s0","hero-identity-r10-s1","hero-identity-r10-s2","hero-identity-r10-s3"],["hero-identity-r11-s0","hero-identity-r11-s1","hero-identity-r11-s2","hero-identity-r11-s3"],["hero-identity-r12-s0","hero-identity-r12-s1","hero-identity-r12-s2","hero-identity-r12-s3"]],"neutralColumn":24,"neutralRow":6,"bytes":12110586,"anchors":[[[139.254,199.742],[141.292,199.864],[143.428,199.931],[145.626,199.964],[147.78,200.11],[150.125,200.181],[152.342,200.173],[154.697,200.328],[157.034,200.381],[159.306,200.52],[161.653,200.713],[163.891,200.781],[166.315,200.947],[168.687,201.049],[171.015,201.115],[173.514,201.278],[175.737,201.383],[178.211,201.5],[180.608,201.672],[182.924,201.777],[185.32,201.958],[187.703,202.089],[190.071,202.198],[192.422,202.363],[194.834,202.474],[197.114,202.63],[199.562,202.793],[201.942,202.945],[204.183,203.084],[206.581,203.21],[208.926,203.37],[211.201,203.508],[213.58,203.654],[215.795,203.767],[218.008,203.895],[220.298,203.993],[222.57,204.203],[224.889,204.433],[227.235,204.658],[229.411,204.849],[231.729,205.034],[234.109,205.246],[236.214,205.416],[238.473,205.587],[240.754,205.738],[242.792,205.909],[244.998,206.054],[247.262,206.203],[249.165,206.356]],[[140.191,195.82],[142.165,195.887],[144.361,195.892],[146.53,195.988],[148.732,196.08],[150.984,196.088],[153.136,196.234],[155.392,196.343],[157.586,196.411],[159.905,196.558],[162.273,196.707],[164.466,196.744],[166.83,196.966],[169.194,197.04],[171.479,197.139],[173.934,197.313],[176.16,197.411],[178.583,197.554],[180.967,197.689],[183.298,197.837],[185.634,197.988],[187.957,198.164],[190.309,198.306],[192.674,198.485],[194.999,198.61],[197.269,198.734],[199.664,198.899],[202.006,199.03],[204.261,199.171],[206.564,199.299],[208.852,199.397],[211.133,199.582],[213.434,199.68],[215.616,199.813],[217.836,199.934],[220.11,199.982],[222.237,200.137],[224.399,200.264],[226.696,200.431],[228.946,200.647],[231.199,200.835],[233.428,201.024],[235.657,201.228],[237.804,201.381],[240.123,201.615],[242.172,201.775],[244.2,201.96],[246.494,202.142],[248.49,202.346]],[[141.505,191.84],[143.417,191.915],[145.627,191.941],[147.72,192.05],[149.777,192.232],[151.93,192.271],[154.131,192.378],[156.332,192.518],[158.509,192.528],[160.803,192.725],[163.021,192.834],[165.197,192.907],[167.588,193.101],[169.82,193.218],[172.092,193.309],[174.464,193.461],[176.702,193.566],[179.041,193.734],[181.339,193.88],[183.602,194.012],[185.97,194.17],[188.214,194.34],[190.504,194.448],[192.86,194.599],[195.092,194.745],[197.389,194.815],[199.71,194.998],[201.974,195.08],[204.178,195.214],[206.448,195.317],[208.675,195.371],[210.878,195.566],[213.162,195.637],[215.367,195.738],[217.549,195.929],[219.756,196.018],[222.001,196.167],[224.13,196.304],[226.319,196.419],[228.505,196.654],[230.668,196.865],[232.888,197.076],[235.067,197.31],[237.293,197.542],[239.542,197.656],[241.491,197.882],[243.554,198.081],[245.646,198.187],[247.69,198.412]],[[142.554,187.832],[144.584,187.928],[146.716,188.047],[148.607,188.227],[150.76,188.243],[152.854,188.349],[154.991,188.508],[157.119,188.576],[159.284,188.621],[161.442,188.823],[163.607,188.896],[165.848,188.996],[168.123,189.181],[170.278,189.233],[172.615,189.383],[174.865,189.519],[177.079,189.647],[179.433,189.844],[181.681,190.011],[183.92,190.223],[186.264,190.417],[188.455,190.622],[190.68,190.808],[192.998,191.014],[195.276,191.168],[197.437,191.274],[199.748,191.424],[201.953,191.502],[204.095,191.57],[206.402,191.628],[208.56,191.702],[210.747,191.788],[212.939,191.938],[215.162,192.021],[217.266,192.155],[219.56,192.299],[221.66,192.397],[223.794,192.539],[225.98,192.696],[228.037,192.772],[230.075,192.92],[232.305,193.102],[234.471,193.287],[236.515,193.514],[238.59,193.646],[240.751,193.798],[242.793,193.953],[244.633,194.138],[246.76,194.346]],[[143.763,184.095],[145.808,184.188],[147.829,184.347],[149.709,184.421],[151.771,184.5],[153.852,184.597],[155.948,184.737],[157.986,184.821],[160.142,184.923],[162.297,185.071],[164.406,185.17],[166.595,185.318],[168.822,185.457],[170.951,185.538],[173.239,185.722],[175.416,185.891],[177.57,186.07],[179.937,186.315],[182.046,186.515],[184.347,186.8],[186.619,187.08],[188.744,187.366],[191.035,187.588],[193.3,187.825],[195.456,187.968],[197.62,188.052],[199.825,188.094],[202,188.09],[204.109,188.093],[206.281,188.019],[208.417,188.025],[210.573,188.081],[212.701,188.092],[214.838,188.128],[216.945,188.281],[219.011,188.368],[221.172,188.451],[223.344,188.614],[225.43,188.744],[227.434,188.874],[229.541,189.023],[231.574,189.126],[233.589,189.309],[235.729,189.498],[237.752,189.717],[239.863,189.89],[241.845,190.105],[243.643,190.279],[245.84,190.449]],[[145.003,180.554],[147.111,180.629],[148.893,180.76],[150.797,180.818],[152.933,180.931],[154.862,181.033],[156.922,181.091],[158.996,181.179],[161.063,181.304],[163.152,181.397],[165.269,181.462],[167.317,181.615],[169.481,181.729],[171.598,181.825],[173.807,182.006],[175.949,182.16],[178.049,182.377],[180.329,182.647],[182.444,182.906],[184.641,183.205],[186.929,183.549],[189.047,183.86],[191.233,184.115],[193.447,184.279],[195.58,184.432],[197.685,184.608],[199.824,184.64],[201.91,184.603],[204.008,184.575],[206.123,184.509],[208.214,184.471],[210.299,184.484],[212.384,184.464],[214.473,184.507],[216.523,184.603],[218.59,184.702],[220.716,184.785],[222.733,184.907],[224.865,185.051],[226.869,185.172],[228.931,185.307],[230.881,185.446],[232.924,185.591],[234.963,185.742],[237.056,185.937],[238.931,186.084],[240.979,186.278],[242.905,186.46],[244.914,186.642]],[[146.326,176.887],[148.178,176.946],[150.021,177.018],[152.019,177.089],[153.998,177.175],[155.921,177.267],[157.827,177.374],[159.897,177.475],[161.939,177.59],[163.968,177.694],[165.983,177.802],[168.017,177.916],[170.041,178.042],[172.196,178.196],[174.352,178.356],[176.373,178.553],[178.497,178.777],[180.69,179.035],[182.77,179.359],[184.953,179.705],[187.146,180.031],[189.228,180.384],[191.378,180.667],[193.556,180.838],[195.545,181.091],[197.717,181.15],[199.807,181.189],[201.806,181.123],[203.887,181.066],[205.963,181.013],[208.018,180.945],[210.024,180.898],[212.076,180.865],[214.119,180.911],[216.119,180.95],[218.184,181.045],[220.252,181.152],[222.276,181.276],[224.301,181.407],[226.31,181.527],[228.325,181.651],[230.281,181.783],[232.241,181.915],[234.28,182.053],[236.32,182.203],[238.225,182.353],[240.124,182.508],[242.061,182.675],[243.999,182.851]],[[147.731,173.431],[149.578,173.497],[151.314,173.565],[153.28,173.64],[155.085,173.737],[157.001,173.829],[158.925,173.907],[160.981,174.002],[162.834,174.09],[164.787,174.211],[166.814,174.316],[168.84,174.435],[170.774,174.526],[172.779,174.674],[174.935,174.828],[176.947,174.973],[179.032,175.179],[181.027,175.386],[183.158,175.661],[185.188,175.933],[187.374,176.264],[189.383,176.474],[191.495,176.801],[193.516,176.981],[195.709,177.208],[197.697,177.332],[199.741,177.402],[201.773,177.335],[203.68,177.287],[205.687,177.242],[207.745,177.132],[209.653,177.117],[211.691,177.115],[213.691,177.171],[215.63,177.228],[217.622,177.328],[219.605,177.508],[221.542,177.626],[223.56,177.772],[225.464,178.004],[227.469,178.136],[229.381,178.328],[231.33,178.458],[233.219,178.587],[235.256,178.733],[237.044,178.857],[238.907,179.007],[240.874,179.158],[242.79,179.343]],[[149.027,170.055],[150.791,170.112],[152.509,170.187],[154.335,170.267],[156.151,170.358],[158.091,170.421],[160.009,170.495],[161.878,170.569],[163.726,170.662],[165.703,170.762],[167.633,170.882],[169.578,170.968],[171.508,171.058],[173.522,171.189],[175.522,171.34],[177.537,171.467],[179.536,171.612],[181.525,171.807],[183.505,172.015],[185.546,172.259],[187.584,172.535],[189.593,172.74],[191.599,172.951],[193.631,173.119],[195.652,173.295],[197.664,173.37],[199.67,173.463],[201.592,173.482],[203.51,173.504],[205.477,173.495],[207.449,173.491],[209.398,173.541],[211.35,173.591],[213.273,173.69],[215.2,173.793],[217.167,173.948],[219.137,174.11],[221.043,174.221],[222.959,174.345],[224.864,174.512],[226.77,174.589],[228.704,174.797],[230.547,174.977],[232.279,175.085],[234.298,175.247],[236.202,175.358],[237.839,175.497],[239.669,175.638],[241.699,175.777]],[[150.42,166.742],[152.147,166.806],[153.873,166.883],[155.695,166.97],[157.393,167.043],[159.311,167.109],[161.037,167.189],[162.89,167.269],[164.66,167.363],[166.525,167.47],[168.478,167.578],[170.321,167.64],[172.258,167.729],[174.145,167.829],[176.154,167.966],[178.057,168.08],[180.076,168.211],[181.904,168.31],[183.897,168.493],[185.79,168.658],[187.854,168.895],[189.718,169.013],[191.73,169.23],[193.64,169.36],[195.656,169.525],[197.671,169.605],[199.536,169.74],[201.383,169.831],[203.305,169.841],[205.146,169.969],[207.107,169.957],[209.062,170.016],[210.862,170.11],[212.734,170.253],[214.653,170.355],[216.459,170.521],[218.42,170.68],[220.193,170.809],[222.095,170.922],[223.921,171.112],[225.828,171.234],[227.676,171.36],[229.575,171.55],[231.284,171.73],[233.175,171.857],[235.07,172.02],[236.863,172.138],[238.492,172.242],[240.457,172.381]],[[151.726,163.442],[153.47,163.519],[155.187,163.606],[156.921,163.663],[158.62,163.74],[160.356,163.812],[162.086,163.891],[163.884,163.971],[165.632,164.075],[167.511,164.168],[169.368,164.277],[171.214,164.336],[173.019,164.404],[174.915,164.497],[176.794,164.6],[178.698,164.702],[180.584,164.82],[182.423,164.905],[184.256,165.002],[186.18,165.147],[188.09,165.307],[189.974,165.407],[191.85,165.521],[193.762,165.642],[195.66,165.789],[197.539,165.912],[199.406,166.05],[201.258,166.136],[203.112,166.23],[204.95,166.344],[206.782,166.472],[208.588,166.568],[210.396,166.67],[212.272,166.797],[214.163,166.94],[215.979,167.091],[217.794,167.257],[219.569,167.382],[221.345,167.504],[223.182,167.677],[225.007,167.866],[226.845,167.976],[228.691,168.101],[230.415,168.276],[232.139,168.455],[234.034,168.611],[235.934,168.771],[237.573,168.863],[239.207,168.966]],[[153.367,160.397],[155.088,160.474],[156.598,160.495],[158.215,160.586],[159.952,160.657],[161.662,160.739],[163.248,160.78],[165.022,160.884],[166.691,160.946],[168.408,161.035],[170.272,161.143],[172.055,161.239],[173.872,161.307],[175.56,161.338],[177.448,161.447],[179.344,161.556],[181.134,161.653],[182.958,161.737],[184.673,161.818],[186.585,161.968],[188.354,162.071],[190.231,162.169],[191.986,162.255],[193.772,162.374],[195.676,162.513],[197.549,162.641],[199.298,162.789],[201.045,162.902],[202.89,163.002],[204.569,163.151],[206.402,163.286],[208.128,163.404],[209.929,163.503],[211.644,163.677],[213.52,163.831],[215.191,163.941],[216.997,164.113],[218.677,164.273],[220.445,164.394],[222.283,164.582],[223.981,164.699],[225.577,164.856],[227.405,164.991],[229.161,165.133],[230.851,165.321],[232.42,165.437],[234.301,165.602],[236.021,165.728],[237.65,165.835]],[[154.912,157.389],[156.427,157.415],[157.91,157.444],[159.559,157.53],[161.175,157.62],[162.776,157.662],[164.337,157.721],[166.057,157.779],[167.727,157.839],[169.451,157.924],[171.126,158.021],[172.913,158.118],[174.676,158.229],[176.364,158.267],[178.014,158.313],[179.824,158.404],[181.61,158.505],[183.35,158.565],[185.055,158.644],[186.83,158.74],[188.597,158.844],[190.354,158.916],[192.106,158.998],[193.899,159.111],[195.685,159.243],[197.432,159.379],[199.18,159.527],[200.934,159.642],[202.668,159.765],[204.366,159.915],[206.048,160.091],[207.766,160.206],[209.493,160.327],[211.23,160.503],[212.952,160.695],[214.631,160.807],[216.306,160.937],[217.999,161.082],[219.696,161.238],[221.395,161.354],[223.091,161.489],[224.694,161.637],[226.297,161.803],[228.047,161.947],[229.805,162.106],[231.373,162.219],[232.951,162.346],[234.666,162.469],[236.378,162.605]]]};
+const HERO_EYES={"texture":"hero-ocular-detail","patchWidth":56,"patchHeight":34,"cellsPerRow":24,"origins":[[[82,178,151,180],[84,178,153,180],[85,178,156,181],[87,178,158,181],[89,178,160,181],[91,178,163,181],[93,178,166,181],[95,178,168,181],[97,178,170,181],[99,178,173,181],[101,178,175,181],[103,178,177,182],[105,178,180,182],[107,178,182,182],[110,178,185,182],[112,179,187,182],[114,179,189,182],[116,179,192,182],[118,179,194,182],[121,179,196,183],[123,179,198,183],[125,179,201,183],[127,179,203,183],[130,180,205,183],[132,180,207,183],[134,180,209,183],[137,180,212,184],[139,180,214,184],[141,180,216,184],[144,180,218,184],[146,180,220,184],[148,181,222,184],[151,181,224,185],[153,181,226,185],[155,181,228,185],[157,181,230,185],[160,181,232,185],[162,181,234,185],[165,182,236,186],[167,182,238,186],[170,182,239,186],[172,182,241,186],[174,182,243,186],[177,183,245,187],[179,183,247,187],[181,183,248,187],[184,183,250,187],[186,183,252,187],[188,184,253,187]],[[83,174,152,176],[85,174,154,177],[86,174,157,177],[88,174,159,177],[90,174,162,177],[92,174,164,177],[94,174,166,177],[96,174,169,177],[98,174,171,177],[100,174,173,177],[102,174,176,177],[104,174,178,178],[106,175,180,178],[108,175,183,178],[110,175,185,178],[112,175,187,178],[114,175,190,178],[117,175,192,178],[119,175,194,179],[121,175,197,179],[123,175,199,179],[125,176,201,179],[128,176,203,179],[130,176,205,180],[132,176,208,180],[134,176,210,180],[137,176,212,180],[139,176,214,180],[141,177,216,180],[144,177,218,181],[146,177,220,181],[148,177,222,181],[150,177,224,181],[153,177,226,181],[155,177,228,181],[157,177,230,181],[160,177,232,181],[162,177,233,182],[164,178,235,182],[167,178,237,182],[169,178,239,182],[171,178,241,182],[174,179,243,182],[176,179,244,183],[178,179,246,183],[181,179,248,183],[183,179,249,183],[185,180,251,183],[188,180,252,183]],[[84,170,153,173],[86,170,156,173],[88,170,158,173],[89,170,160,173],[91,170,163,173],[93,170,165,173],[95,170,167,174],[97,171,170,174],[98,171,172,174],[101,171,174,174],[102,171,176,174],[104,171,179,174],[107,171,181,174],[109,171,183,175],[111,171,186,175],[113,171,188,175],[115,171,190,175],[117,171,192,175],[119,172,195,175],[121,172,197,175],[123,172,199,175],[126,172,201,176],[128,172,203,176],[130,172,206,176],[132,172,208,176],[134,172,210,176],[137,173,212,176],[139,173,214,176],[141,173,216,177],[143,173,218,177],[145,173,220,177],[148,173,222,177],[150,173,224,177],[152,173,226,177],[155,173,228,177],[157,173,229,177],[159,174,231,177],[161,174,233,178],[164,174,235,178],[166,174,237,178],[168,174,238,178],[171,174,240,178],[173,175,242,179],[175,175,244,179],[178,175,245,179],[180,175,247,179],[182,176,248,179],[185,176,250,179],[187,176,251,180]],[[85,166,155,169],[87,166,157,169],[89,166,159,170],[90,167,161,170],[92,167,164,170],[94,167,166,170],[96,167,168,170],[97,167,171,170],[99,167,173,170],[101,167,175,170],[103,167,177,170],[105,167,179,170],[107,167,182,171],[109,167,184,171],[111,167,186,171],[113,168,188,171],[115,168,191,171],[117,168,193,171],[119,168,195,172],[121,168,197,172],[124,168,199,172],[126,168,201,172],[128,169,203,172],[130,169,206,173],[132,169,208,173],[134,169,210,173],[137,169,212,173],[139,169,214,173],[141,169,216,173],[143,169,218,173],[145,169,220,173],[148,170,222,173],[150,170,224,174],[152,170,225,174],[154,170,227,174],[157,170,229,174],[159,170,231,174],[161,170,233,174],[163,170,234,174],[165,170,236,175],[168,171,238,175],[170,171,239,175],[172,171,241,175],[174,171,243,175],[177,171,244,175],[179,171,246,175],[181,172,247,175],[183,172,249,176],[186,172,250,176]],[[86,163,156,166],[88,163,158,166],[90,163,160,166],[91,163,163,166],[93,163,165,166],[95,163,167,166],[97,163,169,166],[98,163,171,167],[100,163,174,167],[102,163,176,167],[104,163,178,167],[106,164,180,167],[108,164,182,167],[110,164,184,167],[112,164,187,167],[114,164,189,168],[116,164,191,168],[118,164,193,168],[120,165,195,168],[122,165,198,169],[124,165,200,169],[126,165,202,169],[128,166,204,169],[130,166,206,170],[132,166,208,170],[134,166,210,170],[137,166,212,170],[139,166,214,170],[141,166,216,170],[143,166,218,170],[145,166,220,170],[147,166,221,170],[150,166,223,170],[152,166,225,170],[154,166,227,170],[156,166,229,170],[158,166,231,170],[161,167,232,170],[163,167,234,171],[165,167,236,171],[167,167,237,171],[169,167,239,171],[171,167,240,171],[174,167,242,171],[176,168,244,171],[178,168,245,172],[180,168,246,172],[182,168,248,172],[185,168,249,172]],[[88,159,157,162],[89,160,159,163],[91,160,161,163],[92,160,164,163],[94,160,166,163],[96,160,168,163],[97,160,170,163],[99,160,172,163],[101,160,174,163],[103,160,177,163],[104,160,179,164],[106,160,181,164],[108,160,183,164],[110,160,185,164],[112,160,187,164],[114,161,189,164],[116,161,192,164],[118,161,194,165],[120,161,196,165],[122,162,198,165],[124,162,200,166],[126,162,202,166],[128,162,204,166],[130,163,206,166],[132,163,208,166],[134,163,210,167],[137,163,212,167],[139,163,214,167],[141,163,216,167],[143,163,217,167],[145,163,219,167],[147,163,221,167],[149,163,223,167],[151,163,225,167],[153,163,226,167],[155,163,228,167],[158,163,230,167],[160,163,231,167],[162,163,233,167],[164,163,235,167],[166,163,236,167],[168,164,238,167],[170,164,240,168],[173,164,241,168],[175,164,243,168],[177,164,244,168],[179,164,245,168],[181,165,247,168],[184,165,248,168]],[[89,156,158,159],[90,156,161,159],[92,156,163,159],[94,156,165,159],[95,156,167,159],[97,156,169,159],[98,156,171,160],[100,157,173,160],[102,157,175,160],[104,157,177,160],[105,157,180,160],[107,157,182,160],[109,157,184,160],[111,157,186,160],[113,157,188,161],[115,157,190,161],[117,158,192,161],[119,158,194,161],[121,158,196,162],[122,158,198,162],[125,159,200,162],[127,159,202,163],[129,159,204,163],[131,159,206,163],[132,160,208,163],[134,160,210,163],[137,160,212,164],[139,160,214,164],[141,160,215,163],[143,159,217,163],[145,159,219,163],[147,159,221,163],[149,159,222,163],[151,159,224,163],[153,159,226,163],[155,159,228,163],[157,159,229,164],[159,160,231,164],[161,160,232,164],[163,160,234,164],[166,160,236,164],[168,160,237,164],[170,160,239,164],[172,160,240,164],[174,161,242,164],[176,161,243,164],[178,161,244,164],[180,161,246,165],[182,161,247,165]],[[90,153,160,156],[92,153,162,156],[93,153,164,156],[95,153,166,156],[96,153,168,156],[98,153,170,156],[99,153,172,156],[101,153,174,156],[103,153,176,157],[104,153,178,157],[106,154,180,157],[108,154,182,157],[110,154,184,157],[111,154,186,157],[113,154,188,157],[115,154,190,157],[117,154,192,158],[119,154,194,158],[121,155,196,158],[123,155,198,159],[125,155,200,159],[127,155,202,159],[129,156,204,159],[131,156,206,160],[133,156,208,160],[134,156,210,160],[136,156,212,160],[138,156,214,160],[140,156,215,160],[142,156,217,160],[144,156,219,160],[146,156,220,160],[148,156,222,160],[150,156,224,160],[152,156,225,160],[155,156,227,160],[157,156,229,160],[158,156,230,160],[161,156,232,160],[163,157,233,161],[165,157,235,161],[167,157,236,161],[169,157,238,161],[171,157,239,161],[173,157,241,161],[175,157,242,161],[177,158,243,161],[179,158,245,161],[181,158,246,162]],[[91,150,161,153],[93,150,163,153],[94,150,165,153],[96,150,167,153],[97,150,169,153],[99,150,171,153],[100,150,173,153],[102,150,175,153],[104,150,177,153],[105,150,179,153],[107,150,181,154],[109,150,183,154],[110,150,185,154],[112,151,187,154],[114,151,189,154],[116,151,191,154],[118,151,193,154],[119,151,195,155],[121,151,197,155],[123,151,199,155],[125,152,201,155],[127,152,202,156],[129,152,204,156],[131,152,206,156],[133,152,208,156],[135,153,210,156],[136,153,212,156],[138,153,213,156],[140,153,215,156],[142,153,217,156],[144,153,218,156],[146,153,220,156],[148,153,222,156],[150,153,223,157],[152,153,225,157],[154,153,226,157],[156,153,228,157],[158,153,230,157],[160,153,231,157],[162,153,232,157],[164,153,234,157],[166,154,236,157],[168,154,237,158],[170,154,238,158],[172,154,240,158],[174,154,241,158],[176,154,242,158],[178,154,243,158],[180,154,245,158]],[[93,147,162,150],[94,147,165,150],[96,147,166,150],[97,147,168,150],[98,147,170,150],[100,147,172,150],[101,147,174,150],[103,147,176,150],[104,147,178,150],[106,147,180,150],[108,147,182,151],[109,147,184,151],[111,147,186,151],[113,147,188,151],[114,148,190,151],[116,148,191,151],[118,148,193,151],[120,148,195,151],[121,148,197,152],[123,148,199,152],[125,148,201,152],[127,149,202,152],[129,149,204,152],[131,149,206,153],[133,149,208,153],[135,149,210,153],[136,149,211,153],[138,149,213,153],[140,149,215,153],[142,149,216,153],[144,149,218,153],[146,149,220,153],[147,149,221,153],[149,149,223,153],[151,150,224,154],[153,150,226,154],[155,150,227,154],[157,150,229,154],[159,150,230,154],[161,150,232,154],[163,150,233,154],[165,150,235,154],[167,151,236,154],[169,151,237,155],[171,151,238,155],[173,151,240,155],[175,151,241,155],[177,151,242,155],[179,151,243,155]],[[94,144,164,147],[95,144,166,147],[97,144,168,147],[98,144,170,147],[100,144,172,147],[101,144,173,147],[102,144,175,147],[104,144,177,147],[105,144,179,147],[107,144,181,147],[109,144,183,148],[110,144,185,148],[112,144,186,148],[113,144,188,148],[115,144,190,148],[117,145,192,148],[119,145,194,148],[120,145,196,148],[122,145,197,148],[124,145,199,149],[125,145,201,149],[127,145,203,149],[129,145,204,149],[131,145,206,149],[133,146,208,149],[134,146,209,149],[136,146,211,150],[138,146,213,150],[140,146,214,150],[142,146,216,150],[143,146,218,150],[145,146,219,150],[147,146,221,150],[149,146,222,150],[151,146,224,150],[153,147,225,151],[155,147,227,151],[156,147,228,151],[158,147,229,151],[160,147,231,151],[162,147,232,151],[164,147,234,151],[166,148,235,151],[168,148,236,151],[170,148,237,152],[172,148,239,152],[174,148,240,152],[176,148,241,152],[177,148,242,152]],[[96,141,165,144],[97,141,167,144],[98,141,169,144],[100,141,171,144],[101,141,173,144],[102,141,174,144],[103,141,176,144],[105,141,178,144],[106,141,180,145],[108,141,182,145],[109,141,184,145],[111,142,185,145],[113,142,187,145],[114,142,189,145],[116,142,191,145],[117,142,193,145],[119,142,194,145],[121,142,196,145],[122,142,198,146],[124,142,199,146],[126,142,201,146],[127,142,203,146],[129,142,204,146],[131,142,206,146],[133,143,208,146],[134,143,209,146],[136,143,211,147],[138,143,212,147],[139,143,214,147],[141,143,216,147],[143,143,217,147],[145,143,219,147],[146,143,220,147],[148,143,222,147],[150,144,223,148],[152,144,224,148],[154,144,226,148],[156,144,227,148],[157,144,228,148],[159,144,230,148],[161,144,231,148],[163,144,232,148],[165,145,234,148],[167,145,235,148],[169,145,236,149],[170,145,237,149],[172,145,238,149],[174,145,239,149],[176,145,240,149]],[[97,138,167,141],[98,138,169,141],[99,138,170,141],[101,138,172,141],[102,138,174,142],[103,138,176,142],[104,138,177,142],[106,139,179,142],[107,139,181,142],[109,139,183,142],[110,139,184,142],[112,139,186,142],[113,139,188,142],[115,139,190,142],[116,139,191,142],[118,139,193,142],[120,139,195,143],[121,139,196,143],[123,139,198,143],[124,139,200,143],[126,139,201,143],[127,139,203,143],[129,139,204,143],[131,139,206,143],[132,140,208,143],[134,140,209,143],[136,140,211,144],[138,140,212,144],[139,140,214,144],[141,140,215,144],[143,140,217,144],[144,140,218,144],[146,140,220,144],[148,141,221,145],[149,141,222,145],[151,141,224,145],[153,141,225,145],[155,141,226,145],[157,141,228,145],[158,141,229,145],[160,141,230,145],[162,142,231,145],[163,142,232,145],[165,142,234,146],[167,142,235,146],[169,142,236,146],[171,142,237,146],[173,142,238,146],[175,142,239,146]]]};
+const HERO_NECK={"neckRect":[331,452,187,161],"seamRect":[343,490,159,99],"columns":49,"rows":13,"sheetColumns":7,"cellWidth":187,"cellHeight":260,"rowKeys":["hero-neck-r00","hero-neck-r01","hero-neck-r02","hero-neck-r03","hero-neck-r04","hero-neck-r05","hero-neck-r06","hero-neck-r07","hero-neck-r08","hero-neck-r09","hero-neck-r10","hero-neck-r11","hero-neck-r12"],"patch":{"wide":{"key":"hero-neck-clean-wide","rect":[722,505,139,154]},"tall":{"key":"hero-neck-clean-tall","rect":[268,642,164,183]}}};
+const HERO_REFERENCE={
+  "crop_xyxy": [
+    286,
+    265,
+    560,
+    585
+  ],
+  "crop_size": [
+    274,
+    320
+  ],
+  "reference_size": [
+    867,
+    841
+  ],
+  "crop_to_frame": {
+    "wide": [
+      [
+        1.0505741849082937,
+        -1.2222084631017652e-05,
+        649.2910057889317
+      ],
+      [
+        1.222208463101765e-05,
+        1.0505741849082937,
+        296.01055082918197
+      ]
+    ],
+    "tall": [
+      [
+        1.2521378366639548,
+        -1.4567019473015229e-05,
+        180.3759080623895
+      ],
+      [
+        1.4567019473015229e-05,
+        1.2521378366639548,
+        392.7800169766413
+      ]
+    ]
+  },
+  "screenshot_to_frame": {
+    "wide": [
+      [
+        1.0505741849082937,
+        -1.2222084631017652e-05,
+        348.83002775758683
+      ],
+      [
+        1.222208463101765e-05,
+        1.0505741849082937,
+        17.60489631227967
+      ]
+    ],
+    "tall": [
+      [
+        1.2521378366639548,
+        -1.4567019473015229e-05,
+        -177.73165296334122
+      ],
+      [
+        1.4567019473015229e-05,
+        1.2521378366639548,
+        60.95932409312398
+      ]
+    ]
+  }
+};
 /* Compact local preview. All transforms are computed from actual 3D vertices. */
 function attachViewer(root, modelId, imageUrl) {
   const canvas=root.querySelector('canvas'), fallback=root.querySelector('.model-fallback');
@@ -498,7 +1982,7 @@ function attachViewer(root, modelId, imageUrl) {
     const rgb=[1,3,5].map(i=>parseInt(p.c.slice(i,i+2),16)/255);
     return {...p,rgb,corners,vert,norm,edges,center:lo.map((v,i)=>(v+hi[i])/2),buf:vbo(vert),normal:vbo(norm),edge:vbo(edges),n:tri.length,en:edges.length/3};
   });
-  const names=modelId==='sea'?['七槽吸塑底托','0.9 mm 平盖']:['连续瓦楞护角 1','连续瓦楞护角 2','底部端挡 1','底部端挡 2','中间隔板','外侧挡块 1','外侧挡块 2','双人入门套装盒','大逃杀竞技场盒','冠军扩展盒','众筹限定版盒','后方气泡垫','左仓补高垫','侧仓底板','侧仓外壁','侧仓端挡 1','侧仓端挡 2','鼠标垫套装盒','侧仓上方填充件（材质待定）','侧仓顶板','瓦楞外箱'];
+  const names=modelId==='sea'?['七槽 PET 泡壳','0.9 mm 平盖']:['连续瓦楞护角 1','连续瓦楞护角 2','底部端挡 1','底部端挡 2','中间隔板','外侧挡块 1','外侧挡块 2','双人入门套装盒','大逃杀竞技场盒','冠军扩展盒','众筹限定版盒','后方气泡垫','左仓补高垫','侧仓底板','侧仓外壁','侧仓端挡 1','侧仓端挡 2','鼠标垫套装盒','侧仓上方填充件（材质待定）','侧仓顶板','瓦楞外箱'];
   let selected=-1,view=null,tap=null;
   const picker=root.parentElement.querySelector('.part-picker');
   if(picker){names.forEach((name,i)=>picker.add(new Option(name,String(i))));on(picker,'change',()=>{selected=Number(picker.value);frameRequest();});}
@@ -570,13 +2054,6 @@ function attachViewer(root, modelId, imageUrl) {
   return ()=>{disposed=true;observer.disconnect();if(frame)cancelAnimationFrame(frame);listeners.forEach(f=>f());if(!gl)return;buffers.forEach(b=>gl.deleteBuffer(b));shaders.forEach(s=>gl.deleteShader(s));gl.deleteProgram(prog);gl.getExtension('WEBGL_lose_context')?.loseContext();};
 }
 
-// The portrait keeps the original link and static image as its accessible fallback.
-const portraitSeasons = {
-  spring:['cover-portrait','rig-eyes','rig-side','rig-arm','蓝外套与迷彩短裤'],
-  summer:['season-summer-portrait','season-summer-eyes','season-summer-side','season-summer-arm','浅紫短袖与工装短裤'],
-  autumn:['season-autumn-portrait','season-autumn-eyes','season-autumn-side','season-autumn-arm','灯芯绒外套与橄榄色长裤'],
-  winter:['season-winter-portrait','season-winter-eyes','season-winter-side','season-winter-arm','羽绒服、针织围巾与长裤']
-};
 let localPortraitData;
 function getLocalPortraitData() {
   if (OFFLINE || location.protocol !== 'file:') return Promise.resolve(null);
@@ -625,7 +2102,7 @@ async function portraitMesh(key){
 }
 
 async function portraitHead(base,skin){
-  const suit=skin==='orbit-explorer',winter=skin==='season-winter-portrait',spring=skin==='cover-portrait';
+  const suit=skin==='orbit-explorer';
   const factor=base.naturalWidth/586;
   const model=document.createElement('canvas');
   model.width=model.height=suit?640:448;
@@ -742,7 +2219,7 @@ async function portraitHead(base,skin){
     upload(gl.ELEMENT_ARRAY_BUFFER,indices);
     const turn=gl.getUniformLocation(program,'turn'),gaze=gl.getUniformLocation(program,'gaze');
     gl.uniform1f(gl.getUniformLocation(program,'crew'),suit?0:1);
-    const [px,py,roll]=suit?[295,199,10]:spring?[299,223,8]:winter?[296,217,8]:[296,222,8];
+    const [px,py,roll]=[295,199,10];
     const pivot=gl.getUniformLocation(program,'pivot');
     gl.uniform2f(pivot,px-128,py);
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
@@ -750,15 +2227,11 @@ async function portraitHead(base,skin){
     for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR);
     for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);
     // Anchor the neck to the collar while the jaw turns.
-    const edge=suit?'M 229 276 C 250 291 275 316 325 305 L 344 291 L 345 255 L 397 253':
-      winter?'M 213 266 Q 278 373 369 274 L 406 269':
-      spring?'M 228 312 Q 279 348 346 320 L 345 302 L 393 281':
-      'M 230 311 Q 279 350 345 320 L 345 311 L 393 288';
-    const collar=suit?'L 177 230 L 229 246':winter?'L 181 258 L 213 266':
-      spring?'L 180 267 L 227 283':'L 178 277 L 230 292';
+    const edge='M 229 276 C 250 291 275 316 325 305 L 344 291 L 345 255 L 397 253';
+    const collar='L 177 230 L 229 246';
     const cut=new Path2D(edge+' L 480 224 V -5 H 128 V 210 '+collar+' Z');
     const throat=edge.split(' L ')[0]+(suit?' L 344 291':'');
-    const fixedNeck=new Path2D(throat+(winter?' L 353 203 L 224 203 Z':' L 345 210 L 228 210 Z'));
+    const fixedNeck=new Path2D(throat+' L 345 210 L 228 210 Z');
     function neckAt(x){
       if(!suit)return fixedNeck;
       // The upper neck follows the base of the skull. Its footprint in
@@ -821,7 +2294,7 @@ async function portraitHead(base,skin){
       shade.addColorStop(0,'#a85028');shade.addColorStop(.17,'#dfa070');
       shade.addColorStop(.52,'#e4a37c');shade.addColorStop(.88,'#b97152');shade.addColorStop(1,'#6b3f38');
       ctx.fillStyle=shade;ctx.fill(neck);
-      ctx.clip(neck);if(!winter)ctx.drawImage(blend,0,0,586,360);
+      ctx.clip(neck);ctx.drawImage(blend,0,0,586,360);
       cast.clearRect(0,0,196,152);
       cast.drawImage(model,-64,-195,352,352);
       ctx.drawImage(contact,192,195);
@@ -901,7 +2374,6 @@ function followTurn(link,measure,show) {
   cover.addEventListener('pointercancel',release,opts);
   cover.addEventListener('trackingchange',()=>{if(paused())stop();else settle();},opts);
   cover.addEventListener('toggle',release,{capture:true,signal:events.signal});
-  cover.querySelector('.portrait-toggle').addEventListener('click',reset,opts);
   window.addEventListener('blur',release,opts);document.addEventListener('visibilitychange',release,opts);
   reduced.addEventListener('change',reset,opts);
   return ()=>{events.abort();stop();};
@@ -934,190 +2406,814 @@ function attachOrbitTurn(link){
   init().catch(()=>link.classList.remove('is-turning'));
   return ()=>{disposed=true;stop();head?.release();panel.remove();link.classList.remove('is-turning');};
 }
-function attachPortrait(link) {
-  const shot=link.querySelector('.personal-cutout'), alt=shot.alt;
-  let current='',stopMotion,timer;
-  function sync(){
-    // Shanghai's current civil time is UTC+8; the four outfits use calendar months.
-    const local=new Date(Date.now()+8*3600000), m=local.getUTCMonth()+1;
-    const season=m<3||m===12?'winter':m<6?'spring':m<9?'summer':'autumn';
-    if(season!==current) {
-      stopMotion?.();current=season;
-      const skin=portraitSeasons[season];
-      shot.src=ASSETS[skin[0]+'-rest'];shot.alt=alt+'，'+skin[4];link.dataset.season=season;
-      stopMotion=attachPortraitMotion(link,skin,season==='spring'?[0,320,155,391]:[0,310,184,428]);
+
+// The fixed suit plate contains the historic bare neck. Restore its backdrop,
+// then add the posed photographic neck and the skin contact immediately below the chin.
+async function createIdentityNeck(loadImage, onReady) {
+  const data=HERO_NECK;
+  const neutral=Math.floor(data.rows/2);
+  const patches={};
+  const cache=new Map();
+  let active=true;
+  const [nx,ny,nw,nh]=data.neckRect;
+  const [ex,ey,ew,eh]=data.seamRect;
+  const mixed=document.createElement('canvas');
+  mixed.width=nw;
+  mixed.height=nh;
+  const context=mixed.getContext('2d',{alpha:true});
+  await Promise.all(Object.entries(data.patch).map(async([kind,item])=>{
+    patches[kind]=await loadImage(item.key);
+  }));
+  cache.set(neutral,{image:await loadImage(data.rowKeys[neutral])});
+
+  function row(index) {
+    let entry=cache.get(index);
+    if (entry) {
+      cache.delete(index);
+      cache.set(index,entry);
+      return entry.image;
     }
-    clearTimeout(timer);timer=setTimeout(sync,86400000-(local.getTime()%86400000)+20);
+    entry={image:null};
+    cache.set(index,entry);
+    loadImage(data.rowKeys[index]).then(image=>{
+      if (!active) return;
+      entry.image=image;
+      for (const [old,v] of cache) {
+        if (cache.size<=5) break;
+        if (v.image && old!==index) cache.delete(old);
+      }
+      onReady();
+    }).catch(()=>cache.delete(index));
+    return null;
   }
-  function resume(){if(!document.hidden)sync();}
-  sync();window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',resume);
-  return ()=>{clearTimeout(timer);stopMotion?.();window.removeEventListener('pageshow',sync);document.removeEventListener('visibilitychange',resume);};
+  function coords(c) {
+    return [(c%data.sheetColumns)*data.cellWidth, Math.floor(c/data.sheetColumns)*data.cellHeight];
+  }
+  function sample(x,y,kind) {
+    const x0=Math.floor(x),y0=Math.floor(y);
+    const x1=Math.min(data.columns-1,x0+1),y1=Math.min(data.rows-1,y0+1);
+    const xx=x-x0,yy=y-y0;
+    const lower=row(y0),upper=(yy && y1!==y0)? row(y1):lower;
+    if (!lower || !upper) return null;
+    const list=[];
+    for (const [c,img,v] of [[x0,lower,(1-xx)*(1-yy)],[x1,lower,xx*(1-yy)],[x0,upper,(1-xx)*yy],[x1,upper,xx*yy]]) {
+      if (v>0) list.push({img,origin:coords(c),weight:v});
+    }
+    return {kind,list,front:Math.round(y)===y0?lower:upper,origin:coords(Math.round(x))};
+  }
+  function drawBack(g,sample) {
+    const {kind,list}=sample;
+    g.save();
+    g.setTransform(1,0,0,1,0,0);
+    const [left,top]=data.patch[kind].rect;
+    g.drawImage(patches[kind],left,top);
+    g.restore();
+    if (list.length===1) {
+      g.drawImage(list[0].img,...list[0].origin,nw,nh,nx,ny,nw,nh);
+      return;
+    }
+    // Interpolate only the soft neck tissue. All sampled lower edges meet the
+    // same fixed collar, and no face pixels participate in this blend.
+    context.clearRect(0,0,nw,nh);
+    context.globalCompositeOperation='lighter';
+    for (const {img,origin,weight} of list) {
+      context.globalAlpha=weight;
+      context.drawImage(img,...origin,nw,nh,0,0,nw,nh);
+    }
+    context.globalAlpha=1;
+    g.drawImage(mixed,nx,ny);
+  }
+  function drawFront(g,sample,offset) {
+    const [x,y]=sample.origin;
+    g.drawImage(sample.front,x,y+nh,ew,eh,ex+offset[0],ey+offset[1],ew,eh);
+  }
+  return {sample,drawBack,drawFront,dispose(){active=false;cache.clear();}};
 }
-function attachPortraitMotion(link,skin,sideRect) {
-  const cover = link.closest('.editorial-cover');
-  const figure = link.querySelector('.portrait-figure');
-  const photo = figure.querySelector('img');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const events = new AbortController();
-  const width = 586, height = 1240, pad = 305;
-  const tileW = 480, tileH = 575;
-  let active = true, ready = false, loading = false;
-  let localPixels, canvas, ctx, base, side, arms, bodyHit, armHit, mids, midHit;
-  let request = 0, waveStart = null, frame = 0, inside = false;
-  let hitBounds = null, aimPending = false, cursor = null, scale = 1, assetFailure = false;
-  const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-  function surface(w,h,read = false) {
-    const el = document.createElement('canvas'); el.width=w; el.height=h;
-    const context=el.getContext('2d', {willReadFrequently:read});
-    if (!context) throw new Error('Canvas unavailable');
-    return [el, context];
-  }
-  function pixels(image, sx, sy, sw, sh, w=sw, h=sh) {
-    const [,context] = surface(w,h,true);
-    context.drawImage(image,sx,sy,sw,sh,0,0,w,h);
-    return context.getImageData(0,0,w,h);
-  }
-  function loadImage(key) {
-    const img = new Image();
-    img.src = localPixels?.[key] || ASSETS[key];
-    return img.decode().then(()=>img);
-  }
-  function dimensions() {
-    if (!canvas) return;
-    const w=link.clientWidth, h=link.clientHeight;
-    scale=Math.min(w/width,h/height);
-    canvas.style.width=(width+pad)*scale+'px';
-    canvas.style.height=height*scale+'px';
-    canvas.style.left=((w-width*scale)/2-pad*scale)+'px';
-    canvas.style.top=(h-height*scale)/2+'px';
-  }
-  function queue() {
-    if (ready && active && !request && !document.hidden && !reduced.matches) request=requestAnimationFrame(tick);
-  }
-  // Original key poses and the new optical-flow in-betweens occupy separate
-  // sheets so each stays under 4096 pixels on both axes.
-  function armTile() {
-    const wave = frame >= 65, step = wave ? frame-65 : frame;
-    const mid = (step % 2) === 1;
-    const index = Math.floor(step/2) + (wave ? (mid ? 32 : 33) : 0);
-    return {image:mid ? mids : arms, hit:mid ? midHit : armHit, col:index%8, row:Math.floor(index/8)};
-  }
-  let head,yaw=0,pitch=0,gx=0,gy=0;
-  const stopTurn=followTurn(link,()=>{
-    const r=photo.getBoundingClientRect();return {cx:r.left+r.width*.52,cy:r.top+r.height*.14,vertical:Math.min(innerHeight*.45,r.height*.37),span:Math.min(innerWidth*.48,r.width*.94)};
-  },(x,y,lookX,lookY)=>{yaw=x;pitch=y;gx=lookX;gy=lookY;if(ready)paint();else if(x||y)ensure();});
-  function paint() {
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.drawImage(base,pad,0);
-    head?.paint(ctx,yaw,pitch,pad,gx,gy);
-    if(!frame)return;
-    ctx.clearRect(pad+sideRect[0],sideRect[1],sideRect[2],sideRect[3]);
-    ctx.drawImage(side,pad+sideRect[0],sideRect[1]);
-    ctx.clearRect(pad,320,tileW-pad,230);
-    const tile=armTile();
-    ctx.drawImage(tile.image,tile.col*tileW,tile.row*tileH,tileW,tileH,0,145,tileW,tileH);
-  }
-  const lift=860, greeting=1080, lower=880;
-  function armFrame(now) {
-    if(waveStart===null) return 0;
-    const t=now-waveStart;
-    if(t<lift)return clamp(Math.round(64*t/lift),0,64);
-    if(t<lift+greeting) {
-      const progress=(t-lift)/greeting;
-      const swing=15*Math.sin(progress*Math.PI*3)*Math.sin(progress*Math.PI);
-      return 65+clamp(Math.round(swing+16),0,32);
+
+
+// The eye photographs are extended behind a fixed, pose-specific eyelid matte.
+// Only the visible eyeball moves; eyelashes and surrounding skin stay in the portrait.
+async function createPortraitGaze(loadImage, config) {
+  const atlas = await loadImage(config.texture);
+  const {patchWidth:w, patchHeight:h, cellsPerRow} = config;
+  const patch = document.createElement('canvas');
+  patch.width=w; patch.height=h;
+  const ink=patch.getContext('2d');
+  const bound=v=>Math.min(1,Math.max(-1,v));
+  return (context, row, column, columns, x, y, gazeX, gazeY)=>{
+    if (!gazeX && !gazeY) return;
+    const index=row*columns+column;
+    const atlasX=(index%cellsPerRow)*w*2, atlasY=Math.floor(index/cellsPerRow)*h*3;
+    const origins=config.origins[row][column];
+    // Small excursions keep the gaze inside the photographed eyelid aperture.
+    const dx = bound(gazeX) * 2.7;
+    const dy = bound(gazeY) * (gazeY < 0 ? 2.2 : 2.3);
+    // Crossfade only the last fraction of a pixel into the original photograph.
+    const restBlend = Math.min(1, Math.max(Math.abs(gazeX), Math.abs(gazeY)) / .08);
+    context.save();
+    context.globalAlpha *= restBlend;
+    for (let eye=0;eye<2;eye++) {
+      const u=atlasX+eye*w;
+      ink.clearRect(0,0,w,h);
+      ink.globalCompositeOperation='source-over';
+      ink.drawImage(atlas,u,atlasY,w,h,0,0,w,h);
+      ink.drawImage(atlas,u,atlasY+h,w,h,dx,dy,w,h);
+      ink.globalCompositeOperation='destination-in';
+      ink.drawImage(atlas,u,atlasY+2*h,w,h,0,0,w,h);
+      context.drawImage(patch,x+origins[eye*2],y+origins[eye*2+1]);
     }
-    if(t<lift+greeting+lower)return Math.round(64*(1-(t-lift-greeting)/lower));
-    waveStart=null;return 0;
+    context.restore();
+  };
+}
+
+
+// Each tile is a preregistered view of the same portrait. The suit stays on the
+// independent, paused background video. All image coordinates are isotropic.
+async function createIdentityPortrait(canvas, onViewsReady, cheeks) {
+  const grid = HERO_IDENTITY;
+  const context = canvas.getContext('2d', {alpha:true});
+  const [left, top, width, height] = grid.sourceRect;
+  if (!context) throw new Error('Portrait canvas unavailable');
+
+  const sourceImage = async key => {
+    const image = new Image();
+    image.src = ASSETS[key];
+    await image.decode();
+    return image;
+  };
+  const [original, drawEyes, neck] = await Promise.all([
+    sourceImage('hero-reference-head'),
+    typeof HERO_EYES==='undefined' ? null : createPortraitGaze(sourceImage,HERO_EYES),
+    typeof HERO_NECK==='undefined' ? null : createIdentityNeck(sourceImage,onViewsReady)
+  ]);
+  const reference = HERO_REFERENCE;
+  const [rx, ry] = reference.crop_xyxy;
+  const cache = new Map();
+  let active = true, layoutKind;
+
+  function sheet(row, chunk) {
+    const key = grid.sheetKeys[row][chunk];
+    let record = cache.get(key);
+    if (record) {
+      cache.delete(key);
+      cache.set(key, record);
+      return record.image;
+    }
+    record = {image:null, loading:true};
+    cache.set(key, record);
+    sourceImage(key).then(image => {
+      if (!active) return;
+      record.loading = false;
+      record.image = image;
+      // Keep the current and neighboring poses without decoding the entire atlas.
+      for (const [old, entry] of cache) {
+        if (cache.size <= 12) break;
+        if (!entry.loading && old !== key) cache.delete(old);
+      }
+      onViewsReady();
+    }).catch(() => {
+      record.loading = false;
+      cache.delete(key);
+    });
+    return null;
+  }
+  const startColumn = (grid.columns-1)/2, startRow = (grid.rows-1)/2;
+
+  function setLayout(kind) {
+    const {width, height} = HERO_POSE[kind];
+    canvas.width = width;
+    canvas.height = height;
+    const [[a,b,e],[c,d,f]] = reference.screenshot_to_frame[kind];
+    layoutKind=kind;
+    context.setTransform(a,c,b,d,e,f);
+    context.imageSmoothingQuality = 'high';
+  }
+  // Register the lights to the occupied part of each photograph. Only the crown
+  // and temples receive a grade; existing strand values supply the fine detail.
+  const litViews = new Map();
+  const unit = value => Math.max(0,Math.min(1,value));
+  function lightHair(key,image,sx,sy,w,h) {
+    if (litViews.has(key)) return litViews.get(key);
+    const tile=document.createElement('canvas');
+    tile.width=w; tile.height=h;
+    const brush=tile.getContext('2d',{willReadFrequently:true});
+    brush.drawImage(image,sx,sy,w,h,0,0,w,h);
+    const pixels=brush.getImageData(0,0,w,h),rgba=pixels.data;
+    let xmin=w,xmax=0,ymin=h,ymax=0;
+    for(let y=0;y<h;y+=2) for(let x=0;x<w;x+=2){
+      if(rgba[(y*w+x)*4+3]<144) continue;
+      xmin=Math.min(xmin,x); xmax=Math.max(xmax,x);
+      ymin=Math.min(ymin,y); ymax=Math.max(ymax,y);
+    }
+    // Measure the silhouette on each row so the rim follows the temples through a turn.
+    const span=Math.max(1,xmax-xmin);
+    const low=new Int16Array(h).fill(w), high=new Int16Array(h).fill(-1);
+    for(let y=Math.max(0,ymin-4);y<=Math.min(h-1,ymin+.56*(ymax-ymin));y++){
+      for(let x=Math.max(0,xmin-4);x<=Math.min(w-1,xmax+4);x++){
+        if(rgba[(y*w+x)*4+3]<92) continue;
+        low[y]=Math.min(low[y],x); high[y]=Math.max(high[y],x);
+      }
+    }
+    for(let x=Math.max(0,xmin-4);x<=Math.min(w-1,xmax+4);x++) {
+      const u=(x-xmin)/Math.max(1,xmax-xmin);
+      const temple=unit((Math.abs(u-.5)-.27)/.17);
+      const hairEnd=.365+.19*temple;
+      const sun=unit((.67-u)/.53), sky=unit((u-.40)/.54);
+      for(let y=Math.max(0,ymin-4);y<ymin+hairEnd*(ymax-ymin);y++) {
+        const i=(y*w+x)*4;
+        if(!rgba[i+3]) continue;
+        const r=rgba[i],g=rgba[i+1],b=rgba[i+2];
+        if(y>ymin+.24*(ymax-ymin) && rgba[i+3]>224 && r>117 && g>77 && r-g>21 && g-b>9) break; // first forehead or ear pixel
+        const v=(y-ymin)/(ymax-ymin);
+        const fade=unit((hairEnd-v)/.09)*unit((132-g)/32);
+        const strand=unit((g-8)/65);
+        const light=fade*strand*(.62+.38*unit((.42-v)/.32));
+        const warmEdge=sun*Math.exp(-Math.max(0,x-low[y])/(span*.105));
+        const blueEdge=sky*Math.exp(-Math.max(0,high[y]-x)/(span*.085));
+        const parting=Math.exp(-Math.pow((u-.40)/.095,2)-Math.pow((v-.055)/.085,2));
+        const copper=(warmEdge+.48*parting)*fade*(.38+1.12*strand);
+        const blue=blueEdge*fade*(.42+1.05*strand);
+        rgba[i]   += light*(20*sun-2*sky)+172*copper+6*blue;
+        rgba[i+1] += light*(7*sun+4*sky)+40*copper+49*blue;
+        rgba[i+2] += light*(sun+15*sky)+7*copper+112*blue;
+      }
+    }
+    brush.putImageData(pixels,0,0);
+    if(litViews.size>=14) litViews.delete(litViews.keys().next().value);
+    litViews.set(key,tile);
+    return tile;
+  }
+
+
+  function draw(yaw, pitch, gazeX=0, gazeY=0) {
+    const index = (value, min, max, number) =>
+      Math.min(number-1, Math.max(0, (value-min)/(max-min)*(number-1)));
+    const x = index(yaw, grid.yawMin, grid.yawMax, grid.columns);
+    const y = index(pitch, grid.pitchMin, grid.pitchMax, grid.rows);
+    const c=Math.round(x), r=Math.round(y);
+    const x0=Math.floor(x), y0=Math.floor(y);
+    const x1=Math.min(x0+1,grid.columns-1), y1=Math.min(y0+1,grid.rows-1);
+    const anchor=grid.anchors[r][c];
+    const lerp=(a,b,t)=>a+(b-a)*t;
+    const offset=anchor.map((value,axis)=>{
+      const topAnchor=lerp(grid.anchors[y0][x0][axis],grid.anchors[y0][x1][axis],x-x0);
+      const bottomAnchor=lerp(grid.anchors[y1][x0][axis],grid.anchors[y1][x1][axis],x-x0);
+      return lerp(topAnchor,bottomAnchor,y-y0)-value;
+    });
+    const center=c===startColumn && r===startRow;
+    const image=center ? original : sheet(r,Math.floor(c/grid.tilesPerSheet));
+    const throat=neck?.sample(x,y,layoutKind);
+    if (!image || (neck && !throat)) return false;
+    // Only a single intact portrait is presented. Small, measured translations
+    // keep the eyes travelling continuously between consecutive recorded poses.
+    context.clearRect(left-16,top-16,width+32,height+32);
+    if (neck) neck.drawBack(context,throat);
+    if (center) {
+      const lit=lightHair('center',image,0,0,image.width,image.height);
+      context.drawImage(lit,rx+offset[0],ry+offset[1]);
+    } else {
+      const slot=c%grid.tilesPerSheet;
+      const sx=slot%grid.sheetColumns*grid.tileWidth;
+      const sy=Math.floor(slot/grid.sheetColumns)*grid.tileHeight;
+      const lit=lightHair(r*grid.columns+c,image,sx,sy,grid.tileWidth,grid.tileHeight);
+      context.drawImage(lit,
+        left+offset[0],top+offset[1],width,height);
+    }
+    if (neck) neck.drawFront(context,throat,offset);
+    drawEyes?.(context,r,c,grid.columns,left+offset[0],top+offset[1],gazeX,gazeY);
+    cheeks?.apply(context,r,c,left+offset[0],top+offset[1]);
+    return true;
+  }
+  // Present the opening portrait first, then decode only its immediate turning range.
+  setTimeout(()=>{
+    if (!active) return;
+    const firstChunk=Math.floor((startColumn-3)/grid.tilesPerSheet);
+    const lastChunk=Math.floor((startColumn+3)/grid.tilesPerSheet);
+    for (let row=startRow-1;row<=startRow+1;row++) {
+      for (let chunk=firstChunk;chunk<=lastChunk;chunk++) sheet(row,chunk);
+      neck?.sample(startColumn,row,layoutKind);
+    }
+  },0);
+  return {setLayout,draw,dispose(){active=false;cache.clear();litViews.clear();neck?.dispose();}};
+}
+
+
+// The original eye landmarks locate the cheeks on every photographed pose.
+// Only a small patch of the already-painted skin is sampled during an interaction.
+function createCheekPull(canvas) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let eyes, originX, originY, context, brush;
+  let grab = null, side = 0, dx = 0, dy = 0, warmth = 0;
+  let animation = 0, overlay, output, previous;
+
+  function center(index) {
+    const x = originX + eyes[index*2] + HERO_EYES.patchWidth/2 + (index ? 7 : -7);
+    const y = originY + eyes[index*2+1] + HERO_EYES.patchHeight/2 + 36;
+    return context.getTransform().transformPoint({x,y});
+  }
+  function cancel() {
+    cancelAnimationFrame(animation);
+    animation = 0; grab = null;
+    if (dx || dy || warmth) {
+      dx = dy = warmth = 0;
+      if (overlay) overlay.hidden=true;
+    }
+  }
+  function begin(e) {
+    if (!eyes || e.button !== 0 || !e.isPrimary) return false;
+    const rect = canvas.getBoundingClientRect();
+    const zoom = Math.max(rect.width/canvas.width,rect.height/canvas.height);
+    const yAlign = parseFloat(getComputedStyle(canvas).objectPosition.split(' ')[1])/100;
+    const x = (e.clientX-rect.left-(rect.width-canvas.width*zoom)/2)/zoom;
+    const y = (e.clientY-rect.top-(rect.height-canvas.height*zoom)*yAlign)/zoom;
+    const scale = context.getTransform().a;
+    const nearest = [center(0),center(1)].map(p=>Math.hypot(x-p.x,y-p.y));
+    const index = nearest[0]<nearest[1] ? 0 : 1;
+    if (nearest[index] > 29*scale) return false;
+    if (index!==side) cancel();
+    cancelAnimationFrame(animation); animation=0;
+    side=index;
+    grab={id:e.pointerId,x:e.clientX,y:e.clientY,scale:zoom*scale,startX:dx,startY:dy,pulled:false};
+    return true;
+  }
+  function move(e) {
+    if (!grab || e.pointerId!==grab.id) return false;
+    const x=e.clientX-grab.x, y=e.clientY-grab.y;
+    if (Math.hypot(x,y)<3 && !grab.pulled) return true;
+    grab.pulled=true;
+    const px=grab.startX+x/grab.scale, py=grab.startY+y/grab.scale;
+    const length=Math.hypot(px,py);
+    const pull=8*Math.tanh(length/28);
+    dx=length ? px/length*pull : 0;
+    dy=length ? py/length*pull : 0;
+    warmth=pull/8;
+    repaint();
+    return true;
+  }
+  function rebound() {
+    const x=dx,y=dy,heat=warmth,start=performance.now();
+    if (!heat && !x && !y) return;
+    function frame(now) {
+      const t=(now-start)/1000;
+      if (t>=.72) { cancel(); return; }
+      const spring=Math.exp(-9*t)*(Math.cos(15*t)+.6*Math.sin(15*t));
+      dx=x*spring; dy=y*spring;
+      warmth=heat*(1-t/.72)**2;
+      repaint();
+      animation=requestAnimationFrame(frame);
+    }
+    animation=requestAnimationFrame(frame);
+  }
+  function release(id) {
+    if (!grab || grab.id!==id) return false;
+    grab=null;
+    rebound();
+    return true;
+  }
+  function nudge() {
+    if (!eyes) return;
+    cancel();
+    side=0; dx=-5; warmth=.8; repaint(); rebound();
+  }
+  function apply(ctx,row,col,x,y) {
+    context=ctx; originX=x; originY=y;
+    eyes=HERO_EYES.origins[row][col];
+    if (warmth || dx || dy) repaint();
+  }
+  function repaint() {
+    if (!overlay) {
+      overlay=document.createElement('canvas');
+      overlay.className='resume-cheek';
+      overlay.setAttribute('aria-hidden','true');
+      canvas.after(overlay);
+      output=overlay.getContext('2d');
+    }
+    if (overlay.width!==canvas.width || overlay.height!==canvas.height) {
+      overlay.width=canvas.width; overlay.height=canvas.height;
+    }
+    const style=getComputedStyle(canvas);
+    overlay.style.objectPosition=style.objectPosition;
+    overlay.style.filter=style.filter;
+    overlay.hidden=false;
+    if (previous) output.clearRect(...previous);
+    if (!(warmth || dx || dy)) return;
+    const p=center(side), scale=context.getTransform().a;
+    const radius=Math.ceil(31*scale), size=2*radius+1;
+    const left=Math.round(p.x)-radius, top=Math.round(p.y)-radius;
+    if (!brush) brush=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+    if (brush.canvas.width!==size) brush.canvas.width=brush.canvas.height=size;
+    brush.clearRect(0,0,size,size);
+    brush.drawImage(canvas,left,top,size,size,0,0,size,size);
+    const input=brush.getImageData(0,0,size,size), out=brush.createImageData(size,size);
+    const opacity=Math.min(1,warmth*5);
+    const shiftX=reduced.matches ? 0 : dx*scale, shiftY=reduced.matches ? 0 : dy*scale;
+    for(let j=1;j<size-1;j++) for(let i=1;i<size-1;i++){
+      const distance=((i-radius)**2+(j-radius)**2)/(radius*radius);
+      if(distance>=1) continue;
+      const weight=(1-distance)**2;
+      const u=i-shiftX*weight, v=j-shiftY*weight;
+      const ix=Math.floor(u), iy=Math.floor(v), fx=u-ix, fy=v-iy;
+      const src=4*(iy*size+ix), dst=4*(j*size+i);
+      // Feather into the original skin, including the last frames of the blush.
+      out.data[dst+3]=input.data[dst+3]*Math.min(1,4*weight)*opacity;
+      for(let k=0;k<3;k++){
+        const a=input.data[src+k]*(1-fx)+input.data[src+k+4]*fx;
+        const b=input.data[src+k+size*4]*(1-fx)+input.data[src+k+size*4+4]*fx;
+        const color=a*(1-fy)+b*fy;
+        out.data[dst+k]=color+weight*warmth*(k===0 ? 22 : k===1 ? -14 : -9);
+      }
+    }
+    output.putImageData(out,left,top);
+    previous=[left,top,size,size];
+  }
+  return {begin,move,release,cancel,nudge,apply,dispose(){cancel();overlay?.remove();},get pulled(){return !!grab?.pulled;}};
+}
+
+function attachCompanion(link) {
+  const cover = link.closest('.editorial-cover');
+  const video = cover.querySelector('.resume-film');
+  const canvas = cover.querySelector('.resume-pose');
+  const portrait = matchMedia('(orientation: portrait)');
+  const listeners = new AbortController();
+  const events = {signal:listeners.signal};
+  const {fps, frames, centerFrame, centerPitchIndex} = HERO_POSE;
+  const lastFrame = frames - 1;
+  const lastPitch = centerPitchIndex * 2;
+  const sensitivity = 0.8;
+  const returnDuration = 500;
+  const clamp = (n, max) => Math.min(max, Math.max(0, n));
+
+  let kind;
+  let rig = null;
+  let rigVersion = 0;
+  let yaw = centerFrame, pitch = centerPitchIndex;
+  let paintedYaw = centerFrame, paintedPitch = centerPitchIndex;
+  let gazeX=0, gazeY=0, paintedGazeX=0, paintedGazeY=0;
+  let decoded = null, seekingTo = null;
+  let frameRequest = 0, returning = null, needsPaint = true;
+  let follow = null;
+  let pointer = null, lastPoint = null;
+  let scrollCheck = 0, suppressClick = false;
+
+  const cheeks=createCheekPull(canvas);
+  function setReadout() {
+    canvas.dataset.yawFrame = String(Math.round(paintedYaw));
+    canvas.dataset.yaw = String(paintedYaw);
+    canvas.dataset.pitch = String(paintedPitch);
+    canvas.dataset.gazeX=String(paintedGazeX);
+    canvas.dataset.gazeY=String(paintedGazeY);
+  }
+  function updatePlate() {
+    if (decoded === null || seekingTo !== null || video.seeking || video.readyState < 2) return;
+    const selected = Math.round(paintedYaw);
+    if (selected === decoded) {
+      cover.dataset.plateVideoReady = 'true';
+      return;
+    }
+    seekingTo = selected;
+    video.currentTime = selected / fps + (selected === centerFrame ? 0 : .0001);
+  }
+  function plateReady() {
+    const layout = HERO_POSE[kind];
+    if (video.readyState < 2 || video.videoWidth !== layout.width || video.videoHeight !== layout.height) return;
+    if (decoded === null) decoded = Math.round(video.currentTime * fps);
+    updatePlate();
+  }
+  video.addEventListener('loadeddata', plateReady, events);
+  video.addEventListener('canplay', plateReady, events);
+  video.addEventListener('seeked', () => {
+    if (video.seeking || seekingTo === null || video.readyState < 2) return;
+    decoded = seekingTo;
+    seekingTo = null;
+    updatePlate();
+  }, events);
+  video.addEventListener('error', () => {
+    decoded = seekingTo = null;
+    cover.dataset.plateVideoReady = 'false';
+  }, events);
+
+  function releaseRig() {
+    ++rigVersion;
+    const previous = rig;
+    rig = null;
+    cover.dataset.rigReady = 'false';
+    previous?.dispose();
+    paintedYaw = centerFrame;
+    paintedPitch = centerPitchIndex;
+    paintedGazeX=paintedGazeY=0;
+    setReadout();
+  }
+  function recordGaze() {
+    paintedGazeX=gazeX;
+    paintedGazeY=gazeY;
+    cover.dataset.referencePose=String(paintedYaw===centerFrame && paintedPitch===centerPitchIndex && !gazeX && !gazeY);
+    setReadout();
+  }
+  function drawPose(x,y) {
+    const grid=HERO_IDENTITY;
+    const yawDegrees=grid.yawMin+x/lastFrame*(grid.yawMax-grid.yawMin);
+    const pitchDegrees=grid.pitchMin+y/lastPitch*(grid.pitchMax-grid.pitchMin);
+    return rig.draw(yawDegrees,pitchDegrees,gazeX,gazeY);
+  }
+  function paint(x, y) {
+    if (!rig) return false;
+    try {
+      if (!drawPose(x,y)) {
+        // The eyes can track on the already visible head while the next view decodes.
+        if (!needsPaint && (gazeX!==paintedGazeX || gazeY!==paintedGazeY) && drawPose(paintedYaw,paintedPitch)) recordGaze();
+        return false;
+      }
+    } catch (error) {
+      releaseRig();
+      console.warn('Portrait rendering is unavailable.',error);
+      return false;
+    }
+    needsPaint = false;
+    paintedYaw = x;
+    paintedPitch = y;
+    recordGaze();
+    cover.dataset.rigReady = 'true';
+    updatePlate();
+    return true;
+  }
+  function hasNewPose() {
+    return needsPaint || yaw!==paintedYaw || pitch!==paintedPitch || gazeX!==paintedGazeX || gazeY!==paintedGazeY;
+  }
+  async function loadRig() {
+    const version = ++rigVersion;
+    try {
+      const model = await createIdentityPortrait(canvas,schedule,cheeks);
+      if (version !== rigVersion || listeners.signal.aborted) { model.dispose(); return; }
+      rig = model;
+      rig.setLayout(kind);
+      paint(paintedYaw, paintedPitch);
+      schedule();
+    } catch (error) {
+      if (version !== rigVersion || listeners.signal.aborted) return;
+      releaseRig();
+      console.warn('Portrait model is unavailable.',error);
+    }
+  }
+  function setLayout() {
+    cheeks.cancel();
+    kind = portrait.matches ? 'tall' : 'wide';
+    decoded = seekingTo = null;
+    cover.dataset.plateVideoReady = 'false';
+    video.pause();
+    video.src = ASSETS['hero-rigid-' + kind];
+    video.load();
+    pointer = null;
+    if (rig) {
+      needsPaint = true;
+      cover.dataset.rigReady = 'false';
+      rig.setLayout(kind);
+      paint(paintedYaw, paintedPitch);
+    }
+  }
+
+  function locked() { return cover.dataset.trackingPaused === 'true'; }
+  function inputBlocked() {
+    return locked() || link.hidden || document.hidden ||
+      Boolean(cover.querySelector('dialog[open], .cover-menu[open]'));
+  }
+  function schedule() {
+    if (rig && !frameRequest && !document.hidden) frameRequest = requestAnimationFrame(tick);
+  }
+  // Two cascaded low-pass filters start the neck gently and settle without overshoot.
+  // This is their exact time step for a fixed target at any display refresh rate.
+  function followAxis(painted, guide, target, elapsed) {
+    const decay = Math.exp(-elapsed);
+    const nextGuide = target + (guide-target)*decay;
+    const next = target + ((painted-target)+(guide-target)*elapsed)*decay;
+    if (Math.abs(next-target)<.001 && Math.abs(nextGuide-target)<.001) return [target,target];
+    return [next,nextGuide];
+  }
+  function eyePosition(target, head, center) {
+    const resting = .82*Math.tanh(3.7*(head-center)/center);
+    const lead = 4*(target-head)/center;
+    return Math.max(-1,Math.min(1,resting+lead));
+  }
+  function followPointer(now) {
+    const motion = follow;
+    const step = motion.time===null ? 0 : Math.min(48,Math.max(0,now-motion.time));
+    motion.time = now;
+    // The first frame presents the gaze alone. The neck follows on the next refresh.
+    const elapsed = step/20;
+    const [nextYaw,guideYaw] = followAxis(paintedYaw,motion.guideYaw,motion.yaw,elapsed);
+    const [nextPitch,guidePitch] = followAxis(paintedPitch,motion.guidePitch,motion.pitch,elapsed);
+    yaw = nextYaw; pitch = nextPitch;
+    // Use the pose presented on this frame so the settled eyes coincide with the reference.
+    gazeX = eyePosition(motion.yaw,nextYaw,centerFrame);
+    gazeY = -eyePosition(motion.pitch,nextPitch,centerPitchIndex);
+    if (hasNewPose() && !paint(yaw,pitch)) return; // Image decoding wakes the next frame.
+    motion.guideYaw = guideYaw;
+    motion.guidePitch = guidePitch;
+    if (yaw===motion.yaw && pitch===motion.pitch && guideYaw===yaw && guidePitch===pitch) follow = null;
+    else schedule();
   }
   function tick(now) {
-    request=0;
-    if(!active || !ready || reduced.matches || document.hidden)return;
-    if(aimPending){aimPending=false;aim();}
-    const next=armFrame(now);
-    if(next!==frame){frame=next;paint();}
-    if(waveStart!==null)queue();
-  }
-  function point(clientX,clientY,r=canvas.getBoundingClientRect()) {
-    return [(clientX-r.left)*(pad+width)/r.width-pad,(clientY-r.top)*height/r.height];
-  }
-  function hitTest(x,y) {
-    if(x>=0 && y>=0 && x<width && y<height) {
-      const bx=Math.floor(x*bodyHit.width/width),by=Math.floor(y*bodyHit.height/height);
-      if(bodyHit.data[4*(by*bodyHit.width+bx)+3]>50)return true;
+    frameRequest = 0;
+    if (!rig || document.hidden) return;
+    if (!returning) {
+      if (follow) followPointer(now);
+      else if (hasNewPose()) paint(yaw,pitch);
+      return;
     }
-    if(frame>0 && x>=-pad && x<tileW-pad && y>=145 && y<145+tileH) {
-      const tile=armTile();if(!tile.hit)return false;
-      const bx=tile.col*60+Math.floor((x+pad)*60/tileW);
-      const by=tile.row*72+Math.floor((y-145)*72/tileH);
-      return tile.hit.data[4*(by*tile.hit.width+bx)+3]>50;
+    // Advance only after the matching view has been drawn. A slow download or
+    // resumed tab must not consume the return time while the old face is visible.
+    const step = returning.time === null ? 0 : Math.max(0,now-returning.time);
+    const elapsed = returning.waitingFor ?? Math.min(returnDuration,returning.elapsed+step);
+    returning.time = now;
+    const progress = elapsed / returnDuration;
+    const amount = (1-Math.cos(Math.PI*progress)) / 2;
+    yaw = progress===1 ? centerFrame : returning.yaw+(centerFrame-returning.yaw)*amount;
+    pitch = progress===1 ? centerPitchIndex : returning.pitch+(centerPitchIndex-returning.pitch)*amount;
+    gazeX=progress===1 ? 0 : returning.gazeX*(1-amount);
+    gazeY=progress===1 ? 0 : returning.gazeY*(1-amount);
+    if (hasNewPose() && !paint(yaw,pitch)) {
+      if (returning) {
+        returning.waitingFor=elapsed;
+        returning.waitStart ??= now;
+      }
+      return;
     }
-    return false;
+    // Charge a brief decode to the same half-second clock. A genuinely stalled
+    // sheet resumes from the visible intermediate pose once it becomes available.
+    const decodeTime=returning.waitStart==null ? 0 : now-returning.waitStart;
+    returning.elapsed=elapsed+(decodeTime<150 ? decodeTime : 0);
+    returning.waitStart=null;
+    returning.waitingFor=null;
+    if (progress===1) returning=null;
+    else schedule();
   }
-  function onPointer(e) {
-    if(link.hidden||e.pointerType==='touch'||reduced.matches)return;
-    cursor={x:e.clientX,y:e.clientY};
-    if(ready && inside && hitBounds && !hitTest(...point(e.clientX,e.clientY,hitBounds)))inside=false;
-    if(!ready){ensure();return;}
-    aimPending=true;queue();
+  function holdVisible() {
+    returning = null;
+    follow = null;
+    yaw = paintedYaw; pitch = paintedPitch;
+    gazeX=paintedGazeX; gazeY=paintedGazeY;
+    cancelAnimationFrame(frameRequest);
+    frameRequest = 0;
   }
-  function aim() {
-    if(!cursor||!ready)return;
-    if(cover.querySelector('details[open],dialog[open]')){rest();return;}
-    hitBounds=canvas.getBoundingClientRect();
-    const [x,y]=point(cursor.x,cursor.y,hitBounds);
-    const node=document.elementFromPoint(cursor.x,cursor.y);
-    const control=node?.closest('a,button,summary,.cover-panel,.cover-veil');
-    const hit=(!control||control===link) && hitTest(x,y);
-    if(hit&&!inside && waveStart===null) {waveStart=performance.now();}
-    inside=hit;
+  function leaveHero() {
+    if (pointer && cheeks.release(pointer.id)) suppressClick=true;
+    pointer = null;
+    if (locked() || returning) return;
+    holdVisible();
+    if (yaw===centerFrame && pitch===centerPitchIndex && !gazeX && !gazeY) return;
+    returning = {yaw, pitch, gazeX, gazeY, elapsed:0, time:performance.now()};
+    schedule();
   }
-  function rest() {aimPending=false;cursor=null;inside=false;queue();}
-  function quiet() {
-    if(request)cancelAnimationFrame(request);
-    request=0;aimPending=false;waveStart=null;frame=0;inside=false;cursor=null;
-    if(ready)paint();
+  function startPointer(event) {
+    if (returning) holdVisible();
+    pointer = {id:event.pointerId, x:event.clientX, y:event.clientY, dragging:false};
   }
-  async function ensure() {
-    if(loading||ready||!active||assetFailure)return;
-    loading=true;
-    try {
-      localPixels=await getLocalPortraitData();if(!active)return;
-      const useFileCopy=localPixels?.[skin[0]+'-rest'];
-      const images=await Promise.all([useFileCopy?loadImage(skin[0]+'-rest'):photo.decode().then(()=>photo),
-        loadImage(skin[2]),loadImage(skin[3]),loadImage(skin[3].replace(/-arm$/,'-inbetween'))]);
-      if(!active)return;
-      [base,side,arms,mids]=images;
-      head=await portraitHead(base,skin[0]);
-      if(!active){head?.release();return;}
-      bodyHit=pixels(base,0,0,width,height,147,310);
-      // A static folder opened via file:// can display local assets but may forbid
-      // reading their pixels. The neutral silhouette remains available in that mode.
-      try {armHit=pixels(arms,0,0,arms.naturalWidth,arms.naturalHeight,480,504);midHit=pixels(mids,0,0,mids.naturalWidth,mids.naturalHeight,480,432);} catch {}
-      [canvas,ctx]=surface(width+pad,height);canvas.className='portrait-motion';
-      canvas.setAttribute('aria-hidden','true');figure.append(canvas);
-      ready=true;dimensions();paint();
-      link.setAttribute('data-portrait-active','');
-      if(cursor&&!reduced.matches){aimPending=true;queue();}
-    } catch {assetFailure=true;link.removeAttribute('data-portrait-active');}
-    finally {loading=false;}
+  function inHero(x,y) {
+    const r = cover.getBoundingClientRect();
+    return x >= r.left && x < r.right && y >= r.top && y < r.bottom &&
+      x >= 0 && x < innerWidth && y >= 0 && y < innerHeight;
   }
-  const opts={signal:events.signal};
-  cover.addEventListener('pointermove',onPointer,opts);
-  cover.addEventListener('pointerenter',onPointer,opts);
-  cover.addEventListener('pointerleave',rest,opts);
-  window.addEventListener('blur',rest,opts);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet();},opts);
-  reduced.addEventListener('change',()=>{quiet();if(!reduced.matches&&!ready)ensure();},opts);
-  cover.addEventListener('click',e=>{
-    if(link.hidden||!ready||reduced.matches||e.defaultPrevented||e.detail===0||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    if(e.target.closest('a,button,summary,details,dialog'))return;
-    if(hitTest(...point(e.clientX,e.clientY)))link.click();
-  },opts);
-  const resize=new ResizeObserver(()=>{dimensions();if(!link.hidden&&!ready)ensure();if(cursor&&ready){aimPending=true;queue();}});resize.observe(link);
-  if(!link.hidden)ensure();
-  return ()=>{active=false;stopTurn();head?.release();events.abort();resize.disconnect();if(request)cancelAnimationFrame(request);canvas?.remove();link.removeAttribute('data-portrait-active');};
+  function moveTarget(position,delta,limit,center) {
+    const next = clamp(position+delta,limit);
+    return Math.abs(next-center)<1e-7 ? center : next;
+  }
+  function pointerMove(event) {
+    if (!event.isPrimary) return;
+    if (inputBlocked()) { pointer = null; return; }
+    if (cheeks.move(event)) {
+      if (cheeks.pulled) suppressClick=true;
+      return;
+    }
+    if (event.pointerType === 'touch' && !inHero(event.clientX,event.clientY)) { leaveHero(); return; }
+    if (!pointer || pointer.id !== event.pointerId) {
+      if (event.pointerType !== 'touch') startPointer(event);
+      return;
+    }
+    const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
+    if (!dx && !dy) return;
+    if (event.pointerType === 'touch' && !pointer.dragging) {
+      if (Math.max(Math.abs(dx),Math.abs(dy)) < 4) return;
+      pointer.dragging = true; suppressClick = true;
+    }
+    pointer.x = event.clientX; pointer.y = event.clientY;
+    const {width,height} = cover.getBoundingClientRect();
+    if (!width || !height) return;
+    // Keep one continuous target through a gesture. New events do not restart the eye lead.
+    if (!follow) {
+      follow = {yaw,pitch,guideYaw:paintedYaw,guidePitch:paintedPitch,time:null};
+    }
+    // Convert back to pointer space before integrating. This makes the stronger
+    // left turn exactly reversible when the pointer crosses the centre again.
+    const leftGain = 1.16;
+    const fromCenter = follow.yaw-centerFrame;
+    const input = fromCenter/(fromCenter<0 ? leftGain : 1) + dx*sensitivity*lastFrame/width;
+    follow.yaw = moveTarget(centerFrame,input*(input<0 ? leftGain : 1),lastFrame,centerFrame);
+    follow.pitch = moveTarget(follow.pitch,-dy*sensitivity*lastPitch/height,lastPitch,centerPitchIndex);
+    schedule();
+  }
+  function rememberPoint(event) {
+    if (event.isPrimary) lastPoint = {x:event.clientX,y:event.clientY};
+  }
+  function scrollBounds() {
+    scrollCheck = 0;
+    const rect = cover.getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top >= innerHeight || (lastPoint && !inHero(lastPoint.x,lastPoint.y))) leaveHero();
+  }
+  function onScroll() {
+    if (!scrollCheck) scrollCheck = requestAnimationFrame(scrollBounds);
+  }
+  window.addEventListener('pointermove',rememberPoint,{capture:true,passive:true,...events});
+  window.addEventListener('scroll',onScroll,{capture:true,passive:true,...events});
+  window.addEventListener('resize',onScroll,events);
+  cover.addEventListener('pointerenter',event=>{
+    if (event.isPrimary && event.pointerType !== 'touch' && !inputBlocked()) startPointer(event);
+  },events);
+  cover.addEventListener('pointermove',pointerMove,events);
+  cover.addEventListener('pointerleave',event=>{
+    if (!event.isPrimary) return;
+    if (event.pointerType === 'touch' && inHero(event.clientX,event.clientY)) { pointer=null; return; }
+    leaveHero();
+  },events);
+  function cancelGrab(event) {
+    if (cheeks.release(event.pointerId)) suppressClick=true;
+    if (pointer?.id===event.pointerId) pointer=null;
+  }
+  cover.addEventListener('pointercancel',cancelGrab,events);
+  cover.addEventListener('lostpointercapture',event=>{
+    if (cheeks.release(event.pointerId)) {suppressClick=true;pointer=null;}
+  },events);
+  link.addEventListener('dragstart',event=>event.preventDefault(),events);
+  cover.addEventListener('pointerdown',event=>{
+    suppressClick=false;
+    rememberPoint(event);
+    if (rig && link.contains(event.target) && !inputBlocked() && cheeks.begin(event)) {
+      holdVisible();
+      startPointer(event);
+      link.setPointerCapture(event.pointerId);
+      return;
+    }
+    if (event.pointerType !== 'touch') return;
+    pointer=null;
+    if (event.isPrimary && link.contains(event.target) && !inputBlocked()) startPointer(event);
+  },events);
+  cover.addEventListener('pointerup',event=>{
+    if (cheeks.release(event.pointerId)) {
+      if (inHero(event.clientX,event.clientY)) startPointer(event);
+      else leaveHero();
+    }
+    if (event.pointerType === 'touch') pointer=null;
+  },events);
+  cover.addEventListener('click',event=>{
+    if (!suppressClick || !event.detail || !link.contains(event.target)) return;
+    suppressClick=false;event.preventDefault();event.stopPropagation();
+  },{capture:true,...events});
+  link.addEventListener('keydown',event=>{
+    if (event.code==='Space' && !inputBlocked()) {
+      event.preventDefault();
+      if (!event.repeat) cheeks.nudge();
+      return;
+    }
+    if (inputBlocked() || !['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)) return;
+    if (returning || follow) holdVisible();
+    switch(event.key) {
+      case 'ArrowLeft': yaw=clamp(yaw-1,lastFrame); break;
+      case 'ArrowRight': yaw=clamp(yaw+1,lastFrame); break;
+      case 'ArrowUp': pitch=clamp(pitch+.25,lastPitch); break;
+      case 'ArrowDown': pitch=clamp(pitch-.25,lastPitch); break;
+      case 'Home': yaw=0; break;
+      case 'End': yaw=lastFrame; break;
+    }
+    gazeX = eyePosition(yaw,yaw,centerFrame);
+    gazeY = -eyePosition(pitch,pitch,centerPitchIndex);
+    event.preventDefault();schedule();
+  },events);
+  cover.addEventListener('trackingchange',()=>{
+    pointer=null;
+    if (locked()) {cheeks.cancel();holdVisible();if(needsPaint)schedule();}
+    else scrollBounds();
+  },events);
+  cover.querySelector('.cover-menu').addEventListener('toggle',()=>{pointer=null;},events);
+  window.addEventListener('blur',()=>{lastPoint=null;leaveHero();},events);
+  document.addEventListener('visibilitychange',()=>{
+    if (document.hidden) {
+      lastPoint=null;leaveHero();
+      if(returning) returning.time=null;
+      cancelAnimationFrame(frameRequest);frameRequest=0;
+    } else schedule();
+  },events);
+  portrait.addEventListener('change',setLayout,events);
+  setReadout();
+  cover.dataset.rigReady='false';
+  setLayout(); loadRig();
+  return ()=>{
+    cheeks.dispose();
+    listeners.abort();
+    cancelAnimationFrame(frameRequest);
+    cancelAnimationFrame(scrollCheck);
+    releaseRig();
+    video.pause();video.removeAttribute('src');video.load();
+  };
 }
+
 
 const planetLandingPins=[{"id":0,"x":293.16,"y":102.8,"z":0.79,"base":[293.16,146.23],"center":[293.16,126.81]},{"id":3,"x":133.57,"y":36.76,"z":0.55,"base":[133.57,78.91],"center":[133.57,60.76]},{"id":5,"x":135.1,"y":203.79,"z":0.9,"base":[135.1,247.11],"center":[135.1,227.09]},{"id":7,"x":288.54,"y":303.33,"z":0.5,"base":[282.69,314.8],"center":[288.93,323.46]}];
 "use strict";var ResumeSketch=(()=>{var Vm=Object.create;var ie=Object.defineProperty;var Zm=Object.getOwnPropertyDescriptor;var jm=Object.getOwnPropertyNames;var Lm=Object.getPrototypeOf,wm=Object.prototype.hasOwnProperty;var rt=(l,t)=>()=>{try{return t||l((t={exports:{}}).exports,t),t.exports}catch(u){throw t=0,u}},Km=(l,t)=>{for(var u in t)ie(l,u,{get:t[u],enumerable:!0})},c1=(l,t,u,a)=>{if(t&&typeof t=="object"||typeof t=="function")for(let n of jm(t))!wm.call(l,n)&&n!==u&&ie(l,n,{get:()=>t[n],enumerable:!(a=Zm(t,n))||a.enumerable});return l};var Mu=(l,t,u)=>(u=l!=null?Vm(Lm(l)):{},c1(t||!l||!l.__esModule?ie(u,"default",{value:l,enumerable:!0}):u,l)),Jm=l=>c1(ie({},"__esModule",{value:!0}),l);var r1=rt(F=>{"use strict";/**
@@ -6395,7 +8491,7 @@ function attachPlanet(cover){
     buttons.forEach((b,j)=>{b.hidden=Number(j>=4)!==group;b.setAttribute('aria-pressed',String(j===active));});
     dialog.querySelectorAll('[data-planet-group]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.planetGroup)===group)));
     dialog.querySelector('[data-station-note]').textContent=notes[active];
-    const example=active>=4?resumeInterests[active-4]:items.find(p=>p.id===['crazy-drive','marine-dice','avatar','bom-workbench'][active]);
+    const example=active>=4?resumeInterests[active-4]:items.find(p=>p.id===['crazy-drive','archaeology','avatar','bom-workbench'][active]);
     if(visit)visitController.begin({site:{id:active,stand:site.stand},project:example});else walkTo(...site.stand);
     const albumButton=dialog.querySelector('.planet-info [data-album]');albumButton.hidden=active<4;albumButton.dataset.album=active<4?'':example.key;
     const caseLink=dialog.querySelector('[data-station-case]');
@@ -6416,16 +8512,6 @@ function attachPlanet(cover){
     if(!listed){target=angle=.56;targetTilt=tilt=-.21;walk=null;[walkerLon,walkerLat]=planetGraph.sites[workshopSites[0]].stand;outfit=0;}offerFlightGesture(!listed);if(flight)dialog.focus({preventScroll:true});else focusClose();
   }
   function resetLook(){pointerX=pointerY=0;schedule();}
-  const suit=cover.querySelector('.portrait-toggle'), full=cover.querySelector('.portrait-hit'),astronaut=cover.querySelector('.astronaut-shot');
-  full.hidden=true;suit.hidden=false;
-  function setSuitLabel(show) {
-    suit.innerHTML=show?portfolioIcons.orbit+'太空形象':portfolioIcons['person-standing']+'全身形象';
-  }
-  setSuitLabel(false);
-  suit.addEventListener('click',()=>{
-    const show=full.hidden;full.hidden=!show;astronaut.hidden=show;
-    cover.classList.toggle('crew-view',show);suit.setAttribute('aria-pressed',String(show));setSuitLabel(show);
-  },opts);
   cover.querySelector('.horizon-gate').addEventListener('click',e=>open(0,false,e.currentTarget),opts);
   gate.hidden=false;gate.addEventListener('click',e=>open(0,false,e.currentTarget),opts);
   dialog.querySelector('[data-planet-close]').addEventListener('click',()=>dialog.close(),opts);
@@ -6678,7 +8764,7 @@ function attachWorkMotion(main){
       if(image.getAttribute('src')!==poster)image.src=poster;
     }
     image.classList.add('work-demo');
-    const next=card.matches('.case-card')?card.nextElementSibling:null;
+    const next=card.nextElementSibling;
     previews.set(image,{poster,clip,card,next,visible:false,playing:false});
   }
   if(!previews.size||!('IntersectionObserver' in window))return ()=>{};
@@ -6723,6 +8809,14 @@ function attachWorkMotion(main){
   };
 }
 
+function labelPoseControl(button, locked) {
+  const hints = '<span class="mouse-hint">移动转头 · 轻拉脸颊</span><span class="touch-hint">拖动转头 · 轻拉脸颊</span>';
+  button.innerHTML = locked ? portfolioIcons.play+'解除锁定' : portfolioIcons.pause+hints;
+  button.setAttribute('aria-pressed', String(locked));
+  button.setAttribute('aria-label', locked ? '解除视角锁定' : '锁定视角');
+  button.title = locked ? '恢复手动控制' : '移动鼠标转头，按住脸颊轻拖，松手回弹。点击锁定当前视角';
+}
+
 function setupCoverTools(cover, section) {
   const tools = document.createElement('nav');
   tools.className = 'cover-tools';
@@ -6731,7 +8825,7 @@ function setupCoverTools(cover, section) {
   const tracking = cover.querySelector('.tracking-toggle');
   const planet = cover.querySelector('.planet-gate');
   resume.innerHTML = portfolioIcons['arrow-down']+'浏览履历';
-  tracking.innerHTML = portfolioIcons.pause+'暂停跟随';
+  labelPoseControl(tracking, false);
   const arrow = planet.querySelector('b');
   if (arrow) arrow.innerHTML = portfolioIcons['arrow-up-right'];
   tools.append(resume, tracking, planet);
@@ -6814,7 +8908,9 @@ function attachPortfolioMotion(main){
     active=next;
     links.forEach((link,i)=>i===next?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));
     const link=links[next];
-    marker.style.transform='translateX('+(link.offsetLeft+link.offsetWidth/2-17)+'px)';
+    marker.style.width=link.offsetWidth+'px';
+    marker.style.height=link.offsetHeight+'px';
+    marker.style.transform='translate('+link.offsetLeft+'px,'+link.offsetTop+'px)';
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(locate);}
   if(nav){
@@ -6833,9 +8929,85 @@ function attachPortfolioMotion(main){
         target.classList.add('orbit-arrive');
       }
     },{rootMargin:'0px 0px -3% 0px'});
-    main.querySelectorAll('.cv-heading,.project-subtitle,.coding-card,.career-links .case-card,.resume-flow .cv-card,.hobby-scenes figure,.selected-spread a,.archive-figure,.record-copy section,.projectlayout,.study-board').forEach(el=>observer.observe(el));
+    main.querySelectorAll('.cv-heading,.project-subtitle,.coding-card,.career-links .case-card,.resume-flow .cv-card,.hobby-scenes figure,.selected-spread a,.archive-figure,.record-copy section,.projectlayout,.study-board').forEach(el=>{
+      if(!el.closest('.tool-project'))observer.observe(el);
+    });
   }
   return ()=>{events.abort();observer?.disconnect();cancelAnimationFrame(frame);marker.remove();};
+}
+function attachCardStacks(main){
+  const grids=Array.from(main.querySelectorAll('#projects .packaging-cases,#tools .coding-grid,.resume-flow .cv-jobs,.resume-flow .cv-education'));
+  if(!grids.length)return ()=>{};
+     let rewindFrame=0;
+     function stopRewind(){cancelAnimationFrame(rewindFrame);rewindFrame=0;}
+     function rewindTo(top){
+       stopRewind();
+       const start=window.scrollY, distance=top-start;
+       if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+         window.scrollTo({top,behavior:'instant'});return;
+       }
+       const duration=Math.min(820,320+Math.abs(distance)*.18);
+       let elapsed=0, previous=performance.now();
+       function advance(now){
+         elapsed+=Math.min(50,Math.max(0,now-previous));previous=now;
+         const t=Math.min(1,elapsed/duration);
+         window.scrollTo({top:start+distance*t*t*(3-2*t),behavior:'instant'});
+         rewindFrame=t<1?requestAnimationFrame(advance):0;
+       }
+       rewindFrame=requestAnimationFrame(advance);
+     }
+     for(const type of ['wheel','pointerdown','keydown'])window.addEventListener(type,stopRewind,{passive:true});
+  const cleanups=grids.map(grid=>{
+     const cards=Array.from(grid.children);
+     let frame=0, activeCard;
+     function updateProjectAccent(){
+       frame=0;
+       let current=cards[0];
+       let precedingBottom=-Infinity;
+       for(const card of cards){
+         const rect=card.getBoundingClientRect();
+         const stacked=getComputedStyle(card).position==='sticky';
+         if(stacked ? rect.top<precedingBottom : rect.top<=innerHeight*.35) current=card;
+         precedingBottom=rect.bottom;
+       }
+       if(current!==activeCard){
+         activeCard?.removeAttribute('data-current-stack');
+         current?.setAttribute('data-current-stack','');
+         activeCard=current;
+       }
+     }
+     function revealCoveredProject(event){
+       const card=event.target.closest('.case-card,.coding-card,.cv-card');
+       const index=cards.indexOf(card);
+       if(!card || getComputedStyle(card).position!=='sticky')return;
+       const next=cards[index+1];
+       if(index<0 || !next || getComputedStyle(card).position!=='sticky' ||
+          next.getBoundingClientRect().top>=card.getBoundingClientRect().bottom) return;
+       event.preventDefault();
+       event.stopImmediatePropagation();
+       let naturalTop=grid.getBoundingClientRect().top+window.scrollY;
+       const gap=parseFloat(getComputedStyle(grid).rowGap)||0;
+       for(const previous of cards.slice(0,index)) naturalTop+=previous.offsetHeight+gap;
+       rewindTo(naturalTop-parseFloat(getComputedStyle(card).top));
+       updateProjectAccent();
+     }
+     grid.addEventListener('click',revealCoveredProject,true);
+     function queueProjectAccent(){if(!frame)frame=requestAnimationFrame(updateProjectAccent);}
+     updateProjectAccent();
+     window.addEventListener('scroll',queueProjectAccent,{passive:true});
+     window.addEventListener('resize',queueProjectAccent);
+     return ()=>{
+       grid.removeEventListener('click',revealCoveredProject,true);
+       window.removeEventListener('scroll',queueProjectAccent);
+       window.removeEventListener('resize',queueProjectAccent);
+       cancelAnimationFrame(frame);
+     };
+  });
+  return ()=>{
+    stopRewind();
+    for(const type of ['wheel','pointerdown','keydown'])window.removeEventListener(type,stopRewind);
+    cleanups.forEach(cleanup=>cleanup());
+  };
 }
 (()=>{
  const main=document.querySelector('main'),header=document.querySelector('.hdr'),print=document.querySelector('.printsheet');
@@ -6858,8 +9030,8 @@ function attachPortfolioMotion(main){
    const v=main.querySelector('.viewer');if(v)dispose=attachViewer(v,v.dataset.model);
    const drawer=main.querySelector('.cover-menu');
    if(drawer)drawer.ontoggle=()=>drawer.querySelector('summary').setAttribute('aria-label',drawer.open?'关闭简历导航菜单':'打开简历导航菜单');
-   const portrait=main.querySelector('.portrait-hit');if(portrait){
-     const stopPortrait=attachPortrait(portrait), section=main.querySelector('.home-resume');
+   const cover=main.querySelector('.editorial-cover');if(cover){
+     const section=main.querySelector('.home-resume');
      const jumps=main.querySelectorAll("[data-scroll-resume]");
      for(const jump of jumps)if(section)jump.onclick=e=>{
        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
@@ -6870,22 +9042,21 @@ function attachPortfolioMotion(main){
      const deck=section.querySelector('.resume-deck');
      const stopDeck=deck?attachResumeDeck(deck):null;
      const stopPlanet=attachPlanet(main.querySelector('.editorial-cover'));
-     const tracking=main.querySelector('.tracking-toggle'),cover=portrait.closest('.editorial-cover');
+     const tracking=main.querySelector('.tracking-toggle');
      setupCoverTools(cover,section);
      const stopIcons=ResumeSketch.mount(section);
      tracking.hidden=false;
      tracking.onclick=()=>{
        const paused=cover.dataset.trackingPaused!=='true';
        cover.dataset.trackingPaused=String(paused);
-       tracking.setAttribute('aria-pressed',String(paused));
-       tracking.innerHTML=paused?portfolioIcons.play+'恢复跟随':portfolioIcons.pause+'暂停跟随';
+       labelPoseControl(tracking, paused);
        cover.dispatchEvent(new Event('trackingchange'));
      };
-     const stopTurn=attachOrbitTurn(main.querySelector('.astronaut-shot'));
-     dispose=()=>{stopIcons();stopTurn();stopPlanet();stopPortrait();stopDeck?.();};
+     const stopTurn=attachCompanion(main.querySelector('.astronaut-shot'));
+     dispose=()=>{stopIcons();stopTurn();stopPlanet();stopDeck?.();};
    }
-   const stopPage=dispose,stopMotion=attachPortfolioMotion(main),stopPreviews=attachWorkMotion(main);
-   dispose=()=>{stopPreviews();stopMotion();stopPage?.();};
+   const stopStacks=attachCardStacks(main),stopPage=dispose,stopMotion=attachPortfolioMotion(main),stopPreviews=attachWorkMotion(main);
+   dispose=()=>{stopStacks();stopPreviews();stopMotion();stopPage?.();};
    const menu=header.querySelector('.menu');menu.onclick=()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));header.querySelector('nav').classList.toggle('open',open);};
    document.querySelectorAll('[data-print]').forEach(btn=>btn.onclick=()=>{closeCoverMenu(true);window.print();});
    for(const ph of main.querySelectorAll('.photos')){const bar=ph.querySelector('.gallery-tools');bar.hidden=false;const figs=[...ph.querySelectorAll('figure')];figs.forEach((f,i)=>f.hidden=i!==0);bar.onclick=e=>{let btn=e.target.closest('[data-photo]');if(!btn)return;let ix=Number(btn.dataset.photo);figs.forEach((f,i)=>f.hidden=i!==ix);bar.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===ix)));};}
@@ -6908,3 +9079,4 @@ function attachPortfolioMotion(main){
    attachHobbyAlbums();
    mount(true);
 })();
+
