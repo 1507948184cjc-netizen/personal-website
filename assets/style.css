@@ -503,7 +503,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   .resume-flow .cv-jobs {display:block}
   .cv-page .resume-flow .cv-jobs .cv-card {
     display:grid;grid-template-columns:minmax(8rem,20%) minmax(0,1fr);gap:3px clamp(16px,3vw,46px);
-    padding:20px 0;border:0;border-top:1px solid var(--cv-rule);border-radius:0;margin:0;
+    padding:20px 0;border:1px solid var(--line);border-radius:18px;margin:0;
     background:none;box-shadow:none;animation:none;
   }
   .cv-page .resume-flow .cv-jobs .cv-card :is(h3,strong,p) {grid-column:2}
