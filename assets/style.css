@@ -1076,6 +1076,71 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .resume-jumps :is(button,a):focus-visible {outline-offset:-2px;border-radius:10px}
 }
 
+@media screen {
+  #main .project-files{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:20px 0}
+  #main .project-files b{font-size:14px;color:var(--mid)}
+  #main .project-files a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--accent);font-size:15px;font-weight:650;text-decoration:none}
+  #main .project-files a:hover,#main .project-files a:focus-visible{text-decoration:underline}
+  #main .project-files small{font:600 11px/1.2 var(--sans);letter-spacing:.04em}
+}
+
+/* Match only the child corners facing an equally inset, visible frame.
+   Photo grids and thumbnails that the frame already clips need no extra mask. */
+@media screen {
+  /* R=18, image flush with the top of the interest card. */
+  #main .hobby-scenes figure > img {
+    border-top-left-radius:18px;
+    border-top-right-radius:18px;
+  }
+  /* R=16, right and bottom inset = 1px + clamp(16px,2.2vw,30px).
+     Only the four-item grid fills the bottom right slot at both breakpoints. */
+  #main .packaging-skill .skill-case-links > li:nth-child(4):last-child a {
+    border-bottom-right-radius:clamp(8px, calc(8px + (2.2vw - 19px) / 12), 8.916667px);
+  }
+  /* R=12, 8px inset for the project illustration, 12px for the icon grid. */
+  #main #projects .case-art > img {border-radius:6px}
+  #main .bi-home-preview > img:first-child {border-top-left-radius:6px}
+  #main .bi-home-preview > img:nth-child(3) {border-top-right-radius:6px}
+  #main .bi-home-preview > img:nth-last-child(3) {border-bottom-left-radius:6px}
+  #main .bi-home-preview > img:last-child {border-bottom-right-radius:6px}
+
+  /* The paired drawing frame has a 1px border. Keep the central seam square. */
+  #main .study-figure > figcaption:first-child {
+    border-top-left-radius:17px;
+    border-top-right-radius:17px;
+  }
+  #main .study-figure > img:last-child,
+  #main .study-figure > .drawing-open:last-child > img {
+    border-bottom-left-radius:17px;
+    border-bottom-right-radius:17px;
+  }
+  /* The bordered two-way switch is distinct from the unframed tool buttons. */
+  #main .study-heading .study-switch > button:first-child {
+    border-top-left-radius:2px;
+    border-bottom-left-radius:2px;
+  }
+  #main .study-heading .study-switch > button:last-child {
+    border-top-right-radius:2px;
+    border-bottom-right-radius:2px;
+  }
+  /* The magnifier sits 9px inside a 1px border, 4px on narrow displays. */
+  #main :is(.archive-figure,.photofig) .drawing-open > span {border-top-right-radius:9px}
+  #main .tool-screen .archive-figure .drawing-open > span {border-top-right-radius:6px}
+  @media (max-width:680px) {
+    #main :is(.archive-figure,.photofig) .drawing-open > span {
+      border-top-right-radius:min(13px, calc(.5lh + 3px));
+    }
+    #main .tool-screen .archive-figure .drawing-open > span {border-top-right-radius:7px}
+  }
+}
+/* The small portrait map has unequal insets and keeps its hand-cut corners. */
+@media screen and (min-width:761px), screen and (orientation:landscape) {
+  #planet-dialog .planet-viewport .workshop-pin i {
+    border-top-left-radius:3.5px;
+    border-bottom-left-radius:4px;
+  }
+}
+
 /* Globe coordinates and pin positions share the viewport's content box. */
 @media screen {
 #planet-dialog {
@@ -1239,7 +1304,6 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     width:22px;height:22px;display:inline-grid;place-items:center;flex:none;
     --ul-fg:currentColor;--ul-surface:var(--orbit-night);
   }
-  #main .profile-mail {gap:8px}
 }
 /* Each project stops one rim below its predecessor. The grid is the sticky
    containing block, so the entire stack leaves with the project section. */
@@ -1318,8 +1382,6 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 @media screen and (min-height:510px) and (prefers-reduced-motion:no-preference) {
   #main #projects .packaging-cases > .bi-home-link {margin:0;width:100%}
   #main #tools .coding-grid > .coding-card:last-child {top:var(--case-top)}
-  /* Allow the final card to reach the pin line even at the end of the page. */
-  #main #tools .coding-grid {padding-bottom:max(0px,calc(100svh - var(--case-top) - var(--last-card-height,300px)))}
 }
 
 
@@ -1371,6 +1433,25 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .resume-flow :is(.cv-jobs,.cv-education):not(:has(details[open])) > .cv-card:not([data-current-stack]) {border-inline-start-color:var(--line)}
 }
 
+/* A square preview must size from its grid column, even when the copy grows taller. */
+@media screen and (max-width:700px) {
+  #main #tools .coding-card .coding-art {
+    width:100%;min-width:0;max-width:100%;align-self:center;
+  }
+  #main #tools .coding-card .coding-copy {min-width:0;overflow-wrap:anywhere}
+}
+
+
+@media screen {
+  #main #experience .email-button {
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;
+    min-height:44px;padding:8px 18px;border:1px solid var(--accent);border-radius:999px;
+    background:var(--accent);color:var(--paper);font-size:15px;font-weight:700;line-height:1.3;text-decoration:none;
+  }
+  #main #experience .email-button:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+  #main #experience .email-button:hover {text-decoration:underline;text-underline-offset:3px}
+}
+
 /* Fix the preview viewport while its still and animated aspect ratios differ. */
 @media screen {
   #main .coding-card .coding-art img.work-demo {
@@ -1402,18 +1483,18 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 /* SkyRanger composition with the three existing local actions. */
 @media screen {
   #main .editorial-cover{background:#030611;--sky-edge:4vw;--sky-top:clamp(15px,3.5svh,34px)}
-  #main .editorial-cover .orbital-mast{top:var(--sky-top);left:var(--sky-edge);height:44px;font-size:clamp(20px,1.8vw,30px);letter-spacing:-.04em;gap:12px}
+  #main .editorial-cover .orbital-mast{top:var(--sky-top);left:var(--sky-edge);height:44px;font-size:clamp(22px,1.9vw,32px);font-weight:800;letter-spacing:-.04em;gap:12px}
   #main .editorial-cover :is(.portrait-toggle,.sky-nav,.cover-menu summary){top:var(--sky-top)}
   #main .editorial-cover .portrait-toggle{box-shadow:none;background:none;border:0;backdrop-filter:none;padding:0 6px}
   #main .editorial-cover .sky-nav{right:calc(4vw + 174px);gap:30px}
-  #main .editorial-cover .sky-nav a{font-size:14px}
+  html[data-theme] #main .editorial-cover .sky-header .sky-nav a{font-size:clamp(15px,1.15vw,18px);font-weight:750}
   #main .editorial-cover:not(.crew-view) .orbit-heading{top:14%;translate:none}
-  #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child{margin:0 0 min(18px,1.8svh);font-size:clamp(11px,.92vw,13px);line-height:1.2;letter-spacing:.32em;color:#bec9df}
+  #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child{margin:0 0 min(18px,1.8svh);font-size:clamp(12px,1vw,15px);font-weight:700;line-height:1.2;letter-spacing:.32em;color:#bec9df}
   #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name{
     margin:0;line-height:.96;font-size:clamp(48px,min(8.7vw,13.8svh),176px);letter-spacing:-.045em;
     color:white;text-shadow:0 0 30px #acccff50,0 0 80px #4b7bf044
   }
-  #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle{margin:min(12px,1.3svh) 0 0;font-size:clamp(15px,min(1.45vw,2.4svh),24px);font-weight:650;line-height:1.35;letter-spacing:.07em;color:#dce1ed}
+  #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle{margin:min(12px,1.3svh) 0 0;font-size:clamp(15px,min(1.45vw,2.4svh),24px);font-weight:750;line-height:1.35;letter-spacing:.055em;color:#dce1ed}
   #main .editorial-cover:not(.crew-view) .astronaut-shot{top:34%;height:94%;aspect-ratio:4/5}
   #main .editorial-cover .cover-tools{
     display:grid;grid-template-columns:1fr auto 1fr;align-items:center;inset:auto var(--sky-edge) max(24px,env(safe-area-inset-bottom));
@@ -1421,47 +1502,54 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     border-radius:0;backdrop-filter:none;background:none;pointer-events:none
   }
   #main .editorial-cover .cover-tools :is(.resume-scroll,.planet-gate,.tracking-toggle){
-    pointer-events:auto;padding:0;gap:10px;color:white;font-size:12px;font-weight:600;letter-spacing:.05em;
+    pointer-events:auto;padding:0;gap:10px;color:#fff;font-size:clamp(16px,1.25vw,20px);font-weight:750;letter-spacing:.025em;
     background:none;text-shadow:0 1px 5px #080b15
   }
-  #main .editorial-cover .cover-tools .resume-scroll{justify-self:start}
+  #main .editorial-cover .cover-tools .resume-scroll{
+    justify-self:start;min-height:50px;padding:4px 18px 4px 6px;
+    color:#241c17;background:#ffe0ad;border:1px solid #fff0d5;border-radius:999px;
+    box-shadow:0 3px 12px #02081185;text-shadow:none
+  }
   #main .editorial-cover .cover-tools .planet-gate{
     --globe-size:clamp(60px,5vw,74px);
-    justify-self:end;display:inline-flex;align-items:center;gap:10px;
+    position:relative;isolation:isolate;justify-self:end;display:inline-flex;align-items:center;gap:10px;
     width:max-content;height:auto;min-height:calc(var(--globe-size) + 8px);
     padding:3px 18px 3px 6px;border:1px solid #a5c5e55c;border-radius:999px;
-    background:linear-gradient(120deg,#1c3042df,#0d1629e3);
-    box-shadow:0 3px 16px #03091660;line-height:1.15
+    background:linear-gradient(120deg,#1c3042ef,#0d1629f3);box-shadow:0 3px 16px #03091660;line-height:1.15
   }
   #main .editorial-cover .cover-tools .planet-gate canvas{
     flex:0 0 var(--globe-size);width:var(--globe-size);height:var(--globe-size);max-width:none
   }
   #main .editorial-cover .cover-tools .planet-gate span{
-    font-size:clamp(15px,1.25vw,19px);font-weight:650;line-height:1.15;white-space:nowrap
+    font-size:clamp(18px,1.55vw,24px);font-weight:800;line-height:1.15;white-space:nowrap
   }
   #main .editorial-cover .cover-tools .planet-gate:focus-visible{
     outline:2px solid #c4e4ff;outline-offset:3px
   }
   #main .editorial-cover .cover-tools .planet-gate::before{content:none}
+  @media (prefers-reduced-motion:no-preference){
+    #main .editorial-cover .cover-tools .planet-gate > span{animation:planet-entry-float 2.2s ease-in-out infinite}
+  }
   @media (max-width:700px){
     #main .editorial-cover .cover-tools .planet-gate{
       --globe-size:50px;padding:2px 11px 2px 3px;gap:5px
     }
   }
-  #main .editorial-cover .cover-tools .resume-scroll svg{width:34px;height:34px;border:1px solid #fff6;border-radius:100%;padding:8px}
-  #main .editorial-cover .cover-tools .tracking-toggle{justify-self:center;background:#080c1e99;border:1px solid #ffffff38;backdrop-filter:blur(12px);padding:0 17px;font-size:11px;letter-spacing:.07em}
+  #main .editorial-cover .cover-tools .resume-scroll svg{width:34px;height:34px;border:1px solid #785f36;border-radius:100%;padding:7px}
+  #main .editorial-cover .cover-tools .tracking-toggle{justify-self:center;min-height:50px;background:#111d32;border:1px solid #91a3b8;padding:0 17px;box-shadow:0 3px 12px #02081185}
   #main .editorial-cover .cover-tools .tracking-toggle::before{content:"";display:block;position:static;width:5px;height:5px;border-radius:50%;background:#b9eddd;box-shadow:0 0 10px #b9eddd90}
   #main .editorial-cover .cover-tools .tracking-toggle[aria-pressed=true]::before{background:#8a92a7;box-shadow:none}
-  #main .editorial-cover .cover-tools .tracking-toggle svg{height:14px;width:14px}
-  #main .editorial-cover :is(.sky-nav a,.portrait-toggle,.cover-tools button,.cover-tools a):hover{color:#ffbf94}
+  #main .editorial-cover .cover-tools .tracking-toggle svg{height:17px;width:17px}
+  #main .editorial-cover :is(.sky-nav a,.portrait-toggle,.cover-tools button,.cover-tools a):hover{color:#ffcfab}
+  #main .editorial-cover .cover-tools .resume-scroll:hover{color:#241c17;background:#ffebca}
   @media(max-width:700px){
     #main .editorial-cover{--sky-edge:5vw;--sky-top:max(16px,env(safe-area-inset-top))}
-    #main .editorial-cover .orbital-mast{font-size:19px;gap:8px}
+    #main .editorial-cover .orbital-mast{font-size:21px;gap:8px}
     #main .editorial-cover .portrait-toggle{right:calc(4vw + 46px)}
     #main .editorial-cover:not(.crew-view) .orbit-heading{top:clamp(80px,13.6svh,115px)}
-    #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child{font-size:10px;letter-spacing:.23em;margin-bottom:16px}
+    #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child{font-size:12px;letter-spacing:.23em;margin-bottom:16px}
     #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name{font-size:clamp(44px,13vw,82px)}
-    #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle{font-size:13px;letter-spacing:.02em;margin-top:14px}
+    #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle{font-size:15px;letter-spacing:.02em;margin-top:14px}
     #main .editorial-cover:not(.crew-view) .astronaut-shot{top:35%;height:77%}
     #main .editorial-cover .cover-tools{grid-template-columns:1fr 1fr;bottom:max(16px,env(safe-area-inset-bottom));row-gap:8px}
     #main .editorial-cover .cover-tools .tracking-toggle{grid-area:1/1/2/-1}
@@ -1486,7 +1574,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 }
 @media screen and (max-width:700px) {
   #main .editorial-cover.crew-view{--crew-floor:max(124px,calc(env(safe-area-inset-bottom) + 108px))}
-  #main .editorial-cover.crew-view .orbit-heading p:first-child{font-size:10px;letter-spacing:.23em}
+  #main .editorial-cover.crew-view .orbit-heading p:first-child{font-size:12px;letter-spacing:.23em}
 }
 
 /* All four layers use the same fixed camera crop on both screen orientations. */
@@ -1532,6 +1620,8 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;
 }
 @media print { .editorial-cover .resume-cheek {display:none} }
+
+@keyframes planet-entry-float {0%,100%{translate:0 0}50%{translate:0 -5px}}
 
 /* The live Shanghai sky is the sheet under the illustrations. */
 @media screen {
@@ -2109,13 +2199,13 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 @media screen {
   :root[data-theme] {
     --orbit-night:#171c24;--orbit-ink:#e5e9ef;--orbit-muted:#bac4d1;--orbit-gold:#eccca3;
-    --theme-panel:#222934;--theme-raised:#303946;--theme-rule:#46515f;
+    --theme-panel:#222934;--theme-raised:#303946;--theme-rule:#394655;
     --theme-paper:var(--orbit-night);--theme-soft:var(--orbit-muted);
     color-scheme:dark;
   }
   :root[data-theme="light"] {
-    --orbit-night:#f2f7fd;--orbit-ink:#132d47;--orbit-muted:#496178;--orbit-gold:#175dad;
-    --theme-panel:#fff;--theme-raised:#e4effc;--theme-rule:#c4d4e5;
+    --orbit-night:#f3f7fc;--orbit-ink:#132d47;--orbit-muted:#496178;--orbit-gold:#195fa5;
+    --theme-panel:#fff;--theme-raised:#e4effc;--theme-rule:#d2dfeb;
     color-scheme:light;
   }
   html[data-theme] body:not(.portrait-home),html[data-theme] body.portrait-home .home-resume {
@@ -2125,33 +2215,42 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   }
   body,button,input,select,textarea,.theme-button {font-family:var(--sans)}
   .theme-button {
-    position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(91px,env(safe-area-inset-bottom));
-    z-index:98;display:flex;align-items:center;justify-content:center;gap:8px;
-    min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--theme-rule);
-    border-radius:24px;background:var(--theme-panel);color:var(--orbit-ink);box-shadow:0 3px 16px #10243a24;
-    font-size:14px;font-weight:600;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    flex:none;min-width:44px;height:44px;padding-inline:10px;
+    font-weight:600;font-size:14px;white-space:nowrap;
+    color:var(--orbit-ink);background:transparent;border:0;
+    cursor:pointer;touch-action:manipulation;
   }
-  .theme-button:focus-visible {outline:3px solid var(--orbit-gold);outline-offset:3px}
-  .theme-button:hover {background:var(--theme-raised)}
+  .theme-button:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+  .resume-bar .theme-button span {display:none}
+  @media (max-width:700px){
+    .theme-button {width:44px;padding:0}
+    .theme-button span {display:none}
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .theme-button:hover {color:var(--orbit-gold)}
+  }
   .theme-button svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
   [data-theme="light"] .theme-button .sun,[data-theme="dark"] .theme-button .moon {display:none}
   html[data-theme] :is(#main #projects .case-card,#main #tools .coding-card) {
-    background:var(--surface);border-color:var(--line);box-shadow:0 -3px 16px #10243a12;
+    background:var(--surface);border-block-color:var(--line);border-inline-end-color:var(--line);
   }
-  html[data-theme] :is(#main #projects .case-card,#main #tools .coding-card):hover {border-color:var(--accent)}
+  @media (hover:hover) and (pointer:fine) {
+    html[data-theme] :is(#main #projects .case-card,#main #tools .coding-card):hover {
+      border-block-color:var(--accent);border-inline-end-color:var(--accent);
+    }
+  }
   html[data-theme="light"] #main :is(.pagehead,.resume-lead-copy,.resume-tools,.cv-identity,.job-intro)::before {
     background:linear-gradient(180deg,var(--paper),#e1edfb 55%,var(--paper));
   }
   html[data-theme] #main :is(.pagehead p,.resume-summary) {color:var(--mid)}
-  html[data-theme="light"] #main :is(.filter a.sel,.solid,.resume-action.primary,.gallery-tools button[aria-pressed=true],.study-switch button[aria-pressed=true],.drawing-close) {color:white;background:#175dad}
+  html[data-theme="light"] #main :is(.filter a.sel,.solid,.resume-action.primary,.gallery-tools button[aria-pressed=true],.study-switch button[aria-pressed=true],.drawing-close) {color:white;background:#195fa5}
   html[data-theme="light"] #main :is(.metric,.archive-field input::placeholder) {color:#496178}
+  /* Reuse the reader palette on the light model frame. Keep the active
+     assembly state on its original contrasting fill. */
+  html[data-theme="light"] #main .viewer :is(.vheader small,.viewer-status) {color:var(--mid)}
+  html[data-theme="light"] #main .viewer .vtools button:not([aria-pressed="true"]) {color:var(--text)}
   html[data-theme="light"] .resume-jumps .orbit-marker {background:#dfedff;box-shadow:inset 0 0 0 1px #adcbed}
-  html[data-theme="light"] #main .editorial-cover::before {
-    content:"";display:block;position:absolute;inset:0;z-index:4;pointer-events:none;
-    background:linear-gradient(180deg,#c8e4ff 0%,#a7d3f0cf 17%,transparent 46%);
-  }
-  html[data-theme="light"] #main .editorial-cover :is(.orbital-mast,.sky-nav a,.portrait-name,.orbit-heading p,.portrait-toggle,.cover-menu summary) {color:#132e4c;text-shadow:0 1px 8px #d1ebff80}
-  @media(max-width:700px){.theme-button{width:44px;padding:0;right:12px;bottom:108px}.theme-button span{display:none}}
 }
 @media print {.theme-button {display:none!important}}
 @media screen {
@@ -2160,20 +2259,584 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   html[data-theme] .bi-controls .bi-caption {color:var(--theme-soft)}
 }
 
+/* Keep the top-level navigation on the same grid as the work it leads to. */
 @media screen {
-  html[data-theme="light"] #main .editorial-cover .sky-header {
-    height:calc(var(--sky-top) + 80px);
-    background:linear-gradient(to bottom,rgba(9,25,44,.80) 0%,rgba(9,25,44,.72) calc(100% - 30px),transparent);border:0;
+  :root {
+    --page-width:1140px;
+    --type-page:clamp(2.125rem,4vw,3.75rem);
+    --type-section:clamp(1.625rem,2.6vw,2.25rem);
+    --type-item:clamp(1.25rem,1.7vw,1.5rem);
+    --section-gap:clamp(40px,5vw,76px);
+    --lift:0 8px 26px -16px rgb(24 55 91 / 24%);
+    --panel-inset:clamp(20px,2.6vw,36px);
   }
-  html[data-theme="light"] #main .editorial-cover :is(.sky-header,.sky-header a,.orbital-mast,.portrait-toggle,.cover-menu summary) {
-    color:#f6faff;text-shadow:0 1px 3px #122139;filter:none;
+  html[data-theme="dark"] {--lift:0 8px 26px -16px rgb(1 5 12 / 48%)}
+  body {text-rendering:optimizeLegibility}
+  /* Only the route container receives focus after offline navigation. The
+     next Tab still exposes the ordinary focus ring on its first control. */
+  #main[tabindex="-1"]:focus {outline:none}
+  body:not(.portrait-home) .wrap, #main .home-resume .wrap {
+    --cutout-inset:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+    max-width:min(var(--page-width),calc(100% - 2 * var(--cutout-inset) - 24px));
   }
-  html[data-theme="light"] #main .editorial-cover .sky-nav a {font-weight:600}
-  html[data-theme="light"] #main .editorial-cover :is(.sky-nav a,.portrait-toggle,.cover-menu summary):hover {color:#d4ebff}
-  html[data-theme="light"] #main .editorial-cover .cover-menu[open] summary {color:white;background:#173858}
-  @media(max-width:520px) {
-    html[data-theme="light"] #main .editorial-cover .sky-header {height:calc(var(--sky-top) + 112px)}
-    html[data-theme="light"] #main .editorial-cover .sky-nav {left:var(--sky-edge);right:auto;top:calc(var(--sky-top) + 40px)}
-    html[data-theme="light"] #main .editorial-cover:not(.crew-view) .orbit-heading {top:max(calc(var(--sky-top) + 94px),14svh)}
+  #main .editorial-cover {
+    --sky-top:max(env(safe-area-inset-top),clamp(16px,3.2svh,36px));
+    --sky-edge:max(4vw,env(safe-area-inset-left),env(safe-area-inset-right));
   }
+  html[data-theme="light"] #main .editorial-cover::before {
+    content:"";display:block;position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(180deg,#1b568e70,rgba(47,105,155,.16) 25%,transparent 38%);
+  }
+  #main .editorial-cover .sky-header {
+    height:calc(92px + var(--sky-top));
+    background:linear-gradient(180deg,#061123a3 0%,#06112355 53%,transparent);
+    --orbit-ink:#f3f8ff;color:var(--orbit-ink);
+  }
+  #main .editorial-cover .orbital-mast {letter-spacing:.01em}
+  #main .editorial-cover .orbital-emblem {color:#a8d9ff;background-color:currentColor}
+  #main .editorial-cover .orbital-emblem::after {border-color:currentColor}
+  #main .editorial-cover .sky-nav {right:calc(var(--sky-edge) + 176px);gap:clamp(14px,2.2vw,38px)}
+  html[data-theme] #main .editorial-cover .sky-header .sky-nav a {
+    font-size:16px;font-weight:600;gap:4px;color:inherit;line-height:1.3;
+    text-shadow:0 1px 4px #091a32;
+  }
+  #main .sky-header .theme-button {
+    pointer-events:auto;position:absolute;top:var(--sky-top);right:calc(var(--sky-edge) + 50px);
+    color:var(--orbit-ink);
+  }
+  #main .editorial-cover .cover-menu summary {right:var(--sky-edge)}
+  #main .editorial-cover .cover-panel {
+    background:var(--theme-panel);color:var(--orbit-ink);border-color:var(--theme-rule);
+    padding:calc(var(--sky-top) + 12px) clamp(22px,5vw,36px) max(30px,env(safe-area-inset-bottom));
+    overscroll-behavior:contain;
+  }
+  #main .editorial-cover .cover-panel p {color:var(--orbit-muted);font-size:14px;letter-spacing:.08em;margin-bottom:12px}
+  #main .editorial-cover .cover-panel .contact-mail {color:var(--orbit-gold);margin:0;min-height:44px}
+  #main .editorial-cover .drawer-primary {font-size:clamp(26px,7.2vw,32px);font-weight:650;gap:5px;margin:22px 0 30px}
+  #main .editorial-cover .drawer-primary a {display:flex;align-items:center;gap:6px}
+  #main .editorial-cover .drawer-primary svg {width:.75em;height:.75em}
+  #main .editorial-cover .drawer-areas {gap:2px 16px;display:grid;grid-template-columns:1fr 1fr;margin-bottom:22px}
+  #main .editorial-cover .drawer-areas :is(a,button) {
+    border-top:1px solid var(--theme-rule);font-size:16px;text-align:left;padding:0;color:inherit;
+  }
+  #main .editorial-cover .cover-panel :is(a,button):focus-visible {outline-offset:0}
+  #main .editorial-cover .cover-menu[open] summary {color:var(--orbit-ink);background:var(--theme-raised)}
+  html[data-theme="dark"] #main .editorial-cover .cover-veil {background:#0208109c}
+  #main .editorial-cover:not(.crew-view) .orbit-heading {top:12.3%}
+  #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {
+    font-size:clamp(13px,1.05vw,16px);letter-spacing:.22em;margin-bottom:1.5svh;
+    font-weight:600;color:#daebff;
+  }
+  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {
+    font-family:var(--sans);font-size:clamp(48px,min(9.5vw,12.4svh),172px);
+    text-shadow:0 2px 28px #6da8eb45;letter-spacing:-.04em;
+  }
+  #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {
+    font-size:clamp(15px,1.25vw,20px);margin-top:1.3svh;font-weight:550;letter-spacing:.08em;
+  }
+  #main .editorial-cover .cover-tools .tracking-toggle {
+    background:#0a1b32d9;border-color:#d8eaff61;backdrop-filter:blur(14px);border-radius:999px;
+  }
+  #main .editorial-cover .cover-tools .planet-gate {
+    background:linear-gradient(115deg,#1a3049ed,#0c192bea);backdrop-filter:blur(14px);
+  }
+  #main .editorial-cover .cover-tools .planet-gate canvas {flex-shrink:0}
+  #main .editorial-cover .cover-tools .planet-gate span {font-size:clamp(16px,1.4vw,21px)}
+  #main .editorial-cover .cover-tools .resume-scroll {box-shadow:0 2px 12px #03091455}
+  /* All pin lines share the safe area reserved by the section bar. */
+  #main .home-resume {
+    --resume-inset:env(safe-area-inset-top,0px);
+    --stack-pin:calc(104px + var(--resume-inset));
+  }
+  #main .home-resume :is(#projects .packaging-cases,#tools .coding-grid) {--case-top:var(--stack-pin)}
+  #main .home-resume .resume-flow :is(.cv-jobs,.cv-education) {--entry-top:var(--stack-pin)}
+  #main .resume-bar {
+    display:flex;position:sticky;top:0;z-index:6;align-items:center;
+    justify-content:center;gap:clamp(5px,1vw,20px);
+    padding-top:var(--resume-inset);border-bottom:1px solid var(--line);
+    background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);
+    clip-path:inset(0 -100vmax);
+  }
+  #main .home-resume .resume-jumps {
+    position:relative;box-shadow:none;clip-path:none;border:none;
+    justify-content:center;gap:clamp(5px,1vw,20px);
+    padding-block:10px;
+    background:var(--paper);isolation:isolate;
+  }
+  #main .home-resume .resume-bar .theme-button {width:44px;padding:0;color:var(--text)}
+  #main .home-resume .resume-jumps :is(a,button) {font-size:16px;font-weight:550}
+  #main .home-resume .resume-jumps button[aria-current] {color:var(--accent);font-weight:700}
+  #main .home-resume .resume-jumps .orbit-marker {
+    background:var(--raised);box-shadow:inset 0 0 0 1px var(--line);
+  }
+  #main .resume-flow [tabindex="-1"] {scroll-margin-top:calc(76px + var(--resume-inset,0px))}
+  #main .home-resume .resume-flow > .cv-section,
+  #main .resume-flow > .cv-section {
+    padding-block:var(--section-gap);
+    border-color:var(--line);
+  }
+  #main .resume-flow .cv-heading {
+    align-items:center;margin-bottom:clamp(20px,2.4vw,34px);gap:12px;
+  }
+  #main .resume-flow .cv-heading h2,#main .resume-tools .project-subtitle,
+  #main .works-page .selected-work h2 {
+    text-align:left;letter-spacing:-.025em;line-height:1.24;font-weight:780;
+  }
+  #main .cv-page .resume-flow .cv-card p,
+  #main :is(.case-text,.coding-copy,.record-copy,.copy,.meta,.archive-detail,.tool-project) p {
+    line-height:1.75;text-wrap:pretty;color:var(--mid);
+  }
+  #main .resume-flow :is(.cv-jobs,.cv-education) {grid-auto-rows:auto}
+  #main .resume-flow :is(.cv-jobs,.cv-education) > .cv-card {
+    align-content:start;box-shadow:var(--lift);padding:var(--panel-inset);
+    display:grid;grid-template-columns:minmax(165px,21%) minmax(0,1fr);
+    gap:8px clamp(18px,3vw,44px);align-items:start;
+    margin:0;background:var(--surface);
+  }
+  #main .resume-flow :is(.cv-jobs,.cv-education) > .cv-card > :is(strong,h3,p,.study-courses) {
+    grid-column:2;margin:0;max-width:100%;
+  }
+  #main .resume-flow :is(.cv-jobs,.cv-education) .cv-card > .cv-date {
+    grid-column:1;grid-row:1;margin:3px 0 0;font-size:1rem;line-height:1.5;
+    font-weight:650;color:var(--accent);letter-spacing:.01em;
+  }
+  #main .resume-flow :is(.cv-jobs,.cv-education) .cv-card > strong {
+    font-size:1rem;font-weight:600;color:var(--mid);
+  }
+  #main .resume-flow :is(.cv-jobs,.cv-education) .cv-card > p {margin-top:6px}
+  #main .resume-flow .career-node {top:var(--panel-inset)}
+  #main .resume-flow :is(.cv-jobs,.cv-education) > .cv-card:has(~ [data-current-stack]) {
+    cursor:pointer;
+  }
+  #main .resume-flow [data-covered-node] .career-node {visibility:hidden}
+  #main .resume-flow .cv-card[data-current-stack] .career-node {
+    background:var(--stripe);color:var(--paper);border-color:var(--stripe);
+  }
+  #main .cv-skills .packaging-skill .skill-case-links {
+    margin-top:18px;gap:0 24px;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));
+  }
+  #main .resume-flow .skill-case-links a {
+    border:0;border-top:1px solid var(--line);
+    gap:5px 10px;padding:14px 0 4px;background:transparent;
+  }
+  #main .resume-flow .skill-case-links strong {color:var(--accent);margin-left:-.48em}
+  #main .resume-flow .skill-case-links span {line-height:1.55}
+  #main .resume-flow .cv-skills .packaging-skill h3 {margin-bottom:8px}
+  #main .resume-flow .cv-skills .packaging-skill p {margin:0}
+  #main .resume-flow .cv-skills .cv-card {box-shadow:var(--lift)}
+  #main .resume-flow .hobby-scenes figcaption {padding-inline:clamp(18px,2vw,28px)}
+  #main .resume-flow .hobby-scenes figure {box-shadow:var(--lift)}
+  #main .resume-flow .hobby-scenes figure img {object-fit:contain}
+  #main .resume-flow .hobby-scenes .album-open {margin-top:12px}
+  #main .home-resume .about-resume {padding-bottom:0}
+  #main .home-resume .resume-flow > #tools {padding-bottom:var(--section-gap)}
+  #main .resume-end {
+    color:#f5f9ff;background:#040c18;
+    background-image:linear-gradient(#0511224d,transparent 75%),var(--orbit-horizon);
+    background-size:cover;background-position:center 49%;
+    min-height:max(218px,calc(100svh - var(--card-edge,100svh) - var(--section-gap) + 2px));
+    padding-block:clamp(38px,5svh,64px) max(70px,env(safe-area-inset-bottom));
+  }
+  #main .resume-end .wrap,#main .resume-end nav,#main .resume-end :is(button,a) {
+    display:flex;align-items:center;
+  }
+  #main .resume-end .wrap {justify-content:space-between;gap:24px}
+  #main .resume-signature {display:grid;gap:8px;letter-spacing:.035em}
+  #main .resume-signature strong {font-size:var(--type-section);line-height:1.2}
+  #main .resume-signature span {font-size:15px;color:#c7dbef}
+  #main .resume-end nav {gap:clamp(14px,3.2vw,48px)}
+  #main .resume-end :is(button,a) {
+    min-height:44px;gap:6px;color:inherit;font-size:16px;font-weight:600;
+    background:none;border:0;padding:0;text-decoration:none;white-space:nowrap;
+  }
+  #main .resume-end a {color:#ffe0ad}
+  #main .resume-end .resume-signature a {color:#e4eefb;justify-self:start;font-size:14px;font-weight:500}
+  #main .resume-end :is(button,a):hover {text-decoration:underline;text-underline-offset:5px}
+  #main .resume-end :is(button,a):focus-visible {outline-color:currentColor}
+  #main .resume-end svg {width:18px;height:18px}
+  #main .resume-end [data-back-top] svg {transform:rotate(180deg)}
+}
+
+/* Shared image and copy rhythm keeps the project and tool decks aligned. */
+@media screen {
+  #main #projects .packaging-cases, #main #tools .coding-grid {width:100%;max-width:none}
+  #main #tools .personal-tool-intro {
+    margin:12px 0 clamp(22px,2.4vw,34px);max-width:44em;
+    font-size:var(--type-body);line-height:1.75;text-align:left;text-wrap:pretty;
+  }
+  #main #tools::before {display:none}
+  html[data-theme] #main :is(#projects .case-card,#tools .coding-card) {
+    box-shadow:var(--lift);align-items:center;align-content:center;
+    padding:clamp(18px,2.2vw,30px);
+    gap:clamp(22px,3.8vw,58px);
+    grid-template-columns:minmax(0,50%) minmax(0,1fr);
+  }
+  #main #projects .case-card .case-text,#main #tools .coding-card .coding-copy {
+    display:block;padding:0;align-self:center;min-width:0;
+  }
+  #main #projects .case-text h3,#main #tools .coding-copy h3 {
+    font-size:clamp(1.375rem,2.25vw,2rem);font-weight:750;
+    margin:0 0 14px;line-height:1.28;letter-spacing:-.02em;text-wrap:balance;
+  }
+  #main #projects .case-kind {display:block;margin-bottom:10px;font-weight:600}
+  #main #projects .case-text p,#main #tools .coding-copy p {margin:0;max-width:29em}
+  #main #projects .case-text .case-open,#main #tools .coding-copy footer {
+    margin:0;padding:clamp(16px,2vw,28px) 0 0;border:0;
+  }
+  #main #projects .case-text .case-open,#main #tools .coding-copy footer span {
+    font-size:var(--type-body);font-weight:650;gap:8px;
+  }
+  #main #projects .case-card :is(.case-art,.bi-home-preview),
+  #main #tools .coding-card .coding-art {
+    min-width:0;min-height:0;width:100%;height:auto;aspect-ratio:1.55;
+    max-height:min(40svh,355px);position:relative;align-self:center;overflow:hidden;
+    background:#f6f8fb;display:grid;place-items:center;
+  }
+  #main #projects .case-card .case-art img,
+  #main #tools .coding-card .coding-art img {
+    position:absolute;inset:0;width:100%;height:100%;max-height:100%;object-fit:contain;
+  }
+  #main #projects .bi-home-preview {gap:16px;padding:6%}
+  #main #projects .bi-home-preview img {width:80%;height:100%;min-height:0;max-height:90px}
+  #main #projects .bi-home-preview {grid-template-rows:repeat(2,minmax(0,1fr))}
+  body:not(.portrait-home) .top {gap:clamp(12px,2vw,32px)}
+  body:not(.portrait-home) .hdr .top .brand {font-weight:750;letter-spacing:.015em}
+  body:not(.portrait-home) .hdr .top .theme-button {color:var(--text)}
+  body:not(.portrait-home) #main .pagehead:not(.tool-project-hero),
+  body:not(.portrait-home) #main .resume-lead-copy {
+    padding-block:clamp(30px,4vw,62px);margin:0 auto;
+    text-align:left;max-width:none;
+  }
+  body:not(.portrait-home) #main .pagehead:not(.tool-project-hero)::before,
+  body:not(.portrait-home) #main .resume-lead-copy::before {content:none}
+  body:not(.portrait-home) #main .pagehead:not(.tool-project-hero) h1,
+  body:not(.portrait-home) #main .resume-lead h1 {
+    margin:0;max-width:none;text-align:left;line-height:1.18;word-break:normal;text-wrap:balance;
+  }
+  body:not(.portrait-home) #main .archive-detail .pagehead h1 {
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  body:not(.portrait-home) #main .pagehead .crumb {justify-content:start;gap:8px;margin-bottom:18px;font-size:14px}
+  body:not(.portrait-home) #main .pagehead:not(.tool-project-hero) p,
+  body:not(.portrait-home) #main .resume-summary {
+    margin:12px 0 0;font-size:var(--type-body);max-width:45em;text-align:left;text-wrap:pretty;
+  }
+  #main .resume-lead-copy :is(.resume-person,.resume-actions) {justify-content:flex-start}
+  #main .pagehead .project-files {margin:22px 0 0;gap:10px}
+  #main .pagehead .project-files a {max-width:100%;text-align:left;min-height:44px;line-height:1.45}
+  #main .project-files small {white-space:nowrap;font-size:.8125rem}
+  #main .works-page .pagehead {padding-bottom:28px}
+  #main .works-page .filter {justify-content:flex-start;gap:6px 8px;margin-bottom:18px}
+  #main .works-page .filter a {
+    border:1px solid transparent;padding:8px 13px;font-weight:550;gap:7px;
+    min-height:44px;background:var(--surface);color:var(--text);
+  }
+  html[data-theme] #main .works-page .filter a.sel {color:var(--paper);background:var(--accent)}
+  #main .works-page .archive-tools {border-color:var(--line);padding:16px 0}
+  #main .archive-tools .archive-field input {border-color:var(--line);font-size:1rem;min-height:46px}
+  #main .archive-tools .archive-field input::placeholder {color:var(--mid)}
+  #main .works-page .selected-spread {margin-top:24px}
+  #main .archive-detail .record-copy section {border-color:var(--line)}
+  #main .archive-detail .record-copy section h2,#main :is(.copy,.meta) h2 {font-size:var(--type-item)}
+  #main :is(.archive-figure,.study-figure,.photofig,.viewer) {box-shadow:var(--lift)}
+  #main .drawing-open {touch-action:manipulation}
+  #main .resume-flow .cv-card .study-courses {padding-top:12px}
+  body:not(.portrait-home) .footer {margin-top:clamp(32px,5vw,76px)}
+  @media (hover:hover) and (pointer:fine) {
+    #main .skill-case-links a:hover strong,#main .works-page .filter a:not(.sel):hover {text-decoration:underline;text-underline-offset:4px}
+    #main .editorial-cover .sky-nav a:hover,#main .sky-header .theme-button:hover {color:#ffe0ad}
+  }
+}
+@media screen and (max-width:900px) {
+  #main .home-resume .resume-jumps {gap:4px}
+  #main .home-resume .resume-jumps :is(button,a) {font-size:14px;padding-inline:9px}
+  #main .resume-flow :is(.cv-jobs,.cv-education) > .cv-card {display:block}
+  #main .resume-flow :is(.cv-jobs,.cv-education) > .cv-card h3 {margin:8px 0 4px}
+  #main .resume-flow :is(.cv-jobs,.cv-education) > .cv-card > p {margin-top:10px}
+  #main .resume-flow :is(.cv-jobs,.cv-education) > .cv-card > .cv-date {font-size:14px}
+  #main .resume-flow :is(.cv-jobs,.cv-education) > .cv-card > strong {font-size:15px}
+  #main .resume-flow .cv-heading {align-items:center}
+  #main .resume-flow .cv-heading h2 {font-size:clamp(21px,5.8vw,26px)}
+}
+@media screen and (max-width:700px) {
+  #main .resume-end {min-height:max(265px,calc(100svh - var(--card-edge,100svh) - var(--section-gap) + 2px));background-position:23% 47%}
+  #main .resume-end .wrap {flex-direction:column;align-items:start;gap:12px}
+  #main .resume-end nav {width:100%;justify-content:space-between;gap:4px}
+  #main .resume-end :is(button,a) {font-size:clamp(14px,3.85vw,16px);gap:4px}
+  #main .resume-end svg {width:16px;height:16px}
+  #main .editorial-cover:not(.crew-view) .orbit-heading {top:clamp(76px,10svh,102px)}
+  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {font-size:clamp(45px,14vw,75px)}
+  #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {letter-spacing:.12em;margin-bottom:12px}
+  #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {letter-spacing:.035em;margin-top:10px}
+  #main .home-resume .resume-jumps {grid-template-columns:repeat(4,minmax(0,1fr));flex:1;gap:0;padding:5px 0}
+  #main .home-resume .resume-jumps :is(a,button) {font-size:13px;min-height:54px;padding-inline:0;gap:3px}
+  #main .home-resume .resume-bar .theme-button svg {width:21px;height:21px}
+  #main .home-resume {--stack-pin:calc(91px + var(--resume-inset))}
+  #main .home-resume .resume-flow [tabindex="-1"] {scroll-margin-top:calc(70px + var(--resume-inset))}
+  #main .resume-flow :is(.cv-jobs,.cv-education) {
+    --lane:34px;--node-size:26px;
+    background-position:12px center;
+  }
+  #main .career-node svg {width:15px;height:15px}
+  #main #experience .email-button {min-height:44px;padding:8px 12px;gap:6px;font-size:14px}
+  #main .resume-flow .cv-skills .skill-case-links {grid-template-columns:1fr;gap:10px}
+  #main .resume-flow .cv-skills .skill-case-links a {
+    align-content:center;gap:2px 6px;padding:12px 0 0;
+  }
+  #main .resume-flow .cv-skills .skill-case-links svg {grid-row:1/3;align-self:center}
+  #main .resume-flow .cv-skills .skill-case-links span {grid-column:1;font-size:15px}
+  #main .resume-flow .cv-skills .skill-case-links strong {font-weight:650}
+  #main #projects .cv-heading .project-library-link {font-size:14px;gap:5px;min-height:44px}
+  #main #tools .personal-tool-intro {line-height:1.65}
+  #main #projects .case-card .case-text h3,#main #tools .coding-card .coding-copy h3 {font-size:21px;margin-bottom:8px}
+  #main #projects .case-text .case-kind {font-size:14px;margin-bottom:4px}
+  #main #projects .case-card .case-text p,#main #tools .coding-card .coding-copy p {font-size:15px;line-height:1.65}
+  #main #projects .case-text .case-open,#main #tools .coding-copy footer {padding-top:12px}
+  #main #projects .case-text .case-open,#main #tools .coding-copy footer span {font-size:15px}
+  html[data-theme] #main :is(#projects .case-card,#tools .coding-card) {
+    grid-template-columns:minmax(0,1fr);gap:16px;padding:16px;
+  }
+  #main #projects .case-card :is(.case-art,.bi-home-preview),
+  #main #tools .coding-card .coding-art {aspect-ratio:1.78;max-height:27svh;width:100%}
+  #main #projects .bi-home-preview {padding:14px}
+  #main .works-page .filter {display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;padding:0 0 8px;margin:0 0 6px}
+  #main .works-page .filter a {flex:none;white-space:nowrap;font-size:14px}
+  #main .works-page .archive-tools {padding-block:12px}
+  #main .works-page .archive-field {width:100%}
+  #main .works-page .pagehead .crumb {margin-bottom:12px}
+  #main .pagehead .project-files b {width:100%}
+  #main .pagehead .project-files a {font-size:14px}
+  #main .pagehead .project-files:has(a:nth-of-type(3)) {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
+  }
+  #main .pagehead .project-files:has(a:nth-of-type(3)) b {grid-column:1/-1}
+  #main .pagehead .project-files:has(a:nth-of-type(3)) a {
+    flex-direction:column;align-items:start;justify-content:space-between;gap:4px;padding:9px 10px;
+  }
+  #main .pagehead .project-files:has(a:nth-of-type(3)) small {color:var(--mid);font-size:12px}
+  body:not(.portrait-home) .top {gap:12px}
+  body:not(.portrait-home) .top .theme-button {order:1;margin-left:auto}
+  body:not(.portrait-home) .top .menu {order:2;margin-left:0}
+}
+@media screen and (max-width:360px) {
+  #main .resume-end [data-print] svg {display:none}
+  #main #experience .email-button {padding-inline:10px;font-size:13px}
+  #main #experience .email-button svg {display:none}
+  #main .home-resume .resume-jumps :is(a,button) {font-size:12px}
+  #main .resume-flow .cv-heading {gap:6px}
+  #main .resume-flow .cv-heading h2 {font-size:20px}
+}
+@media screen and (max-width:700px) and (max-height:600px) {
+  html[data-theme] #main #projects .case-card {position:relative;top:auto}
+}
+@media screen and (max-width:700px) and (orientation:portrait) {
+  #main .editorial-cover:not(.crew-view) {height:100svh;min-height:490px}
+  #main .editorial-cover:not(.crew-view) .orbit-heading {top:max(calc(var(--sky-top) + 54px),clamp(68px,12svh,108px))}
+  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {font-size:clamp(42px,min(14vw,9svh),75px)}
+}
+@media screen and (orientation:landscape) and (max-height:600px) {
+  #main .editorial-cover:not(.crew-view) {height:100svh;min-height:320px}
+  #main .editorial-cover {--sky-top:max(6px,env(safe-area-inset-top))}
+  #main .editorial-cover:not(.crew-view) .orbit-heading {top:17%}
+  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {font-size:clamp(32px,8svh,46px)}
+  #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {display:none}
+  #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {font-size:14px;margin-top:6px}
+  #main .editorial-cover .cover-tools {bottom:max(10px,env(safe-area-inset-bottom))}
+  #main .editorial-cover .cover-panel {padding-top:52px}
+  @media (max-width:700px) {
+    #main .editorial-cover .cover-tools {grid-template-columns:1fr auto 1fr}
+    #main .editorial-cover .cover-tools .tracking-toggle {grid-area:1/2;gap:6px;padding-inline:12px}
+    #main .editorial-cover .cover-tools :is(.resume-scroll,.planet-gate) {grid-row:1}
+    #main .editorial-cover .cover-tools .planet-gate {grid-column:3}
+  }
+}
+
+/* Static thumbnails stay compact. Animated diagrams get a wider canvas. */
+@media screen and (max-width:700px) and (prefers-reduced-motion:reduce) {
+  html[data-theme] #main #projects .case-card {
+    grid-template-columns:minmax(0,36%) minmax(0,1fr);padding:14px 12px;gap:13px;
+  }
+  #main #projects .case-card :is(.case-art,.bi-home-preview) {aspect-ratio:1}
+  #main #projects .case-card .bi-home-preview {padding:6px;gap:4px}
+}
+@media screen {
+  #main .works-page .coding-picks > h2 {text-align:left}
+  #main .works-page .personal-tool-intro {text-align:left;margin:12px 0 30px;max-width:44em}
+  #main .works-page .coding-card {display:flex;flex-direction:column;padding:0;gap:0}
+  #main .works-page .coding-art {width:100%;aspect-ratio:5/3;min-height:0}
+  #main .works-page .coding-art img {height:100%;object-fit:contain}
+  #main .works-page .coding-copy {padding:20px;flex:1}
+  #main .works-page .coding-copy footer {margin-top:auto;padding-top:14px}
+  #main .works-page .selected-info h3 {text-wrap:balance;font-size:clamp(18px,1.5vw,22px)}
+  #main .tool-project .tool-project-lead .pagehead.tool-project-hero h1 {
+    font-size:clamp(28px,3.1vw,42px);text-wrap:balance;
+  }
+  #main .tool-project .tool-project-lead {border-style:solid;border-color:var(--line)}
+  #main .tool-project .tool-project-showcase {border-color:var(--line);border-style:solid;border-width:0 0 0 1px}
+  #main .tool-project .tool-project-facts {border-block-style:solid}
+  #main .tool-project .tool-project-toolbar :is(button,.tool-project-zoom) {min-height:44px}
+  @media(max-width:860px) {
+    #main .tool-project .tool-project-showcase {border-width:1px 0 0}
+    #main .tool-project .tool-project-view-actions {flex-wrap:wrap}
+  }
+  @media(max-width:700px) {
+    #main .works-page .coding-grid {grid-template-columns:minmax(0,1fr)}
+    #main .works-page .coding-copy {padding:18px}
+    #main .works-page .coding-copy h3 {font-size:21px}
+  }
+}
+
+/* Direct CV download and a short, linked introduction before the chronology. */
+@media screen {
+  #main .editorial-cover .sky-nav {right:calc(var(--sky-edge) + 288px)}
+  #main .sky-header .cover-cv {
+    position:absolute;top:var(--sky-top);right:calc(var(--sky-edge) + 158px);
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;gap:7px;padding-inline:13px;pointer-events:auto;
+    color:var(--orbit-ink);border:1px solid #ddeeff55;border-radius:999px;
+    background:#12253b99;line-height:1.2;font-size:15px;font-weight:640;text-decoration:none;
+  }
+  #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {
+    color:#fff;font-weight:700;letter-spacing:.055em;white-space:nowrap;
+  }
+  #main .orbit-subtitle span {
+    font-size:.82em;color:#c8dcf5;font-weight:500;
+    border-right:1px solid #c8dcf583;padding-right:.85em;margin-right:.85em;
+  }
+  #main .profile-overview {
+    display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    gap:clamp(34px,6vw,88px);align-items:center;
+    border-bottom:1px solid var(--line);
+    padding-bottom:clamp(32px,4vw,60px);margin-bottom:clamp(32px,4vw,60px);
+  }
+  #main .profile-intro :is(h1,h2) {
+    display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:0;
+    font-size:clamp(31px,3vw,46px);font-weight:780;letter-spacing:-.025em;line-height:1.25;
+  }
+  #main .profile-intro :is(h1,h2) span {
+    font-size:clamp(17px,1.45vw,21px);color:var(--accent);font-weight:650;letter-spacing:0;
+  }
+  #main .profile-intro .profile-degree {
+    font-size:clamp(14px,1.12vw,16px);margin:10px 0 0;
+    color:var(--mid);line-height:1.55;text-wrap:pretty;
+  }
+  #main .profile-intro .profile-bio {
+    font-size:clamp(16px,1.26vw,18px);margin:18px 0 22px;
+    color:var(--text);max-width:29em;line-height:1.85;text-wrap:pretty;
+  }
+  #main .profile-bio strong {white-space:nowrap;color:var(--accent);font-weight:730}
+  #main .profile-actions {
+    display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;
+  }
+  #main .profile-actions :is(.cv-file-link,button) {
+    display:inline-flex;align-items:center;min-height:44px;gap:6px;padding:0;
+    font-size:15px;font-weight:630;line-height:1.3;text-decoration:none;color:var(--accent);
+  }
+  #main .profile-actions svg {width:18px;height:18px}
+  #main .proof-list {display:grid;align-content:center;min-width:0}
+  #main .proof-list .sku-count {white-space:nowrap}
+  #main .proof-list a {
+    display:grid;align-items:center;min-width:0;
+    grid-template-columns:clamp(90px,9vw,124px) minmax(0,1fr) 22px;
+    gap:clamp(14px,1.5vw,22px);padding:14px 0;
+    color:var(--text);text-decoration:none;
+  }
+  #main .proof-list a+a {border-top:1px solid var(--line)}
+  #main .proof-list img {
+    display:block;width:100%;aspect-ratio:16/10;object-fit:contain;
+    background:#f7f8fa;border-radius:8px;
+  }
+  #main .proof-list small,#main .proof-list strong {display:block;text-wrap:pretty;line-height:1.45}
+  #main .proof-list small {color:var(--mid);font-size:14px;font-weight:550}
+  #main .proof-list strong {margin-top:5px;font-weight:670;font-size:clamp(16px,1.32vw,19px)}
+  #main .proof-list svg {width:20px;height:20px;color:var(--accent)}
+  #main .cv-jobs .job-tasks {grid-column:2;margin:6px 0 0;display:grid;gap:10px}
+  #main .cv-jobs .job-tasks div {display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px}
+  #main .cv-jobs .job-tasks :is(dt,dd) {font-size:var(--type-body);margin:0;line-height:1.72}
+  #main .cv-jobs .job-tasks dt {color:var(--text);font-weight:670}
+  #main .cv-jobs .job-tasks dd {color:var(--mid);text-wrap:pretty}
+  #main :is(.cover-cv,.profile-actions a,.proof-list a):focus-visible {outline:2px solid currentColor;outline-offset:4px}
+}
+@media screen and (hover:hover) {
+  #main .sky-header .cover-cv:hover {background:#27476c;border-color:#bddbff}
+  #main .proof-list a:hover strong {color:var(--accent)}
+  #main .profile-actions :is(.cv-file-link,button):hover {text-decoration:underline;text-underline-offset:4px}
+}
+@media screen and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #main .proof-list a svg {transition:translate .2s ease}
+  #main .proof-list a:hover svg {translate:2px -2px}
+}
+@media screen and (max-width:840px) {
+  #main .editorial-cover .sky-nav {display:none}
+  #main .profile-overview {grid-template-columns:minmax(0,1fr);gap:20px}
+  #main .profile-intro .profile-bio {max-width:none;margin:12px 0 16px;line-height:1.7}
+  #main .proof-list a {grid-template-columns:88px minmax(0,1fr) 18px;gap:13px;padding:12px 0}
+  #main .proof-list a:first-child {border-top:1px solid var(--line)}
+}
+@media screen and (max-width:700px) {
+  #main .sky-header .cover-cv {
+    right:calc(var(--sky-edge) + 99px);font-size:14px;gap:5px;padding-inline:10px
+  }
+  #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {letter-spacing:.075em}
+  #main .profile-intro .profile-degree {margin-top:6px;letter-spacing:-.012em}
+  #main .profile-actions {gap:6px 20px}
+  #main .profile-actions :is(.cv-file-link,button) {font-size:14px}
+  #main .cv-jobs .job-tasks {margin-top:14px}
+  #main .cv-jobs .job-tasks div {display:block}
+  #main .cv-jobs .job-tasks :is(dt,dd) {display:inline}
+  #main .cv-jobs .job-tasks dt {margin-right:.6em}
+  #main .proof-list a {grid-template-columns:76px minmax(0,1fr) 18px;gap:12px}
+  #main .proof-list small {font-size:13px}
+  #main .proof-list strong {font-size:15px;margin-top:3px}
+  #main .proof-list img {aspect-ratio:1.2}
+}
+@media screen and (max-width:360px) {
+  #main .sky-header .cover-cv {font-size:13px;padding-inline:8px}
+  #main .sky-header .cover-cv svg {display:none}
+  #main .profile-intro .profile-degree {font-size:13px}
+  #main .proof-list a {grid-template-columns:60px minmax(0,1fr) 16px;gap:9px}
+  #main .profile-actions {gap:5px 14px}
+}
+@media screen {
+  #main .archive-detail .tray-comparison .drawing-open {
+    display:grid;place-items:center;width:100%;aspect-ratio:1.46;background:#f7f9fb;
+  }
+  #main .archive-detail .tray-comparison .drawing-open img {
+    position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;
+  }
+  #main .archive-detail .tray-comparison figcaption {
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;
+    padding:10px 16px;line-height:1.6;
+  }
+  #main :is([data-watch-cutt],[data-tray-demo]) {
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:44px;line-height:1.45;font-size:15px;font-weight:650;
+    color:var(--accent);padding:0;background:none;border:none;text-decoration:underline;
+    text-decoration-color:currentColor;text-underline-offset:4px;
+  }
+  #main [data-watch-cutt] svg {width:18px;height:18px;flex:none}
+  #main .tool-project .tool-project-hero:has([data-watch-cutt]) .project-files {margin-top:8px}
+  #main .tool-project-workflow .tool-credit {
+    max-width:50em;font-size:16px;margin:24px 0 0;line-height:1.75;color:var(--mid);
+  }
+  #main .tool-project .tool-film video {max-height:76svh;object-fit:contain}
+  #main .works-page .selected-lead .selected-image img {object-fit:contain;background:#f3f6fa}
+}
+@media print {
+  .printsheet .print-identity {
+    display:grid;grid-template-columns:1fr auto;align-items:baseline;
+    gap:5pt 14pt;min-height:0;margin:0 0 12pt;
+  }
+  .printsheet .print-identity h1 {grid-column:1;margin:0}
+  .printsheet .print-identity a {
+    grid-column:2;grid-row:1;align-self:end;margin-bottom:3pt;
+    color:#205a85;text-decoration:none;font-weight:600;font-size:11pt;
+  }
+  .printsheet .print-identity p {grid-column:1/-1;margin:0}
+  .printsheet .print-identity .print-web {grid-row:3;grid-column:1/-1;font-size:9pt;font-weight:500;margin:0;justify-self:start}
+  .printsheet h2 {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+@media screen {
+  .tool-project-sequence [data-prepack-toggle] {margin-top:12px;min-height:44px}
 }
