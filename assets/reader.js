@@ -140,7 +140,7 @@ function careerProjects(){
     const p=items.find(item=>item.id===id);
     return '<a class="case-card" style="--case-order:'+index+'" href="'+link(pathFor(p))+'"><div class="case-art">'+img(poster||p.image,poster?p.name+'吸塑内衬爆炸视图':id==='dungeon-dice'?'骰闯地牢组合包拆解与装箱对照':'','loading="lazy" decoding="async"')+'</div><div class="case-text"><span class="case-kind">'+cats[p.cat]+projectAward(id)+'</span><h3>'+p.name+'</h3><p>'+summary+'</p><span class="case-open" aria-hidden="true">查看项目'+portfolioIcons['arrow-up-right']+'</span></div></a>';
   });
-  return '<section class="cv-section" data-chapter="projects" id="projects" tabindex="-1">'+chapterHeading('projects','04','Projects','代表项目','<a class="project-library-link" href="'+link('/works/')+'"><span aria-hidden="true" data-sketch="folder"></span>全部 '+items.length+' 项作品 ↗</a>')+'<div class="career-links cv-projects packaging-cases">'+cards.join('')+'<a class="case-card bi-home-link" style="--case-order:'+cards.length+'" href="'+link('/works/graphics/longpack-boardgame-icons/')+'"><div class="bi-home-preview" aria-hidden="true">'+['lp-002','lp-013','lp-019','lp-031','lp-043','lp-073'].map(key=>img(key,'',OFFLINE?'loading="eager"':'loading="lazy"')).join('')+'</div><div class="case-text"><span class="case-kind">图标设计</span><h3>180 个桌游图标</h3><p>从骰子、卡牌和棋子，到打样与包装。</p><span class="case-open">浏览图标库'+portfolioIcons['arrow-up-right']+'</span></div></a></div></section>';
+  return '<section class="cv-section" data-chapter="projects" id="projects" tabindex="-1">'+chapterHeading('projects','04','Projects','代表项目','<a class="project-library-link" href="'+link('/works/')+'"><span aria-hidden="true" data-sketch="folder"></span>全部 '+items.length+' 项作品 ↗</a>')+'<div class="career-links cv-projects packaging-cases" style="--case-count:'+(cards.length+1)+'">'+cards.join('')+'<a class="case-card bi-home-link" style="--case-order:'+cards.length+'" href="'+link('/works/graphics/longpack-boardgame-icons/')+'"><div class="bi-home-preview" aria-hidden="true">'+['lp-002','lp-013','lp-019','lp-031','lp-043','lp-073'].map(key=>img(key,'',OFFLINE?'loading="eager"':'loading="lazy"')).join('')+'</div><div class="case-text"><span class="case-kind">图标设计</span><h3>180 个桌游图标</h3><p>从骰子、卡牌和棋子，到打样与包装。</p><span class="case-open">浏览图标库'+portfolioIcons['arrow-up-right']+'</span></div></a></div></section>';
 }
 function workWall(){
   const rows=[
@@ -219,7 +219,6 @@ function resumeCards(homepage=false){
     (homepage ? '' : interests(resumeInterests));
 }
 function about(){return '<div class="cv-page about-resume"><div class="resume-flow">'+resumeCards()+'</div></div>';}
-function notFound(){return '<div class="empty"><h1>找不到这个页面</h1><p>可以从作品列表重新选择一个案例。</p><a class="solid" href="'+link('/works/')+'">返回作品列表 →</a></div>';}
 function content(route){if(route==='/')return home();if(route==='/about/')return about();if(route==='/works/')return gallery('');if(route==='/works/tray/figure-support/')return gallery('tray');for(const k of Object.keys(cats))if(route==='/works/'+k+'/')return gallery(k);let p=items.find(p=>pathFor(p)===route);if(p)return project(p);const old=allProjects.find(entry=>pathFor(entry)===route);return old?gallery(old.cat):notFound();}
 function nav(route){
   const section=route.startsWith('/works/')?'/works/':route;
@@ -242,7 +241,7 @@ function printSheet(){
     '<h2>教育背景</h2><p>'+studies.map((j,i)=>j[1]+'　'+j[2]+'　'+j[0]+(i===0?'<br>获二、三等奖学金及优秀学生称号。任中德国际学院学生会主席，统筹 400 余人元旦晚会。':'<br>'+j[3] )).join('<br>')+'</p>'+
     '<h2>专业技能与语言</h2><p>UG/NX、SolidWorks、CATIA、AutoCAD、Excel（VLOOKUP）、Power BI、C 语言。</p><p>英语 CET-6、德语 B1。持 C2 驾照。</p>';
 }
-function pageName(route){if(route==='/works/tray/figure-support/')return cats.tray;return route==='/'?'个人简历':route==='/about/'?'个人履历':items.find(p=>pathFor(p)===route)?.name||cats[allProjects.find(p=>pathFor(p)===route)?.cat]||(route==='/works/'?'全部作品':Object.keys(cats).find(k=>route==='/works/'+k+'/')?cats[route.split('/')[2]]:'页面未找到');}
+function pageName(route){if(route==='/works/tray/figure-support/')return cats.tray;return route==='/'?'个人简历':route==='/about/'?'个人履历':items.find(p=>pathFor(p)===route)?.name||cats[allProjects.find(p=>pathFor(p)===route)?.cat]||(route==='/works/'?'全部作品':Object.keys(cats).find(k=>route==='/works/'+k+'/')?cats[route.split('/')[2]]:'404 · 页面未找到');}
 
 
 const categoryNotes = {
@@ -545,7 +544,7 @@ function codingShowcase(heading='<h2 class="project-subtitle">个人工程工具
       '<div class="coding-copy"><h3>'+esc(tool.name)+'</h3><p>'+esc(summary)+'</p>'+
       '<footer><span>查看工具详情'+portfolioIcons['arrow-up-right']+'</span></footer></div></a>';
   });
-  return '<section class="coding-picks">'+heading+'<p class="personal-tool-intro">'+personalToolIntro+'</p><div class="coding-grid">'+cards.join('')+'</div></section>';
+  return '<section class="coding-picks">'+heading+'<p class="personal-tool-intro">'+personalToolIntro+'</p><div class="coding-grid" style="--case-count:'+cards.length+'">'+cards.join('')+'</div></section>';
 }
 
 function codingStory(entry){
@@ -2776,10 +2775,10 @@ function attachPortfolioMotion(main){
         observer.unobserve(target);
         if(reduce.matches||target.matches(':focus-within'))continue;
         // Sticky geometry drives clipping and hit testing. Never shift those boxes.
-        const stacked=target.matches('.case-card,.coding-card,.cv-card');
+        const stacked=target.matches('.case-card,.coding-card,.cv-card,.hobby-scenes figure');
         if(target.matches('[data-stack-rim],[data-covered-node]'))continue;
         arrivals.set(target,ResumeSketch.gsap.from(target,{
-          ...(stacked?{}:{y:16}),opacity:stacked ? .62 : .15,
+          ...(stacked?{}:{y:16}),opacity:stacked ? .93 : .15,
           delay:Math.min(order++,3)*.045,duration:.42,ease:'power3.out',
           clearProps:stacked?'opacity':'opacity,transform',onComplete:()=>arrivals.delete(target)
         }));
@@ -2791,23 +2790,47 @@ function attachPortfolioMotion(main){
   }
   return ()=>{events.abort();observer?.disconnect();cancelAnimationFrame(frame);marker.remove();arrivals.forEach(tween=>tween.revert());arrivals.clear();};
 }
-// Keep only the exposed part and enough underlap for the next rounded edge.
-// Otherwise the panes build up to a solid fill behind the front card.
+// Stop the rear pane at the front edge. Even a few pixels of underlap
+// would let a second line of text show through the clear glass.
 function clipStackCard(card,overlap){
-  const inset=Math.floor(overlap)-18;
+  const inset=Math.ceil(overlap);
   const clip=inset>0 ? 'inset(-14px -35px '+inset+'px -65px)' : '';
   if(card.style.clipPath!==clip)card.style.clipPath=clip;
 }
 // Preserve each natural row height, but give every sticky margin box the
 // same release point. The browser can now pin and release the whole stack
 // without a scroll-frame translate correction on taller cards.
-function sizeTimeline(grid,cards){
-  if(!cards.length||getComputedStyle(cards[0]).position!=='sticky')return;
-  const heights=cards.map(card=>card.getBoundingClientRect().height);
-  const pins=cards.map(card=>parseFloat(getComputedStyle(card).top));
-  const end=heights.at(-1)+pins.at(-1);
-  grid.style.setProperty('--timeline-rows',heights.map(h=>h+'px').join(' '));
-  cards.forEach((card,i)=>card.style.setProperty('--release-margin',(end-pins[i]-heights[i])+'px'));
+function sizeStack(grid,cards,variableRows){
+  // Detect visual rows from their inline positions. On wide screens several
+  // skill cards or photo cards can share a row and must travel together.
+  const rows=[];
+  let previousLeft=Infinity;
+  for(const card of cards){
+    const {left,height}=card.getBoundingClientRect();
+    if(left<=previousLeft)rows.push({items:[],height:0});
+    const row=rows.at(-1);
+    row.items.push(card);
+    row.height=Math.max(row.height,height);
+    previousLeft=left;
+  }
+  if(!rows.length||!rows[0].height||getComputedStyle(cards[0]).position!=='sticky')return rows;
+  if(variableRows)grid.style.setProperty('--timeline-rows',rows.map(row=>row.height+'px').join(' '));
+  rows.forEach((row,i)=>{
+    for(const card of row.items){
+      if(variableRows)card.style.setProperty('--entry-order',i);
+      card.style.setProperty('--row-height',row.height+'px');
+    }
+  });
+  if(variableRows){
+    const pins=rows.map(row=>parseFloat(getComputedStyle(row.items[0]).top));
+    const end=rows.at(-1).height+pins.at(-1);
+    const heights=cards.map(card=>card.getBoundingClientRect().height);
+    let n=0;
+    rows.forEach((row,i)=>{
+      for(const card of row.items)card.style.setProperty('--release-margin',(end-pins[i]-heights[n++])+'px');
+    });
+  }
+  return rows;
 }
 
 // The spacer is a normal-flow ruler. It never changes height as the cover
@@ -2865,7 +2888,7 @@ function attachChapterCovers(main){
 }
 
 function attachCardStacks(main){
-  const grids=main.querySelectorAll('#projects .packaging-cases,#tools .coding-grid,.resume-flow .cv-jobs,.resume-flow .cv-education');
+  const grids=main.querySelectorAll('#projects .packaging-cases,#tools .coding-grid,.resume-flow :is(.cv-jobs,.cv-education,.cv-skills,.hobby-scenes)');
   if(!grids.length)return ()=>{};
   const events=new AbortController();
   const options={passive:true,signal:events.signal};
@@ -2894,19 +2917,22 @@ function attachCardStacks(main){
 
   const stacks=Array.from(grids,grid=>{
     const cards=Array.from(grid.children);
-    const timeline=grid.matches('.cv-jobs,.cv-education');
-    let activeCard;
+    const variableRows=grid.matches('.cv-jobs,.cv-education,.cv-skills,.hobby-scenes');
+    const rim=variableRows?'data-covered-node':'data-stack-rim';
+    let activeCard,rows;
+    function measure(){rows=sizeStack(grid,cards,variableRows);}
     function refresh(){
-      if(!cards.length)return;
-      const rects=cards.map(card=>card.getBoundingClientRect());
+      if(!rows.length||!rows[0].height)return;
+      const tops=rows.map(row=>row.items[0].getBoundingClientRect().top);
       const sticky=getComputedStyle(cards[0]).position==='sticky';
       let current=cards[0];
-      for(let i=1;i<cards.length;i++){
-        const overlap=rects[i-1].bottom-rects[i].top;
-        clipStackCard(cards[i-1],sticky ? overlap : 0);
-        cards[i-1].toggleAttribute(timeline?'data-covered-node':'data-stack-rim',
-          sticky&&rects[i].top-rects[i-1].top<(timeline?60:54));
-        if(sticky ? overlap>0 : rects[i].top<=innerHeight*.35)current=cards[i];
+      for(let i=0;i<rows.length;i++){
+        const row=rows[i],distance=(tops[i+1]??Infinity)-tops[i];
+        for(const card of row.items){
+          clipStackCard(card,sticky ? row.height-distance : 0);
+          card.toggleAttribute(rim,sticky&&distance<(variableRows?60:54));
+        }
+        if(i+1<rows.length&&(sticky ? distance<row.height : tops[i+1]<=innerHeight*.35))current=rows[i+1].items[0];
       }
       if(current!==activeCard){
         activeCard?.removeAttribute('data-current-stack');
@@ -2916,23 +2942,25 @@ function attachCardStacks(main){
     }
     function reveal(event){
       if(event.type==='focusin'&&!event.target.matches(':focus-visible'))return;
-      const card=event.target.closest('.case-card,.coding-card,.cv-card');
-      const index=cards.indexOf(card);
+      const card=event.target.closest('.case-card,.coding-card,.cv-card,.hobby-scenes figure');
+      const index=rows.findIndex(row=>row.items.includes(card));
       if(index<0 || getComputedStyle(card).position!=='sticky')return;
-      const next=cards[index+1];
+      const next=rows[index+1]?.items[0];
       if(!next || next.getBoundingClientRect().top>=card.getBoundingClientRect().bottom)return;
+      // Links that are still visible in a partly covered card stay usable.
       if(event.type==='click'){
+        if(event.target!==card&&event.target.closest('a,button,summary')!==card)return;
         event.preventDefault();
         event.stopImmediatePropagation();
       }
       const gap=parseFloat(getComputedStyle(grid).rowGap)||0;
       let top=grid.getBoundingClientRect().top+window.scrollY;
-      for(const previous of cards.slice(0,index))top+=previous.getBoundingClientRect().height+gap;
+      for(const previous of rows.slice(0,index))top+=previous.height+gap;
       rewindTo(top-parseFloat(getComputedStyle(card).top));
     }
     grid.addEventListener('click',reveal,{capture:true,signal:events.signal});
     grid.addEventListener('focusin',reveal,{signal:events.signal});
-    return {grid,refresh,timeline:timeline?cards:null};
+    return {grid,refresh,measure,cards};
   });
 
   let frame=0;
@@ -2973,7 +3001,7 @@ function attachCardStacks(main){
   // Set the full scroll range before restoring a deep link to the last tool.
   fitFooter();
   function resizeStacks(){
-    for(const {grid,timeline} of stacks)if(timeline)sizeTimeline(grid,timeline);
+    for(const {measure} of stacks)measure();
     fitFooter();
     schedule();
   }
@@ -2981,12 +3009,10 @@ function attachCardStacks(main){
   if(lastTool)observer.observe(lastTool);
   const bar=main.querySelector('.resume-bar');
   if(bar)observer.observe(bar,{box:'border-box'});
-  for(const {grid,refresh,timeline} of stacks){
-    if(timeline){
-      sizeTimeline(grid,timeline);
-      timeline.forEach(card=>observer.observe(card));
-      grid.addEventListener('toggle',resizeStacks,{capture:true,signal:events.signal});
-    }
+  for(const {grid,refresh,measure,cards} of stacks){
+    measure();
+    cards.forEach(card=>observer.observe(card));
+    grid.addEventListener('toggle',resizeStacks,{capture:true,signal:events.signal});
     refresh();
     observer.observe(grid);
   }
@@ -3101,6 +3127,8 @@ function attachCardStacks(main){
      const stopTurn=attachCompanion(main.querySelector('.astronaut-shot'));
      dispose=()=>{stopIntroFilm();stopTurn();stopPlanet();stopDeck?.();};
    }
+   const lost=main.querySelector('.lost-orbit');
+   if(lost)dispose=attachLostOrbit(lost);
    const stopChapters=attachChapterCovers(main);
    if(stopChapters){
      const stopContent=dispose;
