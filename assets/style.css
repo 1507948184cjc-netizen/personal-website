@@ -1104,13 +1104,27 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     corner-top-right-shape:superellipse(1.55);
   }
   /* R=16, right and bottom inset = 1px + clamp(16px,2.2vw,30px).
-     Only the four-item grid fills the bottom right slot at both breakpoints. */
-  #main .packaging-skill .skill-case-links > li:nth-child(4):last-child a {
-    border-bottom-right-radius:clamp(8px, calc(8px + (2.2vw - 19px) / 12), 8.916667px);
-    corner-bottom-right-shape:superellipse(1.55);
+     The three-link set wraps onto a partial row at two columns, the
+     four-link set at three columns. Only adjust a filled lower corner. */
+  #main .packaging-skill .skill-case-links {
+    container-type:inline-size;
+    --inner-skill:clamp(8px,calc(8px + (2.2vw - 19px) / 12),8.916667px);
   }
-  /* R=12, 8px inset for the project illustration, 12px for the icon grid. */
-  #main #projects .case-art > img {border-radius:6px;corner-shape:superellipse(1.55)}
+  #main .packaging-skill .skill-case-links > li:last-child a {border-bottom-right-radius:var(--inner-skill);corner-bottom-right-shape:superellipse(1.55)}
+  @media (min-width:701px) {
+    @container (444px <= width < 678px) {
+      #main .packaging-skill .skill-case-links > li:nth-child(3):last-child a {border-bottom-right-radius:9px;corner-bottom-right-shape:superellipse(1.55)}
+    }
+    @container (678px <= width < 912px) {
+      #main .packaging-skill .skill-case-links > li:nth-child(4):last-child a {border-bottom-right-radius:9px;corner-bottom-right-shape:superellipse(1.55)}
+    }
+  }
+  /* The artwork now fills its frame edge to edge. For a 17px phone card,
+     only an equally inset corner (1px border + 16px of space) gets 8.5px. */
+  @media (max-width:700px) and (min-height:510px) and (prefers-reduced-motion:no-preference) {
+    #main #projects .case-card .case-art[data-even-inset] {border-top-right-radius:8.5px;corner-top-right-shape:superellipse(1.55)}
+  }
+  #main #projects .case-art > img {border-radius:inherit;corner-shape:inherit}
   #main .bi-home-preview > img:first-child {border-top-left-radius:6px;corner-top-left-shape:superellipse(1.55)}
   #main .bi-home-preview > img:nth-child(3) {border-top-right-radius:6px;corner-top-right-shape:superellipse(1.55)}
   #main .bi-home-preview > img:nth-last-child(3) {border-bottom-left-radius:6px;corner-bottom-left-shape:superellipse(1.55)}
@@ -1343,7 +1357,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   :is(#main #projects .case-card,#main #tools .coding-card) {
     position:sticky;top:calc(var(--first-pin) + var(--case-order)*var(--step));
     --room:calc(100svh - var(--row-height,0px) - 8px);
-    --step:clamp(6px,(var(--room) - var(--case-top))/(var(--case-count) - 1),var(--case-peek));
+    --step:clamp(6px,(var(--room) - var(--case-top))/max(1,var(--case-count) - 1),var(--case-peek));
     --first-pin:min(var(--case-top),calc(var(--room) - (var(--case-count) - 1)*var(--step)));
     align-self:stretch;align-content:center;
     grid-template-columns:minmax(0,47%) minmax(0,1fr);
@@ -2804,6 +2818,15 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     #main .editorial-cover .cover-tools :is(.resume-scroll,.planet-gate) {grid-row:1}
     #main .editorial-cover .cover-tools .planet-gate {grid-column:3}
   }
+}
+
+/* Reserve space for every rim on short phones, without scaling text with
+   the scroll position. Larger text and opened details can still scroll. */
+@media screen and (max-width:700px) and (min-height:510px) and (max-height:619px) and (prefers-reduced-motion:no-preference) {
+  #main #projects .case-card :is(.case-art,.bi-home-preview) {max-height:20svh}
+  #main .resume-flow :is(.cv-jobs,.cv-education) {--panel-inset:14px}
+  #main .resume-flow .cv-jobs .job-tasks {margin-top:9px;gap:7px}
+  #main .resume-flow .cv-jobs .job-tasks :is(dt,dd) {font-size:.9375rem;line-height:1.55}
 }
 
 /* Static thumbnails stay compact. Animated diagrams get a wider canvas. */
@@ -4461,11 +4484,19 @@ html:has(#intro-film[open]) {overflow:hidden}
     --cr1:18px;
     clip-path:var(--continuous-edge);
   }
-  #main .packaging-skill .skill-case-links > li:nth-child(4):last-child a {
-    --cr2:clamp(8px, calc(8px + (2.2vw - 19px) / 12), 8.916667px);
-    clip-path:var(--continuous-edge);
+  #main .packaging-skill .skill-case-links > li:last-child a {--cr2:var(--inner-skill);clip-path:var(--continuous-edge)}
+  @media (min-width:701px) {
+    @container (444px <= width < 678px) {
+      #main .packaging-skill .skill-case-links > li:nth-child(3):last-child a {--cr2:9px;clip-path:var(--continuous-edge)}
+    }
+    @container (678px <= width < 912px) {
+      #main .packaging-skill .skill-case-links > li:nth-child(4):last-child a {--cr2:9px;clip-path:var(--continuous-edge)}
+    }
   }
-  #main #projects .case-art > img {--cr0:6px;--cr1:6px;--cr2:6px;--cr3:6px;clip-path:var(--continuous-edge)}
+  @media (max-width:700px) and (min-height:510px) and (prefers-reduced-motion:no-preference) {
+    #main #projects .case-card .case-art[data-even-inset] {--cr1:8.5px;clip-path:var(--continuous-edge)}
+  }
+  #main #projects .case-art > img {--cr0:inherit;--cr1:inherit;--cr2:inherit;--cr3:inherit;clip-path:var(--continuous-edge)}
   #main .bi-home-preview > img:first-child {--cr0:6px;clip-path:var(--continuous-edge)}
   #main .bi-home-preview > img:nth-child(3) {--cr1:6px;clip-path:var(--continuous-edge)}
   #main .bi-home-preview > img:nth-last-child(3) {--cr3:6px;clip-path:var(--continuous-edge)}

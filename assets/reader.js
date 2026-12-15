@@ -2772,10 +2772,10 @@ function attachPortfolioMotion(main){
   }
   return ()=>{events.abort();observer?.disconnect();cancelAnimationFrame(frame);marker.remove();arrivals.forEach(tween=>tween.revert());arrivals.clear();};
 }
-// Stop the rear pane at the front edge. Even a few pixels of underlap
-// would let a second line of text show through the clear glass.
-function clipStackCard(card,overlap){
-  const inset=Math.ceil(overlap);
+// A text-free lip may extend under the next curved corner. Clip all
+// partially readable cards at the seam so letters cannot bleed through.
+function clipStackCard(card,overlap,covered){
+  const inset=Math.ceil(overlap)-(covered?12:0);
   const clip=inset>0 ? 'inset(-14px -35px '+inset+'px -65px)' : '';
   if(card.style.clipPath!==clip)card.style.clipPath=clip;
 }
@@ -2784,17 +2784,24 @@ function clipStackCard(card,overlap){
 // without a scroll-frame translate correction on taller cards.
 function sizeStack(grid,cards,variableRows){
   // On wide screens the photos in each row of the interests grid travel together.
-  const rows=[];
+  const rows=[],artwork=[];
   let previousLeft=Infinity;
   for(const card of cards){
-    const {left,height}=card.getBoundingClientRect();
-    if(left<=previousLeft)rows.push({items:[],height:0});
+    const {left,height,top,right}=card.getBoundingClientRect();
+    const art=card.querySelector('.case-art');
+    if(art){
+      const box=art.getBoundingClientRect();
+      artwork.push([art,Math.abs((box.top-top)-(right-box.right))<.5]);
+    }
+    if(left<=previousLeft)rows.push({items:[],heights:[],height:0});
     const row=rows.at(-1);
     row.items.push(card);
+    row.heights.push(height);
     row.height=Math.max(row.height,height);
     previousLeft=left;
   }
   if(!rows.length||!rows[0].height||getComputedStyle(cards[0]).position!=='sticky')return rows;
+  for(const [art,flush] of artwork)art.toggleAttribute('data-even-inset',flush);
   if(variableRows)grid.style.setProperty('--timeline-rows',rows.map(row=>row.height+'px').join(' '));
   rows.forEach((row,i)=>{
     for(const card of row.items){
@@ -2805,10 +2812,8 @@ function sizeStack(grid,cards,variableRows){
   if(variableRows){
     const pins=rows.map(row=>parseFloat(getComputedStyle(row.items[0]).top));
     const end=rows.at(-1).height+pins.at(-1);
-    const heights=cards.map(card=>card.getBoundingClientRect().height);
-    let n=0;
     rows.forEach((row,i)=>{
-      for(const card of row.items)card.style.setProperty('--release-margin',(end-pins[i]-heights[n++])+'px');
+      row.items.forEach((card,j)=>card.style.setProperty('--release-margin',(end-pins[i]-row.heights[j])+'px'));
     });
   }
   return rows;
@@ -2910,10 +2915,11 @@ function attachCardStacks(main){
       let current=cards[0];
       for(let i=0;i<rows.length;i++){
         const row=rows[i],distance=(tops[i+1]??Infinity)-tops[i];
-        for(const card of row.items){
-          clipStackCard(card,sticky ? row.height-distance : 0);
-          card.toggleAttribute(rim,sticky&&distance<(variableRows?60:54));
-        }
+        const covered=sticky&&distance<(variableRows?60:54);
+        row.items.forEach((card,j)=>{
+          clipStackCard(card,sticky ? row.heights[j]-distance : 0,covered);
+          card.toggleAttribute(rim,covered);
+        });
         if(i+1<rows.length&&(sticky ? distance<row.height : tops[i+1]<=innerHeight*.35))current=rows[i+1].items[0];
       }
       if(current!==activeCard){
