@@ -160,12 +160,15 @@ function resumeLead(homepage=false){
   }).join('');
   const heading=homepage?'h2':'h1';
   return '<header class="profile-overview" aria-label="个人简介">'+
-    '<div class="profile-intro"><'+heading+'>陈嘉琛 <span>包装结构设计</span></'+heading+'>'+
-    '<p class="profile-degree">上海理工大学 · 机械设计制造及其自动化本科</p>'+
+    '<div class="profile-intro">'+(homepage?'':'<div class="profile-art" aria-hidden="true">'+
+      img('portrait','','class="profile-face" fetchpriority="high"')+
+      img('lp-002','','class="piece die"')+img('lp-019','','class="piece pawn"')+img('lp-028','','class="piece gem"')+'</div>')+
+    '<'+heading+'>陈嘉琛 <span>包装结构设计</span></'+heading+'>'+
+    '<p class="profile-degree">上海理工大学<span class="degree-sep"> · </span>机械设计制造及其自动化本科</p>'+
     '<p class="profile-bio">我曾任上海朗印助理包装工程师，用 UG/NX 设计了 <strong>22 款吸塑内托</strong>，负责桌游组合包的装箱防护。工作之余，我用 Codex 独立开发了装箱规划器、CUTT 和刀线工作台。</p>'+
-    '<div class="profile-actions"><a class="email-button" href="mailto:1507948184@qq.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg>邮件联系我</a>'+
-    '<a class="cv-file-link" data-resume-pdf href="assets/chen-jiachen-resume.pdf?v=e60c703fd7de" download="陈嘉琛_个人简历.pdf">'+portfolioIcons['arrow-down']+'下载简历 PDF</a>'+
-    (!homepage?'<button type="button" data-print>打印简历</button>':'')+'</div></div>'+
+    '<div class="profile-actions"><a class="email-button" aria-label="邮件联系我" href="mailto:1507948184@qq.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg><span>邮件联系<span class="full-label">我</span></span></a>'+
+    '<a class="cv-file-link" data-resume-pdf aria-label="下载简历 PDF" href="assets/chen-jiachen-resume.pdf?v=e60c703fd7de" download="陈嘉琛_个人简历.pdf">'+portfolioIcons['arrow-down']+'<span><span class="full-label">下载</span>简历 PDF</span></a>'+
+    (!homepage?'<button type="button" data-print aria-label="打印简历">'+portfolioIcons.printer+'<span>打印<span class="full-label">简历</span></span></button>':'')+'</div></div>'+
     '<nav class="proof-list" aria-label="精选案例">'+proofs+'</nav></header>';
 }
 const resumeInterests=[
@@ -176,8 +179,11 @@ const resumeInterests=[
   {key:'travel',name:'旅行',place:'旅行足迹馆',description:'把去过的地方和沿途拍下的画面，收进我的旅行相册。'}
 ];
 function interests(entries){
+  const travel='<figure id="interest-travel" tabindex="-1"><div data-trip-carousel></div>'+
+    '<figcaption><h3>旅行相册</h3><p>从巴黎的晚霞、多瑙河畔的灯火，到四姑娘山的日照金山。</p>'+
+    '<button type="button" class="album-open" data-album="travel" aria-haspopup="dialog">查看旅行相册'+portfolioIcons['arrow-up-right']+'</button></figcaption></figure>';
   const card=h=>'<figure id="interest-'+h.key+'" tabindex="-1">'+(h.image?img(h.image,h.alt,'loading="lazy" width="840" height="840"'):'')+'<figcaption><h3>'+h.name+'</h3><p>'+h.description+'</p>'+(OFFLINE?'<button type="button" class="album-open" data-album="'+h.key+'">查看'+h.name+'相册</button>':'')+'</figcaption></figure>';
-  return '<section class="cv-section"><div class="cv-heading"><h2>兴趣爱好</h2></div><div class="hobby-scenes">'+entries.map(card).join('')+'</div></section>';
+  return '<section class="cv-section"><div class="cv-heading"><h2>兴趣爱好</h2></div><div class="hobby-scenes">'+travel+entries.filter(h=>h.key!=='travel').map(card).join('')+'</div></section>';
 }
 function resumeCards(homepage=false){
   const caseLinks=entries=>entries.map(entry=>'<li><a href="'+link(pathFor(entry))+'"><strong>《'+entry.name+'》</strong><span>'+entry.title+'</span>'+portfolioIcons['arrow-up-right']+'</a></li>').join('');
@@ -4743,7 +4749,7 @@ function attachPlanet(cover){
     arrival.querySelector('h3').textContent=project.name;
     const img=arrival.querySelector('img');img.hidden=!project.image;if(project.image)img.src=asset(project.image);
     const more=arrival.querySelector('a');more.href=active<4?link(pathFor(project)):link('/about/');more.textContent=active<4?'打开项目经历 ↗':'阅读兴趣介绍 →';
-    const album=arrival.querySelector('[data-album]');album.hidden=!OFFLINE||active<4;album.dataset.album=active<4?'':project.key;
+    const album=arrival.querySelector('[data-album]');album.hidden=active<4||(!OFFLINE&&project.key!=='travel');album.dataset.album=active<4?'':project.key;
     const text=arrival.querySelector('[data-interest-summary]');text.textContent=active<4?(project.work||project.title||''):project.description;text.hidden=!text.textContent;
     arrival.querySelector('[data-stop-title]').textContent=String(active+1).padStart(2,'0')+'  /  '+(active<4?names[active]+'工作坊':resumeInterests[active-4].place);
     arrival.hidden=false;arrival.showModal();arrival.scrollTop=0;
@@ -4845,7 +4851,7 @@ function attachPlanet(cover){
     dialog.querySelector('[data-station-note]').textContent=notes[active];
     const example=active>=4?resumeInterests[active-4]:items.find(p=>p.id===['all-star','archaeology','avatar','cutt'][active]);
     if(visit)visitController.begin({site:{id:active,stand:site.stand},project:example});else walkTo(...site.stand);
-    const albumButton=dialog.querySelector('.planet-info [data-album]');albumButton.hidden=!OFFLINE||active<4;albumButton.dataset.album=active<4?'':example.key;
+    const albumButton=dialog.querySelector('.planet-info [data-album]');albumButton.hidden=active<4||(!OFFLINE&&example.key!=='travel');albumButton.dataset.album=active<4?'':example.key;
     const caseLink=dialog.querySelector('[data-station-case]');
     caseLink.hidden=active>=4;if(active<4){caseLink.href=link(pathFor(example));caseLink.textContent=example.name+' ↗';}
     openLink.href=active<4?buttons[active].dataset.href:link('/about/');openLink.textContent=active<4?'查看'+names[active]+'作品 →':'阅读履历中的兴趣介绍 →';schedule();
@@ -4969,15 +4975,16 @@ function attachPlanet(cover){
   return ()=>{thumbObserver.disconnect();clearTimeout(thumbTimer);if(idlePrint)cancelIdleCallback(idlePrint);flight?.finish();clearTimeout(ambient);events.abort();canvas.resumeScene?.dispose();sky.dispose();sizeObserver.disconnect();cancelAnimationFrame(frame);if(dialog.open)dialog.close();};
 }
 
+const travelHighlights=[{"title":"巴黎的白昼与晚霞","posted":"2025-09-02","dates":["2025-08-31","2025-09-02","2025-09-02"],"place":"法国 · 巴黎","captions":["蓝天下的凯旋门","阳台外的落日","最后一晚的火烧云"],"images":["trip-paris-arc","trip-paris-2","trip-paris-3"]},{"title":"在多瑙河边一个人坐了很久","posted":"2025-08-07","place":"匈牙利 · 布达佩斯","captions":["隔河眺望国会大厦","月光下的多瑙河","河对岸的灯火"],"images":["trip-danube-1","trip-danube-2","trip-danube-3"]},{"title":"四姑娘山的日照金山","posted":"2023-02-04","place":"四川 · 四姑娘山","captions":["云隙间的雪峰","夕阳落在山尖","山前看雪"],"images":["trip-siguniang-1","trip-siguniang-2","trip-siguniang-3"]}];
 // Animated WebP previews use local artwork, the original CAD viewer and the
 // mailer workbench's exported drawing. Keep only visible previews playing.
 function attachWorkMotion(main){
   const preference=matchMedia('(prefers-reduced-motion: reduce)');
   const previews=new Map();
-  const cardSelector='a.coding-card[href],a.case-card[href],.archive-row[data-entry="prepack-ppt"] > a[href]';
+  const cardSelector='#main .about-resume .proof-list a[href],a.coding-card[href],a.case-card[href],.archive-row[data-entry="prepack-ppt"] > a[href]';
   for(const card of main.querySelectorAll(cardSelector)){
     const id=card.getAttribute('href').split(/[?]/,1)[0].split('/').filter(Boolean).pop();
-    const image=card.querySelector('.coding-art img,.case-art img,.index-thumb img');
+    const image=card.querySelector('.coding-art img,.case-art img,.index-thumb img,.proof-list img');
     const clip=ASSETS['motion-'+id+'-play'];
     if(!image||!clip)continue;
     const poster=id==='dieline'?ASSETS['motion-dieline']:image.getAttribute('src');
@@ -5079,7 +5086,7 @@ function attachFoil(main){
   const events=new AbortController(),opts={signal:events.signal,passive:true};
   const surfaces=main.querySelectorAll([
     '.sky-header :is(.sky-nav a,.cover-cv,.theme-button)', '.cover-menu > summary',
-    '.cover-tools > :is(a,button)', '.resume-bar :is(a,button)', '.home-resume .profile-actions a',
+    '.cover-tools > :is(a,button)', '.resume-bar :is(a,button)', '.profile-actions > :is(a,button)', '#interest-travel .album-open',
     '.home-resume .project-library-link', '.resume-end nav :is(a,button)',
     '.home-resume .case-open','.home-resume .coding-copy footer span'
   ].join(','));
@@ -5106,6 +5113,273 @@ function attachFoil(main){
     cap.addEventListener('blur',rest,opts);
   }
   return ()=>events.abort();
+}
+
+// Render the trip list and manage the nested, full-resolution photo viewer.
+// Only thumbnails belong to the list. File URLs are relative to the site base.
+function albumSource(photo,full=false){
+  const id=full?photo.fullId:photo.thumbId;
+  if(id)return document.getElementById(id)?.textContent;
+  return (full&&photo.full)||photo.src;
+}
+
+function albumElement(tag,text){
+  const node=document.createElement(tag);
+  if(text)node.textContent=text;
+  return node;
+}
+function albumButton(text,action){
+  const button=albumElement('button',text);
+  button.type='button';
+  button.onclick=action;
+  return button;
+}
+
+// The public album is built from a fixed list. Browser additions never enter this list.
+function travelPhotos(){
+  return travelHighlights.flatMap(trip=>trip.images.map((key,i)=>({
+    id:key,group:trip.title,name:trip.captions[i],place:trip.place,published:true,
+    posted:trip.dates?.[i]||trip.posted,src:asset(key+'-s'),full:asset(key)
+  })));
+}
+
+function attachTravelPreview(main){
+  const host=main.querySelector('[data-trip-carousel]');
+  if(!host)return;
+  const photos=travelPhotos();
+  const covers=travelHighlights.map(trip=>photos.findIndex(p=>p.group===trip.title));
+  const slides=covers.map(index=>{
+    const p=photos[index];
+    return {src:p.full,name:p.name,label:p.place};
+  });
+  return ResumeSketch.mountAlbum(host,'旅行精选',slides,
+    (i,button)=>openAlbumImage(photos,covers[i],button,p=>p.src));
+}
+
+function makePhotoDialog(actions=''){
+  const dialog=albumElement('dialog');
+  dialog.className='hobby-album';
+  dialog.setAttribute('aria-labelledby','hobby-album-title');
+  dialog.innerHTML='<header><div><h2 id="hobby-album-title">旅行相册</h2><p data-photo-ui="count" aria-live="polite"></p></div>'+
+    '<button type="button" data-photo-ui="layout" hidden>平铺</button>'+
+    (actions?'<button type="button" data-photo-ui="manage" hidden>管理</button>':'')+
+    '<button type="button" data-photo-ui="close" aria-label="关闭相册">×</button></header>'+
+    actions+'<div class="album-filters" data-photo-ui="filters" hidden>'+
+    '<select aria-label="按年份筛选" data-photo-ui="years"></select>'+
+    '<select aria-label="按地点筛选" data-photo-ui="locations"></select></div>'+
+    '<div data-photo-ui="list" tabindex="0" aria-label="相册照片"></div>';
+  const node=key=>dialog.querySelector('[data-photo-ui="'+key+'"]');
+  node('close').onclick=()=>dialog.close();
+  document.body.append(dialog);
+  return {dialog,node};
+}
+
+function attachTravelGallery(){
+  document.addEventListener('click',event=>{
+    const trigger=event.target.closest('[data-album="travel"]');
+    if(!trigger)return;
+    const {dialog,node}=makePhotoDialog();
+    dialog.showModal();
+    const dispose=renderAlbumPhotos({photos:travelPhotos(),travel:true,node,thumbnail:p=>p.src});
+    dialog.addEventListener('close',()=>{
+      dispose();dialog.remove();trigger.focus({preventScroll:true});
+    },{once:true});
+  });
+}
+
+function openAlbumImage(items,initial,trigger,thumbnail){
+  const popup=albumElement('dialog');
+  popup.className='album-lightbox';
+  popup.setAttribute('aria-label','查看照片');
+  const viewer=albumElement('div'),image=albumElement('img'),details=albumElement('div');
+  const name=albumElement('strong'),place=albumElement('span'),counter=albumElement('span');
+  const controls=albumElement('div'),close=albumButton('关闭',()=>popup.close());
+  close.setAttribute('aria-label','关闭照片');
+  const prior=albumButton('上一张',()=>show(index-1)),next=albumButton('下一张',()=>show(index+1));
+  const zoom=albumButton('放大',()=>setZoom(!enlarged));
+  let index=initial,enlarged=false,start=null;
+  viewer.className='album-viewport';
+  details.className='album-caption';
+  details.setAttribute('aria-live','polite');
+  controls.className='album-controls';
+  details.append(name,place);
+  controls.append(prior,counter,next,zoom,close);
+  viewer.append(image);
+  popup.append(viewer,details,controls);
+  document.body.append(popup);
+  function setZoom(on){
+    enlarged=on;
+    viewer.classList.toggle('enlarged',on);
+    zoom.textContent=on?'适屏':'放大';
+    // Centre a landscape. A tall picture opens at the top for vertical reading.
+    viewer.scrollTo(on?(viewer.scrollWidth-viewer.clientWidth)/2:0,
+      on&&viewer.scrollHeight<=viewer.clientHeight*2?(viewer.scrollHeight-viewer.clientHeight)/2:0);
+  }
+  function show(n){
+    index=(n+items.length)%items.length;
+    const photo=items[index];
+    setZoom(false);
+    image.alt=photo.name||photo.place||'相册照片';
+    image.onerror=()=>{
+      image.onerror=null;
+      image.src=thumbnail(photo);
+      name.textContent='暂时无法打开大图，正在显示缩略图';
+    };
+    image.src=albumSource(photo,true)||thumbnail(photo);
+    name.textContent=photo.name||photo.title;
+    place.textContent=[photo.posted,photo.place].filter(Boolean).join('  ·  ');
+    counter.textContent=(index+1)+' / '+items.length;
+    prior.disabled=next.disabled=items.length<2;
+  }
+  image.onclick=()=>setZoom(!enlarged);
+  popup.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||enlarged)return;
+    const n={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:items.length-1}[e.key];
+    if(typeof n==='number'){e.preventDefault();show(n);}
+  });
+  viewer.addEventListener('touchstart',e=>{
+    start=!enlarged&&e.touches.length===1?e.touches[0]:null;
+  },{passive:true});
+  // A horizontal fling must not consume the next native button tap.
+  // Keep vertical scrolling and multi-touch zoom entirely browser-managed.
+  viewer.addEventListener('touchmove',e=>{
+    if(!start||enlarged||e.touches.length!==1)return;
+    const touch=e.touches[0],dx=touch.clientX-start.clientX,dy=touch.clientY-start.clientY;
+    if(e.cancelable&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)*1.4)e.preventDefault();
+  },{passive:false});
+  viewer.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+  viewer.addEventListener('touchend',e=>{
+    if(!start||!e.changedTouches.length)return;
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    start=null;
+    if(!enlarged&&Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4){
+      if(e.cancelable)e.preventDefault();
+      show(index+(dx<0?1:-1));
+    }
+  },{passive:false});
+  popup.addEventListener('close',()=>{
+    popup.remove();
+    if(trigger.isConnected)trigger.focus({preventScroll:true});
+  },{once:true});
+  show(index);
+  popup.showModal();
+  close.focus({preventScroll:true});
+}
+
+function renderAlbumPhotos({photos,travel,node,remove,thumbnail,restore}){
+  const list=node('list'),filters=node('filters'),years=node('years'),locations=node('locations');
+  const hasTrips=travel&&photos.length>0;
+  const previousYear=restore?years.value:'',previousLocation=restore?locations.value:'';
+  const yearOf=p=>p.posted?.slice(0,4)||String(new Date(p.time).getFullYear());
+  filters.hidden=!hasTrips;
+  filters.closest('dialog').classList.toggle('has-trips',hasTrips);
+  const manage=node('manage'),actions=node('actions'),layout=node('layout');
+  const dialog=filters.closest('dialog');
+  dialog.classList.toggle('travel-album',travel);
+  const roots=[];
+  const dispose=()=>roots.splice(0).forEach(stop=>stop());
+  let gridOnly=restore&&dialog.hasAttribute('data-grid');
+  if(manage){
+    manage.hidden=!photos.length;
+    if(!restore||!photos.length)actions.hidden=!!photos.length;
+    manage.onclick=()=>{actions.hidden=!actions.hidden;render();};
+  }
+  const unique=items=>Array.from(new Set(items));
+  function options(menu,label,values,selected){
+    menu.replaceChildren(new Option(label,''));
+    for(const value of values)menu.add(new Option(value,value));
+    menu.value=values.includes(selected)?selected:'';
+  }
+  function updateLocations(preferred){
+    const relevant=photos.filter(p=>!years.value||yearOf(p)===years.value);
+    const distinct=unique(relevant.map(p=>p.place).filter(Boolean));
+    const unknown='原帖未标注地点';
+    const sorted=distinct.filter(s=>s!==unknown).sort((a,b)=>a.localeCompare(b,'zh-CN'));
+    if(distinct.includes(unknown))sorted.push(unknown);
+    options(locations,'全部地点',sorted,preferred);
+  }
+  function tile(p,items,idx){
+    const tile=albumElement('figure'),img=albumElement('img');
+    const view=albumButton('',()=>openAlbumImage(items,idx,view,thumbnail));
+    view.setAttribute('aria-haspopup','dialog');
+    view.setAttribute('aria-label','放大查看 '+(p.name||p.place));
+    view.title='放大查看';
+    img.alt=p.name||p.place;
+    img.loading='lazy';
+    img.decoding='async';
+    img.src=thumbnail(p);
+    view.append(img);
+    tile.append(view);
+    if(!remove||p.published)return tile;
+    const caption=albumElement('figcaption'),del=albumButton('移除',()=>remove(p));
+    del.dataset.remove='';
+    del.setAttribute('aria-label','移除照片 '+p.name);
+    if(!travel)caption.append(albumElement('span',p.name));
+    caption.append(del);
+    tile.append(caption);
+    return tile;
+  }
+  function render(){
+    dispose();
+    const managing=actions&&!actions.hidden;
+    if(manage){
+      manage.setAttribute('aria-expanded',String(managing));
+      manage.textContent=managing?'完成':'管理';
+    }
+    const filtered=photos.filter(p=>
+      (!years.value||yearOf(p)===years.value)&&(!locations.value||p.place===locations.value));
+    const groups=new Map();
+    for(const p of filtered){
+      const key=travel?JSON.stringify([p.group||p.posted,p.title,p.place]):'album';
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(p);
+    }
+    list.replaceChildren();
+    list.scrollTop=0;
+    const browsable=items=>items.length>1&&items.length<=8;
+    layout.hidden=!!managing||!Array.from(groups.values()).some(browsable);
+    layout.textContent=gridOnly?'轮播':'平铺';
+    dialog.toggleAttribute('data-grid',!!gridOnly);
+    node('count').textContent=travel&&filtered.length?
+      groups.size+' 组 · '+filtered.length+' 张照片':photos.length?photos.length+' 张照片':'';
+    if(!filtered.length){
+      list.append(albumElement('p',travel?'填写旅行地点后，可以一次添加多张照片。':'这个相册还没有照片。'));
+      return;
+    }
+    const ordered=Array.from(groups.values()).flat();
+    const fragments=document.createDocumentFragment();
+    let idx=0;
+    for(const collection of groups.values()){
+      const first=collection[0],grid=albumElement('div'),start=idx;
+      const sliding=!managing&&!gridOnly&&browsable(collection);
+      grid.className=sliding?'album-strip':'album-grid';
+      if(travel){
+        const group=albumElement('section');
+        group.dataset.travelGroup='';
+        group.append(albumElement('h3',first.group||first.title||first.place));
+        if(first.posted){
+          const dates=unique(collection.map(p=>p.posted));
+          group.append(albumElement('p',first.place+'  ·  '+dates.join(' — ')));
+        }
+        group.append(grid);
+        fragments.append(group);
+      }else fragments.append(grid);
+      if(sliding){
+        const slides=collection.map(p=>({src:p.full||thumbnail(p),name:p.name,label:p.published?p.name:''}));
+        roots.push(ResumeSketch.mountAlbum(grid,first.group||first.place||'相册照片',slides,
+          (i,button)=>openAlbumImage(ordered,start+i,button,thumbnail)));
+        idx+=collection.length;
+      }else for(const p of collection)grid.append(tile(p,ordered,idx++));
+    }
+    list.append(fragments);
+  }
+  options(years,'全部年份',unique(photos.map(yearOf)).sort().reverse(),previousYear);
+  updateLocations(previousLocation);
+  years.onchange=()=>{updateLocations(locations.value);render();};
+  locations.onchange=render;
+  layout.onclick=()=>{gridOnly=!gridOnly;render();};
+  render();
+  return dispose;
 }
 
 function labelPoseControl(button, locked) {
@@ -5474,9 +5748,9 @@ function attachCardStacks(main){
    }
    mountAppearanceControls(main,header);
    const stopIcons=ResumeSketch.mount(document.body),stopFoil=attachFoil(main);
-   const stopIconPreview=attachIconPreview(main);
+   const stopIconPreview=attachIconPreview(main),stopTrips=attachTravelPreview(main);
    const stopStacks=attachCardStacks(main),stopPage=dispose,stopMotion=attachPortfolioMotion(main),stopPreviews=attachWorkMotion(main);
-   dispose=()=>{categoryObserver?.disconnect();stopIconPreview();stopIcons();stopFoil();stopStacks();stopPreviews();stopMotion();stopPage?.();};
+   dispose=()=>{categoryObserver?.disconnect();stopIconPreview();stopTrips?.();stopIcons();stopFoil();stopStacks();stopPreviews();stopMotion();stopPage?.();};
    const menu=header.querySelector('.menu');menu.onclick=()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));header.querySelector('nav').classList.toggle('open',open);};
    document.querySelectorAll('[data-print]').forEach(btn=>btn.onclick=()=>{closeCoverMenu(true);window.print();});
    for(const ph of main.querySelectorAll('.photos')){const bar=ph.querySelector('.gallery-tools');bar.hidden=false;const figs=[...ph.querySelectorAll('figure')];figs.forEach((f,i)=>f.hidden=i!==0);bar.onclick=e=>{let btn=e.target.closest('[data-photo]');if(!btn)return;let ix=Number(btn.dataset.photo);figs.forEach((f,i)=>f.hidden=i!==ix);bar.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===ix)));};}
@@ -5496,7 +5770,7 @@ function attachCardStacks(main){
      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
      if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
    });
-   if(OFFLINE)attachHobbyAlbums();
+   if(OFFLINE)attachHobbyAlbums();else attachTravelGallery();
    mount(true);
 })();
 
