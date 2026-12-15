@@ -94,7 +94,7 @@ function home(){
     '<div class="home-resume" id="home-resume" tabindex="-1" aria-label="个人履历"><div class="wrap cv-page about-resume">'+
     '<div class="resume-bar"><nav class="resume-jumps" aria-label="首页内容"><button type="button" data-scroll-resume="experience">个人简介</button>'+
     '<button type="button" data-scroll-resume="projects">代表项目</button><button type="button" data-scroll-resume="tools">工程工具</button>'+
-    '<a href="'+link('/works/')+'">全部作品 ↗</a><button type="button" data-print>打印简历</button></nav></div>'+
+    '<a href="'+link('/works/')+'">全部作品 ↗</a></nav></div>'+
     '<div class="resume-flow">'+resumeCards(true)+workWall()+careerProjects()+
     '<section class="cv-section resume-tools" id="tools" tabindex="-1">'+codingShowcase()+'</section></div></div>'+
     '<footer class="resume-end"><div class="wrap">'+
@@ -5361,9 +5361,9 @@ function attachIntroFilm(cover) {
   const launch = document.createElement('button');
   launch.type = 'button';
   launch.className = 'intro-play';
-  launch.setAttribute('aria-label', '播放个人短片《从毫米到公里》，约 20 秒');
+  launch.setAttribute('aria-label', '播放个人短片《从毫米到公里》，约 28 秒');
   launch.setAttribute('aria-haspopup', 'dialog');
-  launch.innerHTML = portfolioIcons.play+'个人短片<small aria-hidden="true">00:20</small>';
+  launch.innerHTML = portfolioIcons.play+'个人短片<small aria-hidden="true">00:28</small>';
   cover.querySelector('.resume-scroll').after(launch);
 
   const dialog = document.createElement('dialog');
@@ -5375,7 +5375,7 @@ function attachIntroFilm(cover) {
     '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>'+
     '<div class="intro-screen"><video playsinline controls preload="none" aria-label="陈嘉琛的个人短片" aria-describedby="intro-description"></video>'+
     '<div class="intro-info"><span role="status"></span><button type="button" hidden>重试</button></div></div>'+
-    '<p hidden id="intro-description">配乐短片，无旁白。铅笔勾出七槽泡壳的展开图，七枚骰子依次入槽。装箱代码闪过，特写标出站脚与连通槽的间距，平盖沿折线合拢。镜头从标称厚度 0.9 毫米的 PET 片材切到 246.72 公里的环太湖骑行，再到布达佩斯国会大厦的日与夜。片尾出现陈嘉琛和片名《从毫米到公里》。</p>';
+    '<p hidden id="intro-description">配乐短片，无旁白。铅笔勾出七槽泡壳的展开图。七枚骰子入槽，特写标出站脚与连通槽的间距，平盖合拢。陈嘉琛用 22 种箱规覆盖 1,949 种 SKU。接着是他独立开发的刀线工作台，飞机盒从平面折成立体。镜头扫过 180 枚桌游图标中的代表作品，米宝轮廓衔接到获得 LongPack 周年徽章设计比赛一等奖的四枚奖章。0.9 毫米厚的 PET 片材边缘化作山路，串起 246.72 公里的环太湖骑行、巴黎晚霞、四姑娘山和布达佩斯国会大厦夜景。快门合上，星空中出现陈嘉琛和片名《从毫米到公里》。</p>';
   const screen = dialog.querySelector('.intro-screen');
   const video = dialog.querySelector('video');
   const status = dialog.querySelector('[role="status"]');
@@ -5864,7 +5864,7 @@ function setupCoverTools(cover, section) {
   for (const item of section.querySelectorAll('.resume-jumps :is(a,button)')) {
     const name = labels[item.dataset.scrollResume] || 'search';
     item.textContent = item.textContent.replace(' ↗','');
-    item.insertAdjacentHTML('afterbegin',item.hasAttribute('data-print')?portfolioIcons.printer:'<span data-sketch="'+name+'"></span>');
+    item.insertAdjacentHTML('afterbegin','<span data-sketch="'+name+'"></span>');
   }
 }
 function attachResumeDeck(deck) {
@@ -6047,19 +6047,23 @@ function attachCardStacks(main){
       }
     }
     function reveal(event){
+      if(event.type==='focusin'&&!event.target.matches(':focus-visible'))return;
       const card=event.target.closest('.case-card,.coding-card,.cv-card');
       const index=cards.indexOf(card);
       if(index<0 || getComputedStyle(card).position!=='sticky')return;
       const next=cards[index+1];
       if(!next || next.getBoundingClientRect().top>=card.getBoundingClientRect().bottom)return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
+      if(event.type==='click'){
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
       const gap=parseFloat(getComputedStyle(grid).rowGap)||0;
       let top=grid.getBoundingClientRect().top+window.scrollY;
       for(const previous of cards.slice(0,index))top+=previous.getBoundingClientRect().height+gap;
       rewindTo(top-parseFloat(getComputedStyle(card).top));
     }
     grid.addEventListener('click',reveal,{capture:true,signal:events.signal});
+    grid.addEventListener('focusin',reveal,{signal:events.signal});
     return {grid,refresh};
   });
 
@@ -6172,6 +6176,8 @@ function attachCardStacks(main){
    const drawer=main.querySelector('.cover-menu');
    if(drawer)drawer.ontoggle=()=>drawer.querySelector('summary').setAttribute('aria-label',drawer.open?'关闭简历导航菜单':'打开简历导航菜单');
    const cover=main.querySelector('.editorial-cover');if(cover){
+     // Tab from the switch to the PDF and menu before entering the portrait.
+     if(drawer)cover.querySelector('.sky-header')?.after(drawer);
      const section=main.querySelector('.home-resume');
      section.querySelector('[data-back-top]').onclick=()=>{
        main.focus({preventScroll:true});

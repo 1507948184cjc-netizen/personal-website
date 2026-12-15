@@ -902,7 +902,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
       & .work-wall {gap:8px}
       & .resume-jumps {justify-content:space-between;gap:4px;padding:4px 0}
       & .resume-jumps :is(a,button) {font-size:clamp(11px,3.3vw,14px)}
-      & .resume-jumps [data-print] {display:none}
+
       & .resume-flow [tabindex="-1"] {scroll-margin-top:54px}
       & .coding-card, & .career-links .case-card {grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:6px}
       & .coding-copy {padding:16px 12px 16px 6px;gap:8px}
@@ -1048,7 +1048,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     .editorial-cover .cover-tools .planet-gate canvas {width:22px;height:22px}
     #main .home-resume .resume-jumps {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 0;gap:0}
     #main .home-resume .resume-jumps :is(a,button) {flex-direction:column;gap:4px;padding:6px 4px;font-size:12px;min-height:54px}
-    #main .home-resume .resume-jumps [data-print] {display:none}
+
     #main .home-resume .resume-flow [tabindex="-1"] {scroll-margin-top:60px}
   }
   @media(prefers-reduced-motion:reduce) {
@@ -1115,11 +1115,11 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     border-bottom-right-radius:17px;
   }
   /* The bordered two-way switch is distinct from the unframed tool buttons. */
-  #main .study-heading .study-switch > button:first-child {
+  #main .study-heading .study-switch > button:first-child:nth-last-child(2) {
     border-top-left-radius:2px;
     border-bottom-left-radius:2px;
   }
-  #main .study-heading .study-switch > button:last-child {
+  #main .study-heading .study-switch > button:last-child:nth-child(2) {
     border-top-right-radius:2px;
     border-bottom-right-radius:2px;
   }
@@ -2368,6 +2368,8 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     transition:none!important;
   }
   @media (prefers-reduced-motion:no-preference) {
+    /* Give even a quick tap immediate depth, then use the normal spring on release. */
+    #main .theme-cycle[data-press="pointer"] {transition-property:box-shadow!important}
     .theme-orbit,.theme-moon {transition:transform 280ms cubic-bezier(.77,0,.175,1)}
     .theme-sky::before {transition:opacity 250ms ease}
     .theme-stars,.theme-clouds {transition:transform 280ms ease-in-out,opacity 250ms ease-in-out}
@@ -2411,19 +2413,21 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   }
   #main .editorial-cover .sky-header {
     height:calc(92px + var(--sky-top));
+    display:flex;align-items:flex-start;justify-content:flex-end;gap:6px;
+    padding:var(--sky-top) calc(var(--sky-edge) + 50px) 0 0;box-sizing:border-box;
     background:linear-gradient(180deg,#061123a3 0%,#06112355 53%,transparent);
     --orbit-ink:#f3f8ff;color:var(--orbit-ink);
   }
   #main .editorial-cover .orbital-mast {letter-spacing:.01em}
   #main .editorial-cover .orbital-emblem {color:#a8d9ff;background-color:currentColor}
   #main .editorial-cover .orbital-emblem::after {border-color:currentColor}
-  #main .editorial-cover .sky-nav {right:calc(var(--sky-edge) + 176px);gap:clamp(14px,2.2vw,38px)}
+  #main .editorial-cover .sky-nav {position:static;margin-right:6px;gap:clamp(8px,.9vw,14px)}
   html[data-theme] #main .editorial-cover .sky-header .sky-nav a {
     font-size:16px;font-weight:600;gap:4px;color:inherit;line-height:1.3;
     text-shadow:0 1px 4px #091a32;
   }
   #main .sky-header .theme-button {
-    pointer-events:auto;position:absolute;top:var(--sky-top);right:calc(var(--sky-edge) + 50px);
+    pointer-events:auto;position:relative;
     color:var(--orbit-ink);
   }
   #main .editorial-cover .cover-menu summary {right:var(--sky-edge)}
@@ -2811,9 +2815,9 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 
 /* Direct CV download and a short, linked introduction before the chronology. */
 @media screen {
-  #main .editorial-cover .sky-nav {right:calc(var(--sky-edge) + 288px)}
+
   #main .sky-header .cover-cv {
-    position:absolute;top:var(--sky-top);right:calc(var(--sky-edge) + 158px);
+    position:relative;flex:none;white-space:nowrap;
     display:inline-flex;align-items:center;justify-content:center;
     min-height:44px;gap:7px;padding-inline:13px;pointer-events:auto;
     color:var(--orbit-ink);border:1px solid #ddeeff55;border-radius:999px;
@@ -2898,7 +2902,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 }
 @media screen and (max-width:700px) {
   #main .sky-header .cover-cv {
-    right:calc(var(--sky-edge) + 99px);font-size:14px;gap:5px;padding-inline:10px
+    font-size:14px;gap:5px;padding-inline:10px
   }
   #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {letter-spacing:.075em}
   #main .profile-intro .profile-degree {margin-top:6px;letter-spacing:-.012em}
@@ -3119,11 +3123,10 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     background:var(--key-face);border-radius:999px;
   }
   #main .editorial-cover .sky-nav a {
-    padding-inline:clamp(6px,.74vw,12px);margin-inline:clamp(-12px,-.74vw,-6px);
+    padding-inline:clamp(6px,.74vw,12px);
     border-radius:999px;background:linear-gradient(#abcfff24,#5b89c21a);
     --key-side:#050d1a;--key-edge:#cbe4ff25;--key-shine:#cde5ff38;
   }
-  #main .editorial-cover .sky-nav {margin-right:7px}
   html[data-theme] body .hdr .menu {padding-inline:12px;gap:4px}
   html[data-theme] .hdr .top #nav a,
   html[data-theme] #main .cover-panel .drawer-primary a {
@@ -3840,6 +3843,18 @@ html:has(#intro-film[open]) {overflow:hidden}
   }
   #main .study-heading .study-switch:has([data-state-button="4"]) button {
     padding:6px clamp(8px,1.3vw,18px);min-height:44px;white-space:nowrap;
+  }
+  /* Give the two diagrams a shared caption row even when a measurement wraps. */
+  #main .study-board:has([data-state-button="4"]) .study-figure {
+    display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;min-width:0;
+  }
+  #main .study-board:has([data-state-button="4"]) .study-figure figcaption {
+    align-content:center;text-wrap:balance;
+  }
+  @media(max-width:540px) {
+    #main .study-board:has([data-state-button="4"]) .drawing-open img {
+      height:calc(clamp(105px,30vw,180px) + 25px);padding-top:25px;box-sizing:border-box;
+    }
   }
   @media(max-width:700px) {
     #main .study-heading .study-switch:has([data-state-button="4"]) {width:100%}

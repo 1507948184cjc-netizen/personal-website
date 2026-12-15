@@ -94,7 +94,7 @@ function home(){
     '<div class="home-resume" id="home-resume" tabindex="-1" aria-label="个人履历"><div class="wrap cv-page about-resume">'+
     '<div class="resume-bar"><nav class="resume-jumps" aria-label="首页内容"><button type="button" data-scroll-resume="experience">个人简介</button>'+
     '<button type="button" data-scroll-resume="projects">代表项目</button><button type="button" data-scroll-resume="tools">工程工具</button>'+
-    '<a href="'+link('/works/')+'">全部作品 ↗</a><button type="button" data-print>打印简历</button></nav></div>'+
+    '<a href="'+link('/works/')+'">全部作品 ↗</a></nav></div>'+
     '<div class="resume-flow">'+resumeCards(true)+workWall()+careerProjects()+
     '<section class="cv-section resume-tools" id="tools" tabindex="-1">'+codingShowcase()+'</section></div></div>'+
     '<footer class="resume-end"><div class="wrap">'+
@@ -2662,7 +2662,7 @@ function setupCoverTools(cover, section) {
   for (const item of section.querySelectorAll('.resume-jumps :is(a,button)')) {
     const name = labels[item.dataset.scrollResume] || 'search';
     item.textContent = item.textContent.replace(' ↗','');
-    item.insertAdjacentHTML('afterbegin',item.hasAttribute('data-print')?portfolioIcons.printer:'<span data-sketch="'+name+'"></span>');
+    item.insertAdjacentHTML('afterbegin','<span data-sketch="'+name+'"></span>');
   }
 }
 function attachResumeDeck(deck) {
@@ -2845,19 +2845,23 @@ function attachCardStacks(main){
       }
     }
     function reveal(event){
+      if(event.type==='focusin'&&!event.target.matches(':focus-visible'))return;
       const card=event.target.closest('.case-card,.coding-card,.cv-card');
       const index=cards.indexOf(card);
       if(index<0 || getComputedStyle(card).position!=='sticky')return;
       const next=cards[index+1];
       if(!next || next.getBoundingClientRect().top>=card.getBoundingClientRect().bottom)return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
+      if(event.type==='click'){
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
       const gap=parseFloat(getComputedStyle(grid).rowGap)||0;
       let top=grid.getBoundingClientRect().top+window.scrollY;
       for(const previous of cards.slice(0,index))top+=previous.getBoundingClientRect().height+gap;
       rewindTo(top-parseFloat(getComputedStyle(card).top));
     }
     grid.addEventListener('click',reveal,{capture:true,signal:events.signal});
+    grid.addEventListener('focusin',reveal,{signal:events.signal});
     return {grid,refresh};
   });
 
@@ -2970,6 +2974,8 @@ function attachCardStacks(main){
    const drawer=main.querySelector('.cover-menu');
    if(drawer)drawer.ontoggle=()=>drawer.querySelector('summary').setAttribute('aria-label',drawer.open?'关闭简历导航菜单':'打开简历导航菜单');
    const cover=main.querySelector('.editorial-cover');if(cover){
+     // Tab from the switch to the PDF and menu before entering the portrait.
+     if(drawer)cover.querySelector('.sky-header')?.after(drawer);
      const section=main.querySelector('.home-resume');
      section.querySelector('[data-back-top]').onclick=()=>{
        main.focus({preventScroll:true});
