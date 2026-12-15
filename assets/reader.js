@@ -2340,8 +2340,8 @@ function attachWorkMotion(main){
 function attachFoil(main){
   const events=new AbortController(),opts={signal:events.signal,passive:true};
   const surfaces=main.querySelectorAll([
-    '.sky-header :is(.sky-nav a,.cover-cv)', '.cover-menu > summary',
-    '.cover-tools :is(a,button)', '.resume-bar :is(a,button)', '.profile-actions :is(a,button)', '#interest-travel .album-open',
+    '.sky-header :is(.sky-nav a,.cover-cv,.intro-play)', '.cover-menu > summary',
+    '.cover-tools > :is(a,button)', '.resume-bar :is(a,button)', '.profile-actions :is(a,button)', '#interest-travel .album-open',
     '.home-resume .project-library-link', '.resume-end nav :is(a,button)',
     '.home-resume .case-open','.home-resume .coding-copy footer span'
   ].join(','));
@@ -2639,7 +2639,7 @@ function renderAlbumPhotos({photos,travel,node,remove,thumbnail,restore}){
 
 function labelPoseControl(button, locked) {
   const hints = '<span class="mouse-hint">移动转头 · 轻拉脸颊</span><span class="touch-hint">拖动转头 · 轻拉脸颊</span>';
-  button.innerHTML = locked ? portfolioIcons.play+'<span class="unlock-hint">解除锁定</span>' : portfolioIcons.pause+hints;
+  button.innerHTML = locked ? portfolioIcons.play+'解除锁定' : portfolioIcons.pause+hints;
   button.setAttribute('aria-pressed', String(locked));
   button.setAttribute('aria-label', locked ? '解除视角锁定' : '锁定视角');
   button.title = locked ? '恢复手动控制' : '移动鼠标转头，按住脸颊轻拖，松手回弹。点击锁定当前视角';
@@ -2984,7 +2984,7 @@ function attachCardStacks(main){
    const drawer=main.querySelector('.cover-menu');
    if(drawer)drawer.ontoggle=()=>drawer.querySelector('summary').setAttribute('aria-label',drawer.open?'关闭简历导航菜单':'打开简历导航菜单');
    const cover=main.querySelector('.editorial-cover');if(cover){
-     // Tab from the switch to the PDF and menu before entering the portrait.
+     // Keep the PDF and menu consecutive in the tab order.
      if(drawer)cover.querySelector('.sky-header')?.after(drawer);
      const section=main.querySelector('.home-resume');
      section.querySelector('[data-back-top]').onclick=()=>{
@@ -3016,7 +3016,7 @@ function attachCardStacks(main){
      const stopTurn=attachCompanion(main.querySelector('.astronaut-shot'));
      dispose=()=>{stopIntroFilm();stopTurn();stopPlanet();stopDeck?.();};
    }
-   const stopAppearance=mountAppearanceControls(main,header);
+   const stopAppearance=route==='/'?null:mountAppearanceControls(header);
    const stopIcons=ResumeSketch.mount(document.body,()=>{
      const menu=main.querySelector('.cover-menu[open]');
      closeCoverMenu(true);
@@ -3031,7 +3031,7 @@ function attachCardStacks(main){
    }),stopFoil=attachFoil(main);
    const stopIconPreview=attachIconPreview(main),stopTrips=attachTravelPreview(main);
    const stopStacks=attachCardStacks(main),stopPage=dispose,stopMotion=attachPortfolioMotion(main),stopPreviews=attachWorkMotion(main);
-   dispose=()=>{categoryObserver?.disconnect();stopIconPreview();stopTrips?.();stopIcons();stopFoil();stopAppearance();stopStacks();stopPreviews();stopMotion();stopPage?.();};
+   dispose=()=>{categoryObserver?.disconnect();stopIconPreview();stopTrips?.();stopIcons();stopFoil();stopAppearance?.();stopStacks();stopPreviews();stopMotion();stopPage?.();};
    const menu=header.querySelector('.menu');menu.onclick=()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));header.querySelector('nav').classList.toggle('open',open);};
    for(const ph of main.querySelectorAll('.photos')){const bar=ph.querySelector('.gallery-tools');bar.hidden=false;const figs=[...ph.querySelectorAll('figure')];figs.forEach((f,i)=>f.hidden=i!==0);bar.onclick=e=>{let btn=e.target.closest('[data-photo]');if(!btn)return;let ix=Number(btn.dataset.photo);figs.forEach((f,i)=>f.hidden=i!==ix);bar.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===ix)));};}
    if(!first){window.scrollTo({top:route==='/'?(history.state?.homeOffset||0):0,behavior:'instant'});main.focus({preventScroll:true});}}

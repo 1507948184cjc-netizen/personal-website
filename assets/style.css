@@ -2256,7 +2256,6 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     cursor:pointer;touch-action:manipulation;
   }
   .theme-button:focus-visible {outline:2px solid currentColor;outline-offset:2px}
-  .resume-bar .theme-button span {display:none}
   @media (max-width:700px){
     .theme-button {width:44px;padding:0}
     .theme-button span {display:none}
@@ -2286,19 +2285,17 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   html[data-theme="light"] #main .viewer .vtools button:not([aria-pressed="true"]) {color:var(--text)}
   html[data-theme="light"] .resume-jumps .orbit-marker {background:#dfedff;box-shadow:inset 0 0 0 1px #adcbed}
 }
-/* The cover and sticky bar share a sky. Keep the whole 44px button tappable
-   even where the compact track is half as tall. */
+/* Preserve the full 44px touch target around the compact header switch. */
 @media screen {
   .theme-switch-slot {display:contents}
-  :is(#main,.hdr) .theme-button.theme-cycle {padding:0;background:none;--key-face:transparent}
-  :is(#main,.hdr) .theme-cycle > svg {display:none}
-  :is(#main,.hdr) .theme-button .theme-track {
+  .hdr #appearance.theme-cycle {padding:0;background:none;--key-face:transparent}
+  .hdr #appearance > svg {display:none}
+  .hdr #appearance .theme-track {
     display:block;position:relative;flex:none;width:100%;height:1em;font-size:22px;
     border-radius:999px;background:linear-gradient(#33495c,#73899a 50%,#fff 97%);
     pointer-events:none;forced-color-adjust:none;
   }
 
-  /* The same sky on detail pages, respecting the compact mobile header. */
   .hdr .theme-button.theme-cycle {
     box-shadow:none!important;
     width:clamp(66px,6.3vw,86px);padding:0;
@@ -2307,14 +2304,6 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   @media(min-width:701px){.hdr #appearance.theme-cycle .theme-track {font-size:clamp(30px,3vw,40px)}}
   .hdr .theme-button.theme-cycle:focus-visible {outline:none}
   .hdr .theme-button.theme-cycle:focus-visible .theme-track {outline:2px solid var(--orbit-ink);outline-offset:2px}
-  /* Use the same compact sky on the cover and sticky bar at every width. */
-  #main .theme-button.theme-cycle {width:44px;box-shadow:none!important}
-  #main .theme-button.theme-cycle::after {inset-block:11px}
-  #main .theme-button.theme-cycle:focus-visible {outline:none}
-  #main .theme-button.theme-cycle:focus-visible .theme-track {
-    outline:2px solid var(--orbit-ink);outline-offset:1px;
-  }
-  #main .cover-tools .theme-button.theme-cycle:focus-visible .theme-track {outline-color:#d4efff}
   .theme-sky {
     position:absolute;inset:1px;border-radius:inherit;overflow:hidden;isolation:isolate;
     background:#54a5d5;
@@ -2324,8 +2313,8 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   }
   .theme-sky::before {background:#0b1014;opacity:0}
   .theme-sky::after {box-shadow:inset .025em .055em .085em #06121ece}
-  #main .theme-cycle[data-press] .theme-sky::after {box-shadow:inset .025em .1em .15em #06121eed}
-  :is(#main,.hdr) .theme-button.theme-cycle .theme-track .theme-sky svg {
+  .hdr .theme-cycle[data-press] .theme-sky::after {box-shadow:inset .025em .1em .15em #06121eed}
+  .hdr #appearance.theme-cycle .theme-track .theme-sky svg {
     position:absolute;inset:0;width:100%;height:100%;stroke:none;fill:white;
   }
   .theme-stars {opacity:0;transform:translateY(-16%)}
@@ -2365,7 +2354,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   }
   @media (prefers-reduced-motion:no-preference) {
     /* Give even a quick tap immediate depth, then use the normal spring on release. */
-    #main .theme-cycle[data-press="pointer"] {transition-property:box-shadow!important}
+    .hdr .theme-cycle[data-press="pointer"] {transition-property:box-shadow!important}
     .theme-orbit,.theme-moon {transition:transform 280ms cubic-bezier(.77,0,.175,1)}
     .theme-sky::before {transition:opacity 250ms ease}
     .theme-stars,.theme-clouds {transition:transform 280ms ease-in-out,opacity 250ms ease-in-out}
@@ -2421,10 +2410,6 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   html[data-theme] #main .editorial-cover .sky-header .sky-nav a {
     font-size:16px;font-weight:600;gap:4px;color:inherit;line-height:1.3;
     text-shadow:0 1px 4px #091a32;
-  }
-  #main .cover-tools .theme-button {
-    pointer-events:auto;position:relative;
-    color:var(--orbit-ink);
   }
   #main .editorial-cover .cover-menu summary {right:var(--sky-edge)}
   #main .editorial-cover .cover-panel {
@@ -2485,7 +2470,6 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     padding-block:10px;
     background:var(--paper);isolation:isolate;
   }
-  #main .home-resume .resume-bar .theme-button {width:44px;padding:0;color:var(--text)}
   #main .home-resume .resume-jumps :is(a,button) {font-size:16px;font-weight:550}
   #main .home-resume .resume-jumps button[aria-current] {color:var(--accent);font-weight:700}
   #main .home-resume .resume-jumps .orbit-marker {
@@ -2666,7 +2650,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   body:not(.portrait-home) .footer {margin-top:clamp(32px,5vw,76px)}
   @media (hover:hover) and (pointer:fine) {
     #main .skill-case-links a:hover strong,#main .works-page .filter a:not(.sel):hover {text-decoration:underline;text-underline-offset:4px}
-    #main .editorial-cover .sky-nav a:hover,#main .cover-tools .theme-button:hover {color:#ffe0ad}
+    #main .editorial-cover .sky-nav a:hover {color:#ffe0ad}
   }
 }
 @media screen and (max-width:900px) {
@@ -2692,7 +2676,6 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {letter-spacing:.035em;margin-top:10px}
   #main .home-resume .resume-jumps {grid-template-columns:repeat(4,minmax(0,1fr));flex:1;gap:0;padding:5px 0}
   #main .home-resume .resume-jumps :is(a,button) {font-size:13px;min-height:54px;padding-inline:0;gap:3px}
-  #main .home-resume .resume-bar .theme-button > svg {width:21px;height:21px}
   #main .home-resume {--stack-pin:calc(91px + var(--resume-inset))}
   #main .home-resume .resume-flow [tabindex="-1"] {scroll-margin-top:calc(70px + var(--resume-inset))}
   #main .resume-flow :is(.cv-jobs,.cv-education) {
@@ -3115,7 +3098,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .editorial-cover .cover-tools .tracking-toggle[aria-pressed="true"] {
     background:linear-gradient(#14263c,#253e59);--key-depth:1px;
   }
-  #main .editorial-cover :is(.cover-tools .theme-button,.sky-header .cover-cv,.cover-menu:not([open]) summary) {
+  #main .editorial-cover :is(.sky-header .cover-cv,.cover-menu:not([open]) summary) {
     background:var(--key-face);border-radius:999px;
   }
   #main .editorial-cover .sky-nav a {
@@ -3134,7 +3117,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   html[data-theme] .hdr .top #nav a[aria-current] {background:var(--theme-raised);--key-side:var(--accent)}
   html[data-theme] .hdr .top #nav a[aria-current]::after {bottom:4px}
   html[data-theme] #main .cover-panel .drawer-primary a {border-radius:12px;width:100%}
-  html[data-theme] :is(.hdr .menu,.hdr .theme-button,#main .resume-bar .theme-button,
+  html[data-theme] :is(.hdr .menu,.hdr .theme-button,
       #main .profile-actions :is(.cv-file-link,button),#main .resume-end nav :is(a,button),
       #main :is([data-watch-cutt],[data-tray-demo],.project-library-link,.textlink[download])) {
     border-radius:999px;background:var(--key-face);text-decoration:none;
@@ -3266,7 +3249,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 @media screen and (forced-colors:none){
   /* Draw behind the glyphs, above the base finish and its sliding section highlight. */
   .foil-key{isolation:isolate}
-  #main :is(.sky-nav a,.cover-tools > a,.tracking-toggle,.resume-bar .theme-button,
+  #main :is(.sky-nav a,.cover-tools > a,.tracking-toggle,
     .profile-actions > *,.project-library-link,.case-open,.coding-copy footer span,.resume-end nav > *,.album-open).foil-key{position:relative}
   #main .foil-key::after{
     content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -3639,86 +3622,79 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   body.resume-page #main .proof-list a strong {font-size:14px}
 }
 
-/* Keep all cover actions in the same keyboard and pointer region. */
+/* Short screens keep the film with the other actions below the portrait. */
 @media screen {
-  #main .editorial-cover .cover-tools:has(.intro-play) {
-    grid-template-columns:max-content minmax(0,1fr) auto minmax(0,1fr) max-content;
-  }
-  #main .editorial-cover .cover-tools .theme-button {
-    justify-self:end;margin-inline-end:clamp(6px,1vw,12px);
-  }
-  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-column:5}
-  #main .editorial-cover .cover-tools .intro-play {
+  #main .editorial-cover .intro-play {
     position:relative;justify-self:start;pointer-events:auto;display:inline-flex;
     align-items:center;justify-content:center;gap:8px;min-height:50px;
-    margin:0 0 0 12px;padding:0 16px;white-space:nowrap;cursor:pointer;
+    margin:0;padding:0 16px;white-space:nowrap;cursor:pointer;
     background:linear-gradient(173deg,#354f6df5,#17293ff7 55%,#0d1b30fc);
     border:1px solid #d8eaff61;border-radius:999px;color:#fff;
     font:inherit;font-size:clamp(16px,1.25vw,20px);font-weight:750;letter-spacing:.025em;
     --key-shine:#d3ebff57;--key-side:#071020;--key-depth:3px;
   }
-  #main .editorial-cover .cover-tools .intro-play svg {
+  #main .editorial-cover .sky-header .intro-play {
+    position:absolute;left:var(--sky-edge);top:calc(var(--sky-top) + 50px);
+  }
+  #main .editorial-cover .intro-play svg {
     width:17px;height:17px;fill:#ffe0ad;color:#ffe0ad;stroke-width:1;
   }
-  #main .editorial-cover .cover-tools .intro-play small {
+  #main .editorial-cover .intro-play small {
     font:600 .78em/1 var(--sans);letter-spacing:.01em;color:#ccdcf0;font-variant-numeric:tabular-nums;
   }
 }
 @media screen and (min-width:701px) and (max-width:989px) {
-  #main .editorial-cover .cover-tools:has(.intro-play) {
-    grid-template-columns:max-content max-content 1fr max-content max-content;
-  }
-  #main .editorial-cover .cover-tools .intro-play {margin-left:9px;padding-inline:13px}
-  #main .editorial-cover .cover-tools .intro-play small {display:none}
+  #main .editorial-cover .sky-header .intro-play {padding-inline:13px}
+  #main .editorial-cover .sky-header .intro-play small {display:none}
 }
-@media screen and (min-width:701px) and (max-width:800px) {
-  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {
-    gap:6px;padding-inline:9px;
+@media screen and (max-width:700px) and (orientation:portrait) {
+  #main .editorial-cover {--intro-heading:calc(var(--sky-top) + 104px)}
+  #main .editorial-cover .sky-header {height:var(--intro-heading)}
+  #main .editorial-cover .sky-header .intro-play {
+    min-height:36px;font-size:13px;letter-spacing:.01em;padding-inline:7px;gap:4px;
+    overflow:visible;
   }
-}
-@media screen and (min-width:701px) and (max-width:750px) {
-  #main .editorial-cover .cover-tools .resume-scroll {gap:6px;padding-right:9px}
-  #main .editorial-cover .cover-tools .intro-play {margin-left:6px;padding-inline:8px}
-  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {padding-inline:8px;gap:4px;font-size:15px}
-  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle::before {content:none}
+  #main .editorial-cover .sky-header .intro-play svg {width:14px;height:14px}
+  /* Extend the 36px pill's tap area to 44px, including its 1px border. */
+  #main .editorial-cover .sky-header .intro-play::before {
+    content:"";position:absolute;inset:-5px -1px;
+  }
+  #main .editorial-cover:not(.crew-view):has(.sky-header .intro-play) .orbit-heading {
+    top:max(var(--intro-heading),12svh);
+  }
+  #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {margin-bottom:8px}
+  #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {margin-top:7px}
 }
 @media screen and (max-width:700px) {
-  #main .editorial-cover .cover-tools:has(.intro-play) {grid-template-columns:max-content 1fr max-content;gap:9px 6px}
+  #main .editorial-cover .cover-tools:has(.intro-play) {grid-template-columns:max-content 1fr;gap:9px 6px}
   #main .editorial-cover .cover-tools .intro-play {
-    grid-area:1/1/2/3;margin:0;min-height:46px;gap:6px;padding:0 12px;font-size:15px;
+    grid-area:1/1;margin:0;min-height:46px;gap:6px;padding:0 12px;font-size:15px;
   }
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {
-    grid-area:1/2/2/-1;justify-self:end;min-height:46px;gap:6px;padding-inline:10px;font-size:clamp(13px,3.7vw,16px);
+    grid-area:1/2;justify-self:end;min-height:46px;gap:6px;padding-inline:10px;font-size:clamp(13px,3.7vw,16px);
   }
   #main .editorial-cover .cover-tools:has(.intro-play) .resume-scroll {grid-area:2/1}
-  #main .editorial-cover .cover-tools .theme-button {grid-area:2/2;margin:0}
-  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-area:2/3}
+  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-area:2/2}
 }
 @media screen and (max-width:375px) {
-  #main .editorial-cover .cover-tools .intro-play small {display:none}
+  #main .editorial-cover .intro-play small {display:none}
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {padding-inline:8px;gap:4px}
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle::before {content:none}
 }
 @media screen and (orientation:landscape) and (max-height:600px) and (min-width:510px) and (max-width:700px) {
-  #main .editorial-cover .cover-tools:has(.intro-play) {grid-template-columns:auto auto 1fr auto auto}
+  #main .editorial-cover .cover-tools:has(.intro-play) {grid-template-columns:auto auto 1fr auto}
   #main .editorial-cover .cover-tools:has(.intro-play) .resume-scroll {grid-area:1/1}
   #main .editorial-cover .cover-tools .intro-play {grid-area:1/2;padding-inline:9px;font-size:14px}
   #main .editorial-cover .cover-tools .intro-play small {display:none}
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {
     grid-area:1/3;justify-self:center;gap:4px;padding-inline:7px;font-size:13px;
   }
-  #main .editorial-cover .cover-tools .theme-button {grid-area:1/4}
-  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-area:1/5}
+  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-area:1/4}
 }
-@media screen and (orientation:landscape) and (max-height:600px) and (min-width:510px) and (max-width:664px) {
-  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle :is(.mouse-hint,.touch-hint,.unlock-hint) {display:none}
+@media screen and (orientation:landscape) and (min-width:510px) and (max-width:614px) {
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle :is(.mouse-hint,.touch-hint) {display:none}
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {min-width:44px}
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle::before {content:none}
-}
-@media screen and (max-width:355px), screen and (orientation:landscape) and (min-width:510px) and (max-width:535px) {
-  #main .editorial-cover .cover-tools:has(.intro-play) {column-gap:4px}
-  #main .editorial-cover .cover-tools .resume-scroll {padding-inline:3px 7px;gap:3px}
-  #main .editorial-cover .cover-tools .planet-gate {padding-right:5px;gap:2px}
 }
 html:has(#intro-film[open]) {overflow:hidden}
 #intro-film::backdrop {background:#02040a}
