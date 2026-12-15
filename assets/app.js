@@ -4928,8 +4928,8 @@ function attachPlanet(cover){
   const closeButton=dialog.querySelector('[data-planet-close]');
   // The opening plate and hit positions come from the live renderer at its exact
   // landing pose. It also covers slower devices while the first shaders compile.
-  const plate=new Image();plate.decoding='async';plate.src=ASSETS['planet-landing'];
-  let platePose=false,idlePrint=0,entryScroll=false;
+  const plate=new Image();plate.decoding='async';
+  let platePose=false,idlePrint=0,entryScroll=false,artRequested=false;
   const gestureHint=dialog.querySelector('.planet-stage>p'),freeHint=gestureHint?.textContent;
   function offerFlightGesture(ready){
     if(entryScroll===ready)return;
@@ -4938,13 +4938,6 @@ function attachPlanet(cover){
   }
   function decorate(){
     if(!decorated){planetPaper.scenery(dialog);decorated=true;}
-  }
-  if('requestIdleCallback' in window){
-    idlePrint=requestIdleCallback(()=>{
-      if(events.signal.aborted||dialog.open||document.hidden)return;
-      decorate();
-      if(!reduce.matches)planetPaper.prime();
-    },{timeout:2400});
   }
   plate.addEventListener('load',()=>{if(dialog.open)schedule();},opts);
   function drawPlate(){
@@ -5118,9 +5111,13 @@ function attachPlanet(cover){
   }
   const thumbObserver=new IntersectionObserver(([entry])=>{
     thumbVisible=entry.isIntersecting;
+    if(thumbVisible)requestPlanetArt();
     paintThumbnail(performance.now());
   });
-  thumbObserver.observe(gate);
+  // A modal backdrop still counts as intersecting. Don't build the globe under the loader.
+  const startup=document.querySelector('#site-loading[open]');
+  if(startup)startup.addEventListener('close',()=>thumbObserver.observe(gate),{...opts,once:true});
+  else thumbObserver.observe(gate);
   let spin=false,spinTime=0,outfit=0;
   const spinButton=dialog.querySelector('[data-camera="spin"]');
   function setSpin(on){if(on)platePose=false;spin=on;spinTime=0;spinButton.setAttribute('aria-pressed',String(on));schedule();}
@@ -5191,6 +5188,7 @@ function attachPlanet(cover){
   }
   function open(i=0,listed=false,trigger=null){
     if(trigger&&dialog.open)return;
+    requestPlanetArt();
     if(tour.active)tour.close(false);
     decorate();
     opener=trigger||gate;
@@ -5296,12 +5294,24 @@ function attachPlanet(cover){
   window.addEventListener('scroll',schedule,{passive:true,signal:events.signal});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule();},opts);
   const sizeObserver=new ResizeObserver(schedule);sizeObserver.observe(thumb);sizeObserver.observe(canvas);
-  ['fold','form','load','code','grove','ridge','camera','beacon'].forEach((key,i)=>{
-    const img=new Image();img.alt='';img.className='station-miniature';
-    img.addEventListener('load',()=>{stations[i]=img;thumbPainted=0;schedule();},opts);
-    if(i<4)buttons[i].prepend(img);img.src=ASSETS['planet-station-'+key];
-  });
-  loadPlanetRelief().then(()=>{if(!events.signal.aborted){atlasGroves=null;thumbPainted=0;schedule();}});
+  function requestPlanetArt(){
+    if(artRequested)return;
+    artRequested=true;
+    plate.src=ASSETS['planet-landing'];
+    ['fold','form','load','code','grove','ridge','camera','beacon'].forEach((key,i)=>{
+      const img=new Image();img.alt='';img.className='station-miniature';
+      img.addEventListener('load',()=>{stations[i]=img;thumbPainted=0;schedule();},opts);
+      if(i<4)buttons[i].prepend(img);img.src=ASSETS['planet-station-'+key];
+    });
+    loadPlanetRelief().then(()=>{if(!events.signal.aborted){atlasGroves=null;thumbPainted=0;schedule();}});
+    if('requestIdleCallback' in window){
+      idlePrint=requestIdleCallback(()=>{
+        if(events.signal.aborted||!thumbVisible||dialog.open||document.hidden)return;
+        decorate();
+        if(!reduce.matches)planetPaper.prime();
+      });
+    }
+  }
   if(Number.isInteger(history.state?.planetStation))restore();
   else {const requested=new URL(location.href).searchParams.get('planet');const hobby=resumeInterests.findIndex(h=>h.key===requested);if(hobby>=0)open(4+hobby,true);else if(requested==='workshops')open(0,true);else if(requested==='tour')open();}
   schedule();
