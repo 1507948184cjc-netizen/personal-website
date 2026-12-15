@@ -77,6 +77,9 @@ const asset=k=>ASSETS[k];const pathFor=p=>p.route||'/works/'+p.cat+'/'+p.id+'/';
 function link(path){return OFFLINE?'#'+path:path==='/'?'./':path.slice(1);}
 const img=(k,alt,attrs='')=>'<img src="'+asset(k)+'" alt="'+alt+'" '+attrs+'>';
 function viewer(model){let pack=model==='pack';let button=(a,t,name)=>'<button type="button" data-view-action="'+a+'" title="'+name+'" aria-label="'+name+'">'+t+'</button>';return '<div><div class="viewer" data-model="'+model+'"><div class="vheader"><div><small>3D 模型</small>　<b>'+(pack?'全明星赛 · 方案 3.2':'七骰泡壳 · 展开结构')+'</b></div><span class="viewer-status">交互视图</span></div><div class="scene">'+img(pack?'pack':'sea',pack?'产品盒、护角与气泡垫的拆解图':'七槽泡壳与平盖的展开图','class="model-fallback"')+'<canvas hidden tabindex="0" aria-label="三维模型，拖动或使用方向键旋转，加减键缩放，数字零复位"></canvas></div><div class="vtools"><div class="mode-buttons">'+(pack?button('closed','装配','查看装配状态')+button('open','拆解','查看拆解状态'):button('left','↶','向左旋转')+button('right','↷','向右旋转'))+'</div><div class="view-actions">'+button('auto','⟳','自动旋转')+button('out','−','缩小模型')+button('in','+','放大模型')+button('reset','复位','复位视角')+'</div></div></div><div class="vcaption"><label class="picker-label">部件 <select class="part-picker" aria-label="查看或突出显示部件"><option value="-1">全部部件</option></select></label><span>点选识别 · 拖动旋转 · 双指缩放</span></div></div>';}
+function footerIcon(paths){
+  return '<svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>';
+}
 function home(){
   const template=coverTemplates[OFFLINE?'offline':'hosted'];
   const fields={__HERO_BG__:asset('orbit-sky'),__FILM_TALL_POSTER__:asset('hero-rigid-tall-poster'),__FILM_WIDE_POSTER__:asset('hero-rigid-wide-poster'),__RIG_TALL_PLATE__:asset('hero-rigid-tall-plate'),__RIG_WIDE_PLATE__:asset('hero-rigid-wide-plate'),__NAME__:'陈嘉琛'};
@@ -88,10 +91,10 @@ function home(){
     '<div class="resume-flow">'+resumeCards(true)+workWall()+careerProjects()+
     '<section class="cv-section resume-tools" id="tools" tabindex="-1">'+codingShowcase()+'</section></div></div>'+
     '<footer class="resume-end"><div class="wrap">'+
-    '<div class="resume-signature"><strong>陈嘉琛</strong><span>结构设计 · AI 辅助工具开发</span><a href="'+link('/about/')+'">'+(OFFLINE?'完整履历与兴趣相册':'查看完整履历')+''+portfolioIcons['arrow-up-right']+'</a></div>'+
-    '<nav aria-label="页尾操作"><a href="mailto:1507948184@qq.com">邮件联系我'+portfolioIcons['arrow-up-right']+'</a>'+
+    '<div class="resume-signature"><strong>陈嘉琛</strong><span>结构设计 · AI 辅助工具开发</span><a href="'+link('/about/')+'">'+footerIcon('<path d="M3 4v15a2 2 0 0 0 2 2h14"/><g><rect x="6" y="3" width="15" height="15" rx="2"/><circle cx="11" cy="8" r="1"/><path d="m7 16 4-4 3 2 4-5 3 4"/></g>')+(OFFLINE?'完整履历与兴趣相册':'查看完整履历')+''+portfolioIcons['arrow-up-right']+'</a></div>'+
+    '<nav aria-label="页尾操作"><a href="mailto:1507948184@qq.com">'+footerIcon('<rect x="2" y="5" width="20" height="15" rx="3"/><g><path d="m3 7 9 6 9-6"/></g>')+'邮件联系我</a>'+
     '<button type="button" data-print>'+portfolioIcons.printer+'打印简历</button>'+
-    '<button type="button" data-back-top>回到顶部'+portfolioIcons['arrow-down']+'</button></nav>'+
+    '<button type="button" data-back-top>'+footerIcon('<path d="M5 3h14"/><g><path d="M12 21V7m-6 6 6-6 6 6"/></g>')+'回到顶部</button></nav>'+
     '</div></footer></div>';
 }
 function photos(p){return '<div class="photos"><div class="gallery-tools" hidden>'+p.photos.map(([k,t],i)=>'<button type="button" data-photo="'+i+'" aria-pressed="'+(i===0)+'">'+t+'</button>').join('')+'</div><div class="gallery-images">'+p.photos.map(([k,t,c])=>'<figure class="photofig">'+img(k,c)+'<figcaption>'+t+'　·　'+c+'</figcaption></figure>').join('')+'</div></div>';}
@@ -5267,6 +5270,32 @@ function attachCardStacks(main){
   function schedule(){if(!frame)frame=requestAnimationFrame(update);}
   const lastTool=main.querySelector('#tools .coding-card:last-child');
   const end=main.querySelector('.resume-end');
+  // Animate only the moving parts, leaving the tactile button and its label in place.
+  const footerMotion=new IntersectionObserver(entries=>{
+    if(!entries.some(entry=>entry.isIntersecting))return;
+    footerMotion.disconnect();
+    end.querySelectorAll('a,button').forEach((item,i)=>playIcon(item,i*70));
+  });
+  function playIcon(item,delay=0){
+    if(reduce.matches)return;
+    const part=item.querySelector('svg g,svg.lucide-printer rect');
+    if(!part)return;
+    const pose=item.hasAttribute('data-print')?'translateY(-5px)':
+      item.hasAttribute('data-back-top')?'translateY(-3px)':
+      item.matches('[href^="mailto"]')?'scaleY(-.72)':'translateY(-2px) rotate(12deg)';
+    part.getAnimations().forEach(animation=>animation.cancel());
+    part.animate([{transform:'none'},{transform:pose,offset:.45},{transform:'none'}],
+      {duration:280,delay,easing:'cubic-bezier(.77,0,.175,1)'});
+  }
+  if(end){
+    const controls=end.querySelector('nav');
+    if(controls)footerMotion.observe(controls);
+    for(const item of end.querySelectorAll('a,button')){
+      item.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')playIcon(item)},options);
+      item.addEventListener('pointerdown',()=>playIcon(item),options);
+      item.addEventListener('focus',()=>{if(item.matches(':focus-visible'))playIcon(item)},options);
+    }
+  }
   function fitFooter(){
     if(!lastTool||!end)return;
     const style=getComputedStyle(lastTool);
@@ -5287,6 +5316,7 @@ function attachCardStacks(main){
   window.addEventListener('scroll',schedule,options);
   window.addEventListener('resize',schedule,options);
   return ()=>{
+    footerMotion.disconnect();
     stopRewind();
     cancelAnimationFrame(frame);
     events.abort();

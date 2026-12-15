@@ -2454,7 +2454,9 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .resume-end :is(button,a):hover {text-decoration:underline;text-underline-offset:5px}
   #main .resume-end :is(button,a):focus-visible {outline-color:currentColor}
   #main .resume-end svg {width:18px;height:18px}
-  #main .resume-end [data-back-top] svg {transform:rotate(180deg)}
+  #main .resume-end svg {flex:none;overflow:visible}
+  #main .resume-end svg :is(g,rect) {transform-box:fill-box;transform-origin:center}
+  #main .resume-end [href^="mailto"] svg g {transform-origin:center top}
 }
 
 /* Shared image and copy rhythm keeps the project and tool decks aligned. */
@@ -2619,7 +2621,8 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   body:not(.portrait-home) .top .menu {order:2;margin-left:0}
 }
 @media screen and (max-width:360px) {
-  #main .resume-end [data-print] svg {display:none}
+  html[data-theme] #main .resume-end nav :is(a,button) {font-size:13px;gap:3px;padding-inline:2px}
+  #main .resume-end nav svg {width:15px;height:15px}
   #main #experience .email-button {padding-inline:10px;font-size:13px}
   #main #experience .email-button svg {display:none}
   #main .home-resume .resume-jumps :is(a,button) {font-size:12px}
