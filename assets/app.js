@@ -169,7 +169,7 @@ function resumeLead(homepage=false){
       img('lp-002','','class="piece die"')+img('lp-019','','class="piece pawn"')+img('lp-028','','class="piece gem"')+'</div>')+
     '<'+heading+'>陈嘉琛 <span>包装结构设计</span></'+heading+'>'+
     '<p class="profile-degree">上海理工大学<span class="degree-sep"> · </span>机械设计制造及其自动化本科</p>'+
-    '<p class="profile-bio">我曾任上海朗印助理包装工程师，用 UG/NX 设计了 <strong>22 款吸塑内托</strong>，负责桌游组合包的装箱防护。工作之余，我用 Codex 独立开发了装箱规划器、CUTT 和刀线工作台。</p>'+
+    '<p class="profile-bio">我曾任上海朗印助理包装工程师，用 UG/NX 设计了 <strong>22 款吸塑内托</strong>，在《阿凡达》项目中用 22 种箱规覆盖 1949 种 SKU。工作之余，我用 Codex 独立开发了装箱规划器、CUTT 和刀线工作台。</p>'+
     '<div class="profile-actions"><a class="email-button" aria-label="邮件联系我" href="mailto:1507948184@qq.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg><span>邮件联系<span class="full-label">我</span></span></a>'+
     '<a class="cv-file-link" data-resume-pdf aria-label="下载简历 PDF" href="assets/chen-jiachen-resume.pdf?v=061a7e4c9700" download="陈嘉琛_个人简历.pdf">'+portfolioIcons['arrow-down']+'<span><span class="full-label">下载</span>简历 PDF</span></a>'+
     (!homepage?'<button type="button" data-print aria-label="打印简历">'+portfolioIcons.printer+'<span>打印<span class="full-label">简历</span></span></button>':'')+'</div></div>'+
@@ -302,7 +302,7 @@ function studyViews(study){
 }
 
 const personalToolArea='个人工程工具';
-const personalToolIntro='CUTT 公仔处理、纸制品刀线、预组装、尺寸标注和装箱规划由我在工作之余独立开发。我制定工程规则，设计操作流程，用 Codex 辅助编程。我也参与了吸塑重量预估工具的迭代，并协助开发纸内衬程序。';
+const personalToolIntro='工作之余，我通过 AI 辅助开发（Vibe Coding）独立完成了智能装箱规划器、CUTT、纸制品刀线工作台，以及 BOM 建块、工程图自动标注和预组装 PPT 生成工具。我拆解需求、制定工程规则、设计操作流程，用 Codex 辅助编写和修改代码，再用样例验证结果并迭代。我也参与了吸塑重量预估工具的迭代，并协助开发纸内衬程序。';
 const featuredToolIds=['cutt','dieline','prepack-ppt','auto-dimension','packing-planner','tray-weight'];
 
 function projectGallery(gallery){
@@ -5965,6 +5965,13 @@ function attachPortfolioMotion(main){
   }
   return ()=>{events.abort();observer?.disconnect();cancelAnimationFrame(frame);marker.remove();};
 }
+// Keep only the exposed part and enough underlap for the next rounded edge.
+// Otherwise the panes build up to a solid fill behind the front card.
+function clipStackCard(card,overlap){
+  const inset=Math.floor(overlap)-18;
+  const clip=inset>0 ? 'inset(-14px -35px '+inset+'px -65px)' : '';
+  if(card.style.clipPath!==clip)card.style.clipPath=clip;
+}
 // The résumé has unequal card heights. As a short card advances, mask the
 // covered text and keep only the preceding rim when the group leaves the page.
 function fitTimeline(cards,rects,offsets){
@@ -5986,8 +5993,7 @@ function fitTimeline(cards,rects,offsets){
     // single-frame jump from another section. Avoid a second layout read.
     rects[i]={top,bottom:top+rect.height};
     const overlap=stacked ? top+rect.height-frontTop : 0;
-    const clip=overlap>18 ? 'inset(-14px -35px '+(overlap-18)+'px -65px)' : '';
-    if(card.style.clipPath!==clip)card.style.clipPath=clip;
+    clipStackCard(card,overlap);
     card.toggleAttribute('data-covered-node',stacked&&frontTop-top<60);
     frontTop=top;
   }
@@ -6036,9 +6042,12 @@ function attachCardStacks(main){
       if(timeline)fitTimeline(cards,rects,offsets);
       let current=cards[0];
       for(let i=1;i<cards.length;i++){
-        const covered=rects[i].top<rects[i-1].bottom;
-        if(!timeline)cards[i-1].toggleAttribute('data-stack-rim',sticky&&rects[i].top-rects[i-1].top<54);
-        if(sticky ? covered : rects[i].top<=innerHeight*.35)current=cards[i];
+        const overlap=rects[i-1].bottom-rects[i].top;
+        if(!timeline){
+          clipStackCard(cards[i-1],sticky ? overlap : 0);
+          cards[i-1].toggleAttribute('data-stack-rim',sticky&&rects[i].top-rects[i-1].top<54);
+        }
+        if(sticky ? overlap>0 : rects[i].top<=innerHeight*.35)current=cards[i];
       }
       if(current!==activeCard){
         activeCard?.removeAttribute('data-current-stack');
