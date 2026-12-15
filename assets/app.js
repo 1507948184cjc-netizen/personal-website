@@ -5350,7 +5350,7 @@ function attachCardStacks(main){
   });
   function playIcon(item,delay=0){
     if(reduce.matches)return;
-    const part=item.querySelector('svg g,svg.lucide-printer rect');
+    const part=item.querySelector('svg g:not([data-handdrawn]),svg.lucide-printer rect');
     if(!part)return;
     const pose=item.hasAttribute('data-print')?'translateY(-5px)':
       item.hasAttribute('data-back-top')?'translateY(-3px)':
@@ -5362,11 +5362,6 @@ function attachCardStacks(main){
   if(end){
     const controls=end.querySelector('nav');
     if(controls)footerMotion.observe(controls);
-    for(const item of end.querySelectorAll('a,button')){
-      item.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')playIcon(item)},options);
-      item.addEventListener('pointerdown',()=>playIcon(item),options);
-      item.addEventListener('focus',()=>{if(item.matches(':focus-visible'))playIcon(item)},options);
-    }
   }
   function fitFooter(){
     if(!lastTool||!end)return;

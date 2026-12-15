@@ -3146,7 +3146,9 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 @property --foil-y{syntax:"<percentage>";inherits:true;initial-value:50%}
 @media screen and (forced-colors:none){
   /* Draw behind the glyphs, above the base finish and its sliding section highlight. */
-  .foil-key{position:relative;isolation:isolate}
+  .foil-key{isolation:isolate}
+  #main :is(.sky-nav a,.cover-tools > a,.tracking-toggle,.resume-bar .theme-button,
+    .profile-actions > *,.project-library-link,.case-open,.coding-copy footer span,.resume-end nav > *).foil-key{position:relative}
   #main .foil-key::after{
     content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     border-radius:inherit;opacity:0;
@@ -3163,6 +3165,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   html[data-theme=dark] #main .home-resume .foil-key[data-lit]::after,
   #main .email-button.foil-key[data-lit]::after{opacity:.32}
   #main .editorial-cover .foil-key[data-lit]:not(.resume-scroll){color:white}
+  #main .editorial-cover .cover-menu[open] summary.foil-key[data-lit]{color:var(--orbit-ink)}
   @media (max-width:700px){
     #main .resume-jumps .foil-key::after{inset-inline:2px}
   }
@@ -3173,4 +3176,19 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     }
     #main .foil-key[data-lit]::after{transition-duration:.28s,.17s}
   }
+}
+@media screen {
+  svg.ink-symbol{display:inline-block;flex:none;vertical-align:-.14em}
+  svg[data-ink] > [data-handdrawn]{pointer-events:none}
+  .editorial-cover,.resume-end,.email-button,.career-node,.filter .sel{
+    --marker-accent:#ffcb7b;--marker-paper:#182a41;
+  }
+  .resume-scroll,.resume-end nav,.cover-menu[open],.case-open{
+    --marker-accent:var(--orbit-gold);--marker-paper:var(--orbit-night);
+  }
+  .resume-scroll{--marker-accent:#c4731b}
+  html[data-theme] body .orbital-emblem:has(svg){background:transparent!important}
+  .orbital-emblem:has(svg)::after{visibility:hidden}
+  .orbital-emblem svg{position:absolute;inset:-30%;width:160%;height:160%;transform:rotate(29deg);color:var(--orbit-gold)}
+  .orbital-mast .orbital-emblem svg{color:#bde4ff}
 }
