@@ -2985,8 +2985,17 @@ function attachCardStacks(main){
      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
      if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
    });
+   const root=document.documentElement;
+   if(!OFFLINE && !document.querySelector('link[rel="stylesheet"]')?.sheet)return;
+   // Late scripts must not push someone already reading back up to the cover.
+   const reading=root.hasAttribute('data-reading') && !root.hasAttribute('data-starting');
+   const resume=reading && main.querySelector('.home-resume');
+   const resumeTop=resume && resume.getBoundingClientRect().top;
+   root.removeAttribute('data-plain');
+   root.removeAttribute('data-reading');
    if(OFFLINE)attachHobbyAlbums();else attachTravelGallery();
    mount(true);
+   if(resume)window.scrollBy({top:resume.getBoundingClientRect().top-resumeTop,behavior:'instant'});
 })();
 
 
