@@ -77,6 +77,9 @@ const asset=k=>ASSETS[k];const pathFor=p=>p.route||'/works/'+p.cat+'/'+p.id+'/';
 function link(path){return OFFLINE?'#'+path:path==='/'?'./':path.slice(1);}
 const img=(k,alt,attrs='')=>'<img src="'+asset(k)+'" alt="'+alt+'" '+attrs+'>';
 function viewer(model){let pack=model==='pack';let button=(a,t,name)=>'<button type="button" data-view-action="'+a+'" title="'+name+'" aria-label="'+name+'">'+t+'</button>';return '<div><div class="viewer" data-model="'+model+'"><div class="vheader"><div><small>3D 模型</small>　<b>'+(pack?'全明星赛 · 方案 3.2':'七骰泡壳 · 展开结构')+'</b></div><span class="viewer-status">交互视图</span></div><div class="scene">'+img(pack?'pack':'sea',pack?'产品盒、护角与气泡垫的拆解图':'七槽泡壳与平盖的展开图','class="model-fallback"')+'<canvas hidden tabindex="0" aria-label="三维模型，拖动或使用方向键旋转，加减键缩放，数字零复位"></canvas></div><div class="vtools"><div class="mode-buttons">'+(pack?button('closed','装配','查看装配状态')+button('open','拆解','查看拆解状态'):button('left','↶','向左旋转')+button('right','↷','向右旋转'))+'</div><div class="view-actions">'+button('auto','⟳','自动旋转')+button('out','−','缩小模型')+button('in','+','放大模型')+button('reset','复位','复位视角')+'</div></div></div><div class="vcaption"><label class="picker-label">部件 <select class="part-picker" aria-label="查看或突出显示部件"><option value="-1">全部部件</option></select></label><span>点选识别 · 拖动旋转 · 双指缩放</span></div></div>';}
+function projectAward(id){
+  return id==='longpack-anniversary-badges'?'<span data-award></span>':'';
+}
 function footerIcon(paths){
   return '<svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>';
 }
@@ -131,7 +134,7 @@ function careerProjects(){
   ];
   const cards=examples.map(([id,summary,poster],index)=>{
     const p=items.find(item=>item.id===id);
-    return '<a class="case-card" style="--case-order:'+index+'" href="'+link(pathFor(p))+'"><div class="case-art">'+img(poster||p.image,poster?p.name+'吸塑内衬爆炸视图':'','loading="lazy" decoding="async"')+'</div><div class="case-text"><span class="case-kind">'+cats[p.cat]+'</span><h3>'+p.name+'</h3><p>'+summary+'</p><span class="case-open" aria-hidden="true">查看项目'+portfolioIcons['arrow-up-right']+'</span></div></a>';
+    return '<a class="case-card" style="--case-order:'+index+'" href="'+link(pathFor(p))+'"><div class="case-art">'+img(poster||p.image,poster?p.name+'吸塑内衬爆炸视图':'','loading="lazy" decoding="async"')+'</div><div class="case-text"><span class="case-kind">'+cats[p.cat]+projectAward(id)+'</span><h3>'+p.name+'</h3><p>'+summary+'</p><span class="case-open" aria-hidden="true">查看项目'+portfolioIcons['arrow-up-right']+'</span></div></a>';
   });
   return '<section class="cv-section" id="projects" tabindex="-1"><div class="cv-heading"><h2>代表项目</h2><a class="project-library-link" href="'+link('/works/')+'"><span aria-hidden="true" data-sketch="folder"></span>全部 '+items.length+' 项作品 ↗</a></div><div class="career-links cv-projects packaging-cases">'+cards.join('')+'<a class="case-card bi-home-link" style="--case-order:'+cards.length+'" href="'+link('/works/graphics/longpack-boardgame-icons/')+'"><div class="bi-home-preview" aria-hidden="true">'+['lp-002','lp-013','lp-019','lp-031','lp-043','lp-073'].map(key=>img(key,'',OFFLINE?'loading="eager"':'loading="lazy"')).join('')+'</div><div class="case-text"><span class="case-kind">图标设计</span><h3>180 个桌游图标</h3><p>从骰子、卡牌和棋子，到打样与包装。</p><span class="case-open">浏览图标库'+portfolioIcons['arrow-up-right']+'</span></div></a></div></section>';
 }
@@ -247,7 +250,7 @@ function archiveRow(entry){
   const tag = entry.area || entry.kinds.map(k=>cats[k].replace(/设计$/,'')).join(' · ');
   const thumbnail=entry.image ? '<span class="index-thumb">'+img(entry.image,'','loading="lazy" decoding="async"')+'</span>' : '';
   return '<li class="archive-row" data-entry="'+entry.id+'" data-formats="'+formats.join(' ')+'" data-terms="'+esc(keywords)+'"><a href="'+link(pathFor(entry))+'">' +
-    '<span class="record-name">'+thumbnail+'<span>'+esc(entry.name)+'</span></span><span class="record-title">'+esc(entry.title)+'</span>' +
+    '<span class="record-name">'+thumbnail+'<span>'+esc(entry.name)+'</span>'+projectAward(entry.id)+'</span><span class="record-title">'+esc(entry.title)+'</span>' +
     '<span class="record-meta">'+esc(tag)+' · '+formats.join(' / ').toUpperCase()+'</span><svg class="row-arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"> <g> <line x1="3.5" y1="12.5" x2="12.5" y2="3.5"/> <path d="M6 3.5 L12.5 3.5 L12.5 10"/> </g> </svg></a></li>';
 }
 
@@ -330,7 +333,7 @@ function archiveProject(entry){
   const documents='<section class="record-materials"><h2>'+(soft?'功能与交付':'设计要点')+'</h2><ul>'+entry.documents.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></section>';
   const series=projectGallery(entry.gallery);
   const visual=trayDemos[entry.id]?trayDrawing(entry):entry.film?inspectionFilm(entry):!series&&entry.image?'<figure class="archive-figure">'+img(entry.image,esc(entry.caption),'decoding="async"')+'<figcaption>'+esc(entry.caption)+'</figcaption></figure>':'';
-  return '<article class="archive-detail"><header class="pagehead"><div class="crumb"><a href="'+link('/works/')+'">作品</a> / <a href="'+link(galleryPath(entry.cat))+'">'+cats[entry.cat]+'</a> / '+esc(entry.area||entry.name)+'</div><h1>'+esc(entry.name)+'</h1><p>'+esc(entry.title)+'</p>'+(entry.area===personalToolArea?'<p>个人项目 · 工作之余独立开发</p>':'')+projectDownloads(entry)+'</header>'+
+  return '<article class="archive-detail"><header class="pagehead"><div class="crumb"><a href="'+link('/works/')+'">作品</a> / <a href="'+link(galleryPath(entry.cat))+'">'+cats[entry.cat]+'</a> / '+esc(entry.area||entry.name)+'</div><h1>'+esc(entry.name)+'</h1><p>'+projectAward(entry.id)+esc(entry.title)+'</p>'+(entry.area===personalToolArea?'<p>个人项目 · 工作之余独立开发</p>':'')+projectDownloads(entry)+'</header>'+
     series+'<div class="record-body'+(visual?' with-view':'')+'">'+(visual||'')+'<div class="record-copy"><section><h2>'+(soft?'开发内容':trayDemos[entry.id]?'设计取舍':'参与内容')+'</h2><p>'+esc(entry.work)+'</p></section><section><h2>项目交付</h2><p>'+esc(entry.delivery)+'</p></section>'+documents+'</div></div>'+
     toolScreen(entry)+codingStory(entry)+studyViews(entry.study)+categoryLinks(entry)+'<a class="textlink return-archive" href="'+link('/works/')+'">← 返回全部作品</a></article>';
 }
@@ -1923,6 +1926,66 @@ const boardgameIcons=[
  }
 ]
 ;
+// The grid is the poster, so a visitor without motion or JS still sees the collection.
+// Each subsequent sheet tells one part of the process, from play pieces to shipment.
+function attachIconPreview(main) {
+  const preview=main.querySelector('.bi-home-preview,.archive-row[data-entry="longpack-boardgame-icons"] .index-thumb');
+  if(!preview)return ()=>{};
+  const cells=[...preview.querySelectorAll('img')], poster=cells.map(img=>img.src);
+  const sheets=[
+    [6,8,16,21,23,28], [55,56,57,58,59,60], [31,39,40,43,76,78], [49,50,51,52,53,54],
+    [2,13,19,31,43,73]
+  ];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let visible=false,turn=0,timer=0,epoch=0;
+  const motion=new Set();
+  function animate(image,frames,delay) {
+    const effect=image.animate(frames,{duration:240,delay,fill:'both',easing:'cubic-bezier(.23,1,.32,1)'});
+    motion.add(effect);
+    return effect.finished.catch(()=>{}).finally(()=>{motion.delete(effect);effect.cancel()});
+  }
+  async function change(ticket) {
+    const sheet=sheets[turn++%sheets.length];
+    const images=cells.map((_,i)=>{
+      const image=new Image();
+      image.src=asset('lp-'+String(sheet[i]).padStart(3,'0'));
+      return image;
+    });
+    try {
+      await Promise.all(images.map(image=>image.decode()));
+      if(ticket!==epoch)return;
+      await Promise.all(cells.map(async (cell,i)=>{
+        await animate(cell,[{transform:'none',opacity:1},{transform:'translateY(-12%) rotate(-5deg)',opacity:0}],i*70);
+        if(ticket!==epoch)return;
+        cell.src=images[i].src;
+        await animate(cell,[{transform:'translateY(16%) rotate(7deg) scale(.92)',opacity:0},{transform:'none',opacity:1}],0);
+      }));
+    } catch { /* A missing sheet leaves the previous artwork intact. */ }
+    if(ticket===epoch)timer=setTimeout(()=>change(ticket),1950);
+  }
+  function sync() {
+    const ticket=++epoch;
+    clearTimeout(timer);
+    for(const effect of motion)effect.cancel();
+    const play=visible&&!document.hidden&&!reduce.matches;
+    preview.toggleAttribute('data-cycling',play);
+    if(play)timer=setTimeout(()=>change(ticket),650);
+    else if(reduce.matches)cells.forEach((cell,i)=>cell.src=poster[i]);
+  }
+  const observer=new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting&&entry.intersectionRatio>=.12;
+    sync();
+  },{threshold:.12});
+  observer.observe(preview);
+  document.addEventListener('visibilitychange',sync);
+  reduce.addEventListener('change',sync);
+  return ()=>{
+    observer.disconnect();visible=false;sync();
+    document.removeEventListener('visibilitychange',sync);
+    reduce.removeEventListener('change',sync);
+  };
+}
+
 function boardgameIconProject(entry) {
   const categories = [...new Set(boardgameIcons.map(icon => icon.category))];
   const options = categories.map(name => '<option>'+esc(name)+'</option>').join('');
@@ -2207,6 +2270,40 @@ function attachWorkMotion(main){
     for(const [img,item] of previews)if(item.playing)img.src=item.poster;
     previews.clear();
   };
+}
+
+// Light on the cap only. The native control still owns its text, hit area and press.
+function attachFoil(main){
+  const events=new AbortController(),opts={signal:events.signal,passive:true};
+  const surfaces=main.querySelectorAll([
+    '.sky-header :is(.sky-nav a,.cover-cv,.theme-button)', '.cover-menu > summary',
+    '.cover-tools > :is(a,button)', '.resume-bar :is(a,button)', '.home-resume .profile-actions a',
+    '.home-resume .project-library-link', '.resume-end nav :is(a,button)',
+    '.home-resume .case-open','.home-resume .coding-copy footer span'
+  ].join(','));
+  for(const cap of surfaces){
+    cap.classList.add('foil-key');
+    const light=(x,y)=>{
+      cap.style.setProperty('--foil-x',x+'%');
+      cap.style.setProperty('--foil-y',y+'%');
+      cap.toggleAttribute('data-lit',true);
+    };
+    const point=e=>{
+      if(!e.isPrimary || (e.pointerType==='touch' && e.type!=='pointerdown' && !e.buttons))return;
+      const r=cap.getBoundingClientRect();
+      if(r.width&&r.height)light(100*(e.clientX-r.left)/r.width,100*(e.clientY-r.top)/r.height);
+    };
+    const rest=()=>cap.removeAttribute('data-lit');
+    cap.addEventListener('pointerenter',point,opts);
+    cap.addEventListener('pointermove',point,opts);
+    cap.addEventListener('pointerdown',point,opts);
+    cap.addEventListener('pointerleave',rest,opts);
+    cap.addEventListener('pointercancel',rest,opts);
+    cap.addEventListener('pointerup',e=>{if(e.pointerType==='touch')rest()},opts);
+    cap.addEventListener('focus',()=>{if(cap.matches(':focus-visible'))light(50,45)},opts);
+    cap.addEventListener('blur',rest,opts);
+  }
+  return ()=>events.abort();
 }
 
 function labelPoseControl(button, locked) {
@@ -2568,7 +2665,6 @@ function attachCardStacks(main){
      const stopPlanet=attachPlanet(main.querySelector('.editorial-cover'));
      const tracking=main.querySelector('.tracking-toggle');
      setupCoverTools(cover,section);
-     const stopIcons=ResumeSketch.mount(section);
      tracking.hidden=false;
      tracking.onclick=()=>{
        const paused=cover.dataset.trackingPaused!=='true';
@@ -2577,11 +2673,13 @@ function attachCardStacks(main){
        cover.dispatchEvent(new Event('trackingchange'));
      };
      const stopTurn=attachCompanion(main.querySelector('.astronaut-shot'));
-     dispose=()=>{stopIcons();stopTurn();stopPlanet();stopDeck?.();};
+     dispose=()=>{stopTurn();stopPlanet();stopDeck?.();};
    }
    mountAppearanceControls(main,header);
+   const stopIcons=ResumeSketch.mount(document.body),stopFoil=attachFoil(main);
+   const stopIconPreview=attachIconPreview(main);
    const stopStacks=attachCardStacks(main),stopPage=dispose,stopMotion=attachPortfolioMotion(main),stopPreviews=attachWorkMotion(main);
-   dispose=()=>{categoryObserver?.disconnect();stopStacks();stopPreviews();stopMotion();stopPage?.();};
+   dispose=()=>{categoryObserver?.disconnect();stopIconPreview();stopIcons();stopFoil();stopStacks();stopPreviews();stopMotion();stopPage?.();};
    const menu=header.querySelector('.menu');menu.onclick=()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));header.querySelector('nav').classList.toggle('open',open);};
    document.querySelectorAll('[data-print]').forEach(btn=>btn.onclick=()=>{closeCoverMenu(true);window.print();});
    for(const ph of main.querySelectorAll('.photos')){const bar=ph.querySelector('.gallery-tools');bar.hidden=false;const figs=[...ph.querySelectorAll('figure')];figs.forEach((f,i)=>f.hidden=i!==0);bar.onclick=e=>{let btn=e.target.closest('[data-photo]');if(!btn)return;let ix=Number(btn.dataset.photo);figs.forEach((f,i)=>f.hidden=i!==ix);bar.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===ix)));};}

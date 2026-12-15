@@ -3136,3 +3136,41 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 @media screen and (forced-colors:active) {
   html[data-theme] body [data-press] {outline:2px solid Highlight;outline-offset:-3px}
 }
+
+/* HoloBadge owns its canvas and timing. Reserve the final footprint before mount. */
+[data-award]{display:inline-flex;flex:none;width:36px;height:36px;vertical-align:middle}
+.case-kind [data-award]{margin-inline-start:16px}
+.pagehead p:has([data-award]){display:flex;align-items:center;gap:20px}
+.pagehead [data-award]{width:48px;height:48px}
+@property --foil-x{syntax:"<percentage>";inherits:true;initial-value:50%}
+@property --foil-y{syntax:"<percentage>";inherits:true;initial-value:50%}
+@media screen and (forced-colors:none){
+  /* Draw behind the glyphs, above the base finish and its sliding section highlight. */
+  .foil-key{position:relative;isolation:isolate}
+  #main .foil-key::after{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    border-radius:inherit;opacity:0;
+    background:
+      radial-gradient(ellipse 56% 130% at var(--foil-x) var(--foil-y),#fff9,transparent 60%),
+      linear-gradient(116deg,#83e5ff,#af9aff 17%,#ff93d5 31%,#ffcf82 45%,#82ffd6 59%,#72cfff 74%,#b493ff 88%,#ff8dcb);
+    background-size:100% 100%,190% 165%;
+    background-position:center,calc(100% - var(--foil-x)) calc(100% - var(--foil-y));
+    box-shadow:inset 0 0 0 1px #fff9,inset 0 1px 6px #ffffff78;
+    transition:opacity .7s ease-out;
+  }
+  #main .foil-key[data-lit]::after{opacity:.52;transition-duration:.28s}
+  #main .editorial-cover .foil-key:not(.resume-scroll)[data-lit]::after,
+  html[data-theme=dark] #main .home-resume .foil-key[data-lit]::after,
+  #main .email-button.foil-key[data-lit]::after{opacity:.32}
+  #main .editorial-cover .foil-key[data-lit]:not(.resume-scroll){color:white}
+  @media (max-width:700px){
+    #main .resume-jumps .foil-key::after{inset-inline:2px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    #main .foil-key::after{
+      transition-property:opacity,background-position;
+      transition-duration:.7s,.17s;
+    }
+    #main .foil-key[data-lit]::after{transition-duration:.28s,.17s}
+  }
+}
