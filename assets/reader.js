@@ -3115,7 +3115,7 @@ function attachCardStacks(main){
 
   // Coalesce reflections into one read/write per frame. The glass never moves a hit target.
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  const panes = '.case-card,.coding-card,.cv-card,.selected-spread a,.hobby-scenes figure,.profile-intro,.proof-list a,.tool-project-lead,.decision-grid section,.archive-figure,.study-figure,.photofig,.bi-frame,.arrival-card';
+  const panes = '.bi-frame';
   let shining, frame=0, point;
   function dim() {
     cancelAnimationFrame(frame);
@@ -3135,7 +3135,7 @@ function attachCardStacks(main){
     if (!fine.matches || reduced.matches || event.pointerType!=='mouse')return;
     const el=control(event.target) || event.target.closest?.(panes);
     if(el!==shining)dim();
-    if(!el||el.matches('.theme-cycle,.foil-key,.metal-host *'))return;
+    if(!el||el.matches('.theme-cycle,.foil-key,.metal-host *,.cv-card,.case-card,.coding-card,.selected-spread a,.proof-list a'))return;
     shining=el;
     point=event;
     if(!frame)frame=requestAnimationFrame(reflect);

@@ -2967,12 +2967,13 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   html[data-theme] body {
     isolation:isolate;
     /* Derived from the timeline blue #427cb6. Keep the sky subdued behind text. */
-    --frost-base:#bad8f6;
-    --frost-strength:.215;
-    --frost-blur:clamp(5px,.54vw,9px);
-    --frost-veil:
-      linear-gradient(180deg,rgba(201,221,240,.8),rgba(209,227,244,.35) 40%,transparent 72%),
-      linear-gradient(117deg,rgba(240,248,255,.47),rgba(228,239,252,.12) 52%,rgba(182,210,239,.34));
+    --frost-base:#b0d2f4;
+    --frost-strength:.16;
+    --frost-blur:clamp(10px,1.2vw,18px);
+    --liquid-glint:#ffffffbe;
+    --liquid-glow:#ebf9ff87;
+    --liquid-shade:#3278b72e;
+    --frost-veil:linear-gradient(128deg,#f0faff88,#cde4ff30 48%,#93c6ed4d);
     --frost-panel:linear-gradient(115deg,rgba(255,255,255,.82),rgba(248,252,255,.62));
     --frost-rim:rgba(255,255,255,.88);
     --frost-shadow:0 9px 30px -16px rgba(28,65,107,.24);
@@ -2983,9 +2984,12 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     --frost-edge:inset 0 1px 0 var(--frost-rim),inset 0 0 0 1px rgba(255,255,255,.08);
   }
   html[data-theme="dark"] body {
-    --frost-base:#192f46;
-    --frost-strength:.25;
-    --frost-veil:linear-gradient(115deg,rgba(2,7,17,.82),rgba(4,10,23,.56) 50%,rgba(3,9,21,.8));
+    --frost-base:#0b192c;
+    --frost-strength:.12;
+    --liquid-glint:#a1d9ff66;
+    --liquid-glow:#589de735;
+    --liquid-shade:#02091e88;
+    --frost-veil:linear-gradient(124deg,#081221ba,#0a183147 48%,#071022ae);
     --frost-panel:linear-gradient(115deg,rgba(34,48,68,.83),rgba(24,37,55,.68));
     --frost-rim:rgba(227,243,255,.12);
     --frost-shadow:0 12px 32px -16px rgba(2,7,18,.64);
@@ -3005,7 +3009,27 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     object-fit:cover;object-position:50% 52%;opacity:var(--frost-strength);
     filter:blur(var(--frost-blur)) saturate(1.23);
   }
-  .reader-sky::after {content:"";position:absolute;inset:0;background:var(--frost-veil)}
+  /* Broad, refracted edges on one shared layer. No extra texture downloads. */
+  .reader-sky::after {
+    content:"";position:absolute;inset:-8%;
+    background:
+      radial-gradient(ellipse 85% 83% at -18% -3%,transparent 76%,var(--liquid-glow) 96%,
+        var(--liquid-glint) 99.6%,var(--liquid-shade) 100%,transparent 108%),
+      radial-gradient(ellipse 73% 82% at 116% 106%,transparent 72%,var(--liquid-glow) 97%,
+        var(--liquid-glint) 99.7%,var(--liquid-shade) 100%,transparent 109%),
+      radial-gradient(ellipse 105% 70% at 90% -28%,var(--liquid-glow),transparent 92%,
+        var(--liquid-glow) 99%,var(--liquid-glint) 99.7%,transparent 100%),
+      var(--frost-veil);
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    @supports (animation-timeline:scroll()) {
+      @keyframes liquid-sky-drift {
+        from {transform:translate3d(-3%,-5%,0)}
+        to {transform:translate3d(3%,5%,0)}
+      }
+      .reader-sky::after {animation:liquid-sky-drift linear both;animation-timeline:scroll(root)}
+    }
+  }
   html[data-theme] body:not(.portrait-home),html[data-theme] body.portrait-home .home-resume {
     --mid:var(--frost-secondary);--muted:var(--mid);--accent:var(--frost-accent);
     --line:var(--frost-stroke);--lift:var(--frost-shadow);
@@ -3902,39 +3926,26 @@ html:has(#intro-film[open]) {overflow:hidden}
   }
 }
 
-/* Translucent reading surfaces. The edge is painted inside the existing
-   silhouette so that the timeline, accent strip and sticky offsets stay intact. */
+/* Diffuse light on the reading cards. Keep the sticky geometry unchanged. */
 @media screen and (forced-colors:none) {
   html[data-theme] body {
     --pane-body:rgb(255 255 255/.48);
-    --pane-beam:rgb(255 255 255/.56);
-    --pane-wash:rgb(255 255 255/.27);
-    --pane-reflection:rgb(128 193 249/.13);
-    --pane-foot:rgb(193 218 242/.12);
-    --pane-bright:#fff;
-    --pane-edge:#ffffffbb;
-    --pane-seam:#3c658b59;
-    --pane-low:#527ba634;
-    --pane-cast:#173e694a;
-    /* The fixed sky is already softened. Preserve its colour through the card. */
-    --pane-blur:blur(clamp(8px,.86vw,12px)) saturate(120%);
-    --pane-shadow:
-      inset 0 1.5px 1px var(--pane-bright), inset 1.5px 0 1px var(--pane-edge),
-      inset -1px 0 1px var(--pane-edge), inset 0 -1.5px 1px var(--pane-edge),
-      inset 0 -4px 10px -4px var(--pane-low), inset 0 4px 9px -6px var(--pane-bright),
-      0 1px 1px var(--pane-seam), 0 7px 18px -12px var(--pane-cast), 0 20px 46px -26px var(--pane-cast);
+    --pane-wash:rgb(255 255 255/.56);
+    --pane-foot:rgb(244 250 255/.38);
+    --pane-bright:#ffffffc9;
+    --pane-seam:#28568440;
+    --pane-cast:#1039604a;
+    --pane-blur:blur(clamp(14px,1.5vw,22px)) saturate(88%);
+    --pane-shadow:inset 0 1px 0 var(--pane-bright),0 0 0 1px var(--pane-seam),
+      0 9px 26px -14px var(--pane-cast);
   }
   html[data-theme=dark] body {
-    --pane-body:rgb(50 76 108/.47);
-    --pane-beam:rgb(187 222 255/.18);
-    --pane-wash:rgb(183 218 255/.055);
-    --pane-reflection:rgb(125 191 255/.085);
-    --pane-foot:rgb(0 11 32/.16);
-    --pane-bright:#ebf9ff93;
-    --pane-edge:#bedfff60;
-    --pane-seam:#82b5e254;
-    --pane-low:#00092196;
-    --pane-cast:#010712cc;
+    --pane-body:rgb(47 73 103/.47);
+    --pane-wash:rgb(54 78 108/.58);
+    --pane-foot:rgb(35 54 80/.52);
+    --pane-bright:#d7ecff36;
+    --pane-seam:#b3daff44;
+    --pane-cast:#000717aa;
   }
   html[data-theme=dark] #main :is(#projects .case-card,#tools .coding-card):focus-visible {
     outline-color:#d4f559;
@@ -3945,17 +3956,9 @@ html:has(#intro-film[open]) {overflow:hidden}
     .decision-grid section,.no-results,.record-materials li,.stack-demo,.archive-figure,
     .photofig,.study-figure,.viewer,.arrival-card,.tool-project-related a
   ),html[data-theme] body.resume-page #main :is(.profile-intro,.proof-list a) {
-    --pane-face:
-      radial-gradient(ellipse 45% 65% at var(--shine-x,12%) var(--shine-y,-24%),var(--pane-beam),transparent 96%),
-      radial-gradient(ellipse 44% 62% at 100% 107%,var(--pane-reflection),transparent),
-      linear-gradient(120deg,var(--pane-wash),transparent 36% 74%,var(--pane-wash) 112%),
-      linear-gradient(178deg,var(--pane-wash),transparent 24% 80%,var(--pane-foot)) var(--pane-body);
-    background:var(--pane-face);
+    background:linear-gradient(165deg,var(--pane-wash),var(--pane-foot)) var(--pane-body);
     box-shadow:var(--pane-shadow);
     -webkit-backdrop-filter:var(--pane-blur);backdrop-filter:var(--pane-blur);
-  }
-  html[data-theme] body.resume-page #main .profile-intro {
-    background:linear-gradient(110deg,transparent 47%,var(--pane-reflection)),var(--pane-face);
   }
   html[data-theme] body #main :is(.archive-figure,.photofig,.study-figure) figcaption,
   html[data-theme] body #main .viewer .vtools {background:transparent}
@@ -3970,20 +3973,20 @@ html:has(#intro-film[open]) {overflow:hidden}
   /* A fully stacked card only contributes its lip. Keep its box and click
      target for rewind, without re-blurring every layer of a deep stack. */
   html[data-theme] body #main :is(#projects .case-card[data-stack-rim],#tools .coding-card[data-stack-rim],.resume-flow .cv-card[data-covered-node]) {
-    background:linear-gradient(110deg,var(--pane-wash),var(--pane-reflection)),var(--pane-body);
+    background:linear-gradient(var(--pane-foot),var(--pane-foot)) var(--pane-body);
     -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1px 1px var(--pane-bright),0 -3px 12px -6px var(--pane-cast);
   }
   #main .resume-flow :is([data-covered-node],[data-stack-rim]) > * {opacity:0;pointer-events:none}
   #main .resume-flow [data-stack-rim] {cursor:pointer}
   @media (hover:hover) {
     html[data-theme] body #main :is([data-stack-rim],[data-covered-node]):hover {
-      background:linear-gradient(var(--pane-beam),var(--pane-wash)),var(--pane-body);
+      background:linear-gradient(var(--pane-wash),var(--pane-wash)) var(--pane-body);
     }
   }
 }
 @media screen and (prefers-reduced-transparency:reduce), screen and (prefers-contrast:more) {
   html[data-theme] body,html[data-theme=dark] body {
     --pane-body:var(--theme-panel);--pane-blur:none;
-    --pane-beam:transparent;--pane-wash:transparent;--pane-reflection:transparent;--pane-foot:transparent;
+    --pane-wash:transparent;--pane-foot:transparent;
   }
 }
