@@ -2822,14 +2822,11 @@ function attachCardStacks(main){
   });
   function playIcon(item,delay=0){
     if(reduce.matches)return;
-    const part=item.querySelector('svg g:not([data-handdrawn]),svg.lucide-printer rect');
-    if(!part)return;
-    const pose=item.hasAttribute('data-print')?'translateY(-5px)':
-      item.hasAttribute('data-back-top')?'translateY(-3px)':
-      item.matches('[href^="mailto"]')?'scaleY(-.72)':'translateY(-2px) rotate(12deg)';
-    part.getAnimations().forEach(animation=>animation.cancel());
-    part.animate([{transform:'none'},{transform:pose,offset:.45},{transform:'none'}],
-      {duration:280,delay,easing:'cubic-bezier(.77,0,.175,1)'});
+    // The drawing inside the SVG owns its stroke animation. Never transform
+    // its pieces or cancel a pointer redraw when the footer first appears.
+    for(const svg of item.querySelectorAll('svg')){
+      svg.animate([{opacity:.55},{opacity:1}],{duration:280,delay,fill:'backwards',easing:'ease-out'});
+    }
   }
   if(end){
     const controls=end.querySelector('nav');

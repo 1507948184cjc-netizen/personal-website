@@ -2455,8 +2455,6 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .resume-end :is(button,a):focus-visible {outline-color:currentColor}
   #main .resume-end svg {width:18px;height:18px}
   #main .resume-end svg {flex:none;overflow:visible}
-  #main .resume-end svg :is(g,rect) {transform-box:fill-box;transform-origin:center}
-  #main .resume-end [href^="mailto"] svg g {transform-origin:center top}
 }
 
 /* Shared image and copy rhythm keeps the project and tool decks aligned. */
@@ -3179,7 +3177,8 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 }
 @media screen {
   svg.ink-symbol{display:inline-block;flex:none;vertical-align:-.14em}
-  svg[data-ink] > [data-handdrawn]{pointer-events:none}
+  /* The 48-unit drawing scales from the viewBox origin, never its path bounds. */
+  svg[data-ink] > [data-handdrawn]{pointer-events:none;transform-box:view-box;transform-origin:0 0}
   .editorial-cover,.resume-end,.email-button,.career-node,.filter .sel{
     --marker-accent:#ffcb7b;--marker-paper:#182a41;
   }
@@ -3505,13 +3504,14 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   html[data-theme] body.resume-page #main .profile-actions:has([data-print]) svg {display:inline-block}
 }
 @media screen and (max-width:349px) {
-  body.resume-page #main .profile-art {right:-7px}
+  body.resume-page #main .profile-art {right:-6px;width:34%}
   html[data-theme] body.resume-page #main #experience .profile-actions:has([data-print]) :is(a,button) {padding-inline:4px;gap:3px}
   html[data-theme] body.resume-page #main #experience .profile-actions:has([data-print]) {gap:5px}
 }
 @media screen and (max-width:375px) {
   body.resume-page #main .profile-art {height:128px}
-  body.resume-page #main .profile-intro .profile-degree {max-width:65%}
+  body.resume-page #main .profile-intro .profile-degree {max-width:65%;text-wrap:wrap}
+  body.resume-page #main .proof-list a strong:has(.sku-count) .sku-count {display:block}
   body.resume-page #main .proof-list a {grid-template-columns:58px minmax(0,1fr) 16px;gap:9px}
   body.resume-page #main .proof-list a img {aspect-ratio:1}
   body.resume-page #main .proof-list a small {font-size:12px}
