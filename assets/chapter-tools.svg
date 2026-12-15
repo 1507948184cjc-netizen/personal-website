@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2="0.62" y2="1"><stop stop-color="#fff2d5"/><stop offset="1" stop-color="#ffc667"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0.62" y2="1"><stop stop-color="#ffc667"/><stop offset="1" stop-color="#ea8925"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0.62" y2="1"><stop stop-color="#ea8925"/><stop offset="1" stop-color="#9c5214"/></linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="0.62" y2="1"><stop stop-color="#9c5214"/><stop offset="1" stop-color="#5c351e"/></linearGradient>
+    <linearGradient id="pop" x1="0" y1="0" x2="0.62" y2="1"><stop stop-color="#72f0df"/><stop offset="1" stop-color="#31aab5"/></linearGradient>
+  </defs>
+  <path d="M31 151 151 94 293 152 170 213Z" fill="#5c351e" opacity=".1"/>
+  <path fill="url(#deep)" d="m35 134 85-44 159 38v10l-97 67q-5 4-12 0L35 143Z"/>
+  <path fill="url(#top)" stroke="#fff2d5" stroke-width="1.6" d="m35 134 85-49 148 51-92 62Z"/>
+  <path fill="url(#side)" d="m33 133 90-43 128 40-93 51Z"/>
+  <path fill="url(#deep)" d="m46 134 88-45 103 40-82 46Z"/>
+  <path fill="#ffc667" d="m62 133 62-34 48 21-62 35Z"/>
+  <path stroke="#5c351e" stroke-width="3" d="m73 139 62-35m-50 41 62-36m-51 40 62-35M78 126l46 22m-31-30 46 22m-31-30 46 22m-31-30 46 22"/>
+  <path fill="url(#front)" d="m132 157 40-23 25 10-40 23Z"/>
+  <path fill="url(#front)" d="M118 19l10-4 134 46q8 3 9 12l2 59-10 5-142-52Z"/>
+  <path fill="url(#deep)" stroke="#fff2d5" stroke-width="1.7" d="m118 19 140 48 5 70-143-52Z"/>
+  <path stroke="#72f0df" stroke-width="4" d="m135 40 31 11m-28 11 27 10M137 74l39 14"/>
+  <path stroke="#ffc667" stroke-width="4" d="m146 55 38 13m-11-12 13 4"/>
+  <path fill="url(#front)" d="m193 86 32-16 31 11v25l-31 16-32-11Z"/>
+  <path fill="url(#side)" d="m225 97 31-16v25l-31 16Z"/>
+  <path fill="url(#top)" stroke="#fff" stroke-width="1.5" d="m193 86 31-16 32 11-31 16Z"/>
+  <path stroke="#fff2d5" stroke-width="1.8" stroke-dasharray="3 5" d="M225 13v51m-31 17V48m62 29V36"/>
+  <path fill="url(#top)" stroke="white" stroke-width="2" d="m193 43 31-16 32 11-31 16Z"/>
+  <path fill="url(#front)" d="m193 43 32 11v9l-32-11Z"/>
+  <path fill="url(#side)" d="m225 54 31-16v9l-31 16Z"/>
+</svg>

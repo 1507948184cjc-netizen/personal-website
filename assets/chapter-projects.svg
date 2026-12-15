@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2="0.62" y2="1"><stop stop-color="#eee6ff"/><stop offset="1" stop-color="#c3acff"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0.62" y2="1"><stop stop-color="#c3acff"/><stop offset="1" stop-color="#9060e5"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0.62" y2="1"><stop stop-color="#9060e5"/><stop offset="1" stop-color="#5f39aa"/></linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="0.62" y2="1"><stop stop-color="#5f39aa"/><stop offset="1" stop-color="#342267"/></linearGradient>
+    <linearGradient id="pop" x1="0" y1="0" x2="0.62" y2="1"><stop stop-color="#ffd576"/><stop offset="1" stop-color="#eb7734"/></linearGradient>
+  </defs>
+  <path d="M31 151 151 94 293 152 170 213Z" fill="#342267" opacity=".1"/>
+  <path fill="url(#deep)" d="M30 131 179 68l112 61v9l-143 72-118-69Z"/>
+  <path stroke="#eee6ff" stroke-width="2" fill="url(#front)" d="m30 131 143-70 118 68-143 71Z"/>
+  <g transform="matrix(1 .57 -1 .49 173 69)">
+    <path fill="url(#top)" d="M0 0h109v132H0Z"/>
+    <path fill="#9060e5" d="M0 0h27v33H0Zm54 0h27v33H54ZM27 33h27v33H27Zm54 0h28v33H81ZM0 66h27v33H0Zm54 0h27v33H54Zm-27 33h27v33H27Zm54 0h28v33H81Z"/>
+  </g>
+  <path fill="url(#deep)" opacity=".32" d="m82 132 52-25 82 26-60 35Z"/>
+  <g transform="translate(71 3)">
+    <path fill="url(#side)" d="M15 46 82 14l65 33v73l-66 33-66-32Z"/>
+    <path fill="url(#front)" d="M15 46 81 79v74l-66-32Z"/>
+    <path fill="url(#top)" stroke="#eee6ff" stroke-width="2" d="M15 46 82 14l65 33-66 32Z"/>
+    <path stroke="white" stroke-width="1.8" d="M81 79v74"/>
+    <g fill="#eee6ff">
+      <g transform="matrix(1 .5 0 1 15 46)">
+        <circle cx="16" cy="18" r="6"/><circle cx="50" cy="18" r="6"/><circle cx="33" cy="37" r="6"/><circle cx="16" cy="56" r="6"/><circle cx="50" cy="56" r="6"/>
+      </g>
+      <g transform="matrix(1 -.5 0 1 81 79)">
+        <circle cx="16" cy="55" r="6"/><circle cx="33" cy="37" r="6"/><circle cx="50" cy="18" r="6"/>
+      </g>
+    </g>
+    <ellipse fill="#5f39aa" cx="81" cy="46" rx="12" ry="6"/>
+  </g>
+  <path fill="url(#pop)" stroke="#ffebc9" stroke-width="1.8" d="M222 82c6 30 10 32 23 48l3 12c-11 14-48 15-68 0l3-12c15-15 19-27 23-48Z"/>
+  <circle cx="214" cy="75" r="22" fill="url(#pop)" stroke="#ffe9b5" stroke-width="1.6"/>
+  <path stroke="#fff8da" stroke-width="4.6" d="M201 70q2-8 10-9M192 132q9 6 23 6"/>
+</svg>

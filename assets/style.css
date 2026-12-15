@@ -2968,13 +2968,9 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     /* Derived from the timeline blue #427cb6. Keep the sky subdued behind text. */
     --frost-base:#b2d4f6;
     --frost-strength:.19;
-    --liquid-glint:#ffffff77;
-    --liquid-glow:#eefaff4a;
-    --liquid-shade:#4372ac18;
     --space-glow:radial-gradient(ellipse at 86% 26%,#7aaee784,transparent 50%),
       linear-gradient(156deg,#a2c1ed,#bfdff8 47%,#edf5ff 68%,#bdd8f3);
     --space-stars:.99;
-    --space-planet:.59;
     --frost-panel:linear-gradient(115deg,rgba(255,255,255,.82),rgba(248,252,255,.62));
     --frost-rim:rgba(255,255,255,.88);
     --frost-shadow:0 9px 30px -16px rgba(28,65,107,.24);
@@ -2987,13 +2983,9 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   html[data-theme="dark"] body {
     --frost-base:#08182d;
     --frost-strength:.34;
-    --liquid-glint:#9ad4ff36;
-    --liquid-glow:#5595de1f;
-    --liquid-shade:#02091e42;
     --space-glow:radial-gradient(ellipse at 80% 39%,#14396688,transparent 62%),
       linear-gradient(158deg,#040916,#0c2342 56%,#18395a 80%);
     --space-stars:.66;
-    --space-planet:.87;
     --frost-panel:linear-gradient(115deg,rgba(34,48,68,.83),rgba(24,37,55,.68));
     --frost-rim:rgba(227,243,255,.12);
     --frost-shadow:0 12px 32px -16px rgba(2,7,18,.64);
@@ -3007,46 +2999,19 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     display:block;position:fixed;inset:0;overflow:hidden;z-index:-1;
     background:var(--space-glow) var(--frost-base);pointer-events:none;user-select:none;
   }
-  /* The fine stars and the brighter glints repeat at different intervals. */
+  /* Leave the upper right clear and let the star dust fade into the horizon. */
   .reader-sky .sky-stars {
     position:absolute;inset:0;opacity:var(--space-stars);
-    -webkit-mask-image:linear-gradient(black 47%,transparent 73%);
-    mask-image:linear-gradient(black 47%,transparent 73%);
+    --star-field:linear-gradient(black 47%,transparent 73%),
+      radial-gradient(ellipse clamp(160px,26vw,460px) 260px at 100% 0%,transparent 68%,black);
+    -webkit-mask-image:var(--star-field);mask-image:var(--star-field);
+    -webkit-mask-composite:source-in;mask-composite:intersect;
   }
   .reader-sky .earth-limb {
     position:absolute;top:73%;width:100%;height:max(82%,57vw);transform:translateY(-57%);
     background:var(--orbit-horizon) 20% 50% / cover no-repeat;opacity:var(--frost-strength);
     -webkit-mask-image:linear-gradient(transparent 20%,#000 56%);
     mask-image:linear-gradient(transparent 20%,#000 56%);
-  }
-  .reader-sky .reader-planet {
-    position:absolute;width:clamp(125px,15.2vw,232px);
-    right:clamp(12px,calc(25vw - 345px),115px);top:clamp(58px,7svh,75px);
-    opacity:var(--space-planet);height:auto;max-width:none;
-  }
-  @media (max-width:700px) {
-    .reader-sky .reader-planet {width:clamp(90px,29vw,132px);top:74px;right:1vw}
-  }
-  @media (max-width:359px) {
-    .reader-sky .reader-planet {width:26vw;top:76px}
-  }
-  /* Reflected arcs move independently of the stars and the horizon. */
-  .reader-sky::after {
-    content:"";position:absolute;inset:-8%;
-    background:
-      radial-gradient(ellipse 85% 83% at -18% -3%,transparent 76%,var(--liquid-glow) 96%,
-        var(--liquid-glint) 99.7%,var(--liquid-shade) 100%,transparent 108%),
-      radial-gradient(ellipse 73% 82% at 116% 106%,transparent 79%,var(--liquid-glow) 97%,
-        var(--liquid-glint) 99.7%,var(--liquid-shade) 100%,transparent 109%);
-  }
-  @media (prefers-reduced-motion:no-preference) {
-    @supports (animation-timeline:scroll()) {
-      @keyframes liquid-sky-drift {
-        from {transform:translate3d(-3%,-5%,0)}
-        to {transform:translate3d(3%,5%,0)}
-      }
-      .reader-sky::after {animation:liquid-sky-drift linear both;animation-timeline:scroll(root)}
-    }
   }
   html[data-theme] body:not(.portrait-home),html[data-theme] body.portrait-home .home-resume {
     --mid:var(--frost-secondary);--muted:var(--mid);--accent:var(--frost-accent);
@@ -4007,4 +3972,195 @@ html:has(#intro-film[open]) {overflow:hidden}
     --pane-body:var(--theme-panel);--pane-blur:none;
     --pane-wash:transparent;--pane-foot:transparent;
   }
+}
+
+/* The ruler stays in normal flow. Only the picture, type and paint inside
+   the sticky heading change as its lower edge meets the first card. */
+@media screen {
+  #main .resume-flow {
+    --chapter-nav:0px;--chapter-gap:8px;--compact:52px;
+    --chapter-height:clamp(166px,15vw,206px);
+    --chapter-pin:calc(var(--chapter-nav) + var(--chapter-gap));
+    --travel:calc(var(--chapter-height) - var(--compact));
+    --stack-pin:calc(var(--chapter-pin) + var(--compact) + 12px);
+    --chapter-pad:clamp(26px,3.5vw,52px);
+    --title-size:clamp(30px,3.25vw,44px);--shrink:.51;
+    --art-scale:.235;--label-lift:28px;
+  }
+  #main .resume-flow :is(.cv-jobs,.cv-education) {--entry-top:var(--stack-pin)}
+  #main .resume-flow :is(#projects .packaging-cases,#tools .coding-grid) {--case-top:var(--stack-pin)}
+  #main .resume-flow :is(.cv-skills,.hobby-scenes) :is(a,button) {scroll-margin-top:var(--stack-pin)}
+  #main .resume-flow .resume-tools::before {content:none}
+
+  /* Light and deep tones use 38.2% of each base saturation and value respectively. */
+  [data-chapter="work"] {
+    --chapter-base:#427cb6;--chapter-light:#bfdefc;--chapter-deep:#192f46;
+    --chapter-ink:#104070;--chapter-night:#d0e8ff;--chapter-edge:#a4d1ff;
+  }
+  [data-chapter="education"] {
+    --chapter-base:#258269;--chapter-light:#b7fcea;--chapter-deep:#0e3228;
+    --chapter-ink:#07543f;--chapter-night:#cbfff1;--chapter-edge:#99ffe4;
+  }
+  [data-chapter="skills"] {
+    --chapter-base:#be516c;--chapter-light:#fcc5d3;--chapter-deep:#491f29;
+    --chapter-ink:#701129;--chapter-night:#ffd5df;--chapter-edge:#ffadc1;
+  }
+  [data-chapter="projects"] {
+    --chapter-base:#7556b8;--chapter-light:#d9c9fc;--chapter-deep:#2d2146;
+    --chapter-ink:#2f1170;--chapter-night:#e4d8ff;--chapter-edge:#cbb3ff;
+  }
+  [data-chapter="tools"] {
+    --chapter-base:#b46c1c;--chapter-light:#fcd6ab;--chapter-deep:#45290b;
+    --chapter-ink:#70420e;--chapter-night:#ffe2c1;--chapter-edge:#ffc686;
+  }
+  [data-chapter="hobbies"] {
+    --chapter-base:#177d96;--chapter-light:#abecfc;--chapter-deep:#093039;
+    --chapter-ink:#0e5d70;--chapter-night:#c1f3ff;--chapter-edge:#86e7ff;
+  }
+  #main .resume-flow [data-chapter] {
+    --title-ink:var(--chapter-deep);--chapter-label:var(--chapter-ink);
+    --chapter-start:color-mix(in srgb,var(--chapter-light) 32%,white);
+    --chapter-end:color-mix(in srgb,var(--chapter-light) 74%,var(--chapter-base));
+    --chapter-rim:color-mix(in srgb,var(--chapter-base) 43%,transparent);
+    --chapter-paper:color-mix(in srgb,var(--chapter-light) 40%,white);
+  }
+  html[data-theme=dark] #main .resume-flow [data-chapter] {
+    --title-ink:#f6f9ff;--chapter-label:var(--chapter-night);
+    --chapter-start:color-mix(in srgb,var(--chapter-deep) 86%,#101a30);
+    --chapter-end:color-mix(in srgb,var(--chapter-base) 54%,var(--chapter-deep));
+    --chapter-rim:color-mix(in srgb,var(--chapter-edge) 40%,transparent);
+    --chapter-paper:var(--chapter-deep);
+  }
+
+  html[data-theme] body #main .resume-flow .chapter-cover {
+    --open:1;--reveal:clamp(0,(var(--open) - .32) * 2.6,1);
+    --lift-y:calc(var(--open) * var(--travel) * .5);
+    --left:calc(22px + (var(--chapter-pad) - 22px) * var(--open));
+    display:block;position:relative;z-index:3;top:0;
+    height:var(--compact);padding:0;margin:0;border:0;
+  }
+  html[data-theme] body #main .resume-flow .chapter-cover::before,
+  html[data-theme] body #main .resume-flow .chapter-cover::after {content:none}
+  html[data-theme] body #main .resume-flow[data-chapters] .chapter-cover {position:sticky;top:var(--chapter-pin)}
+  #main .resume-flow .chapter-space {height:var(--travel);margin-bottom:clamp(18px,2.1vw,30px);pointer-events:none}
+  #main .chapter-panel {
+    position:absolute;inset:0 0 auto;height:calc(var(--compact) + var(--travel) * var(--open));
+    contain:layout paint;overflow:hidden;isolation:isolate;
+    border-radius:calc(13px + var(--open) * 9px);
+    background:linear-gradient(112deg,var(--chapter-start) 8%,var(--chapter-end));
+    box-shadow:inset 0 1px 0 var(--pane-bright),0 0 0 1px var(--chapter-rim),0 8px 24px -16px var(--pane-cast);
+  }
+  #main .chapter-panel::before {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to right,var(--chapter-rim) 1px,transparent 1px) 50% 50% / 24px 24px,
+      linear-gradient(to bottom,var(--chapter-rim) 1px,transparent 1px) 50% 50% / 24px 24px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 27%,#000);
+    mask-image:linear-gradient(90deg,transparent 27%,#000);
+    opacity:calc(.46 * var(--open));
+  }
+  #main .chapter-caption {
+    position:absolute;top:calc(var(--compact) / 2);left:var(--left);
+    transform:translateY(calc(-50% + var(--lift-y) - var(--label-lift)));
+    opacity:var(--reveal);display:flex;align-items:center;gap:12px;
+    color:var(--chapter-label);font:650 13px/1.1 system-ui,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;
+  }
+  #main .chapter-caption b {
+    display:flex;gap:12px;align-items:center;font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  }
+  #main .chapter-caption b::after {content:"";width:34px;height:1px;background:currentColor;opacity:.62}
+  html[data-theme] body #main .resume-flow .chapter-cover h2 {
+    position:absolute;top:calc(var(--compact) / 2);left:var(--left);
+    transform-origin:left center;
+    transform:translateY(calc(-50% + var(--lift-y) + 13px * var(--open)))
+      scale(calc(var(--shrink) + (1 - var(--shrink)) * var(--open)));
+    font-size:var(--title-size);line-height:1.2;letter-spacing:-.025em;
+    font-weight:780;color:var(--title-ink);white-space:nowrap;padding:0;margin:0;
+  }
+  #main .chapter-cover h2 span {font-weight:600;font-size:.67em;letter-spacing:0;color:var(--chapter-label)}
+  #main .chapter-cover h2 i {font-style:normal}
+  #main .chapter-art {
+    pointer-events:none;user-select:none;position:absolute;right:5%;top:calc(var(--compact) / 2);
+    width:auto;height:calc(var(--chapter-height) * .9);max-width:42%;object-fit:contain;
+    transform-origin:right center;
+    transform:translateY(calc(-50% + var(--lift-y)))
+      scale(calc(var(--art-scale) + (1 - var(--art-scale)) * var(--open)));
+  }
+  #main #projects .chapter-art {
+    right:24%;opacity:var(--reveal);
+  }
+  html[data-theme] body #main #projects .chapter-cover .project-library-link {
+    position:absolute;left:auto;right:var(--left);top:calc(var(--compact) / 2);
+    transform:translateY(calc(-50% + var(--lift-y)));min-height:44px;white-space:nowrap;
+    color:var(--title-ink);font-weight:650;
+  }
+  #main #projects .chapter-cover a:focus-visible {outline:2px solid currentColor;outline-offset:-2px}
+  @media(max-width:1080px) {
+    #main .resume-flow {--shrink:.62;--art-scale:.28;--label-lift:23px}
+    #main #projects .chapter-art {right:29%}
+  }
+  @media(max-width:800px) {
+    #main .resume-flow {
+      --chapter-height:clamp(130px,32vw,154px);--compact:44px;--chapter-gap:5px;
+      --stack-pin:calc(var(--chapter-pin) + var(--compact) + 9px);
+      --chapter-pad:clamp(15px,4.4vw,24px);--label-lift:18px;
+      --title-size:clamp(20px,5.9vw,28px);--shrink:.73;--art-scale:.33;
+    }
+    html[data-theme] body #main .resume-flow .chapter-cover {--left:var(--chapter-pad)}
+    #main .chapter-art {right:2.5%}
+    #main .chapter-caption,#main .chapter-caption b {font-size:10.5px;gap:7px;letter-spacing:.09em}
+    #main .chapter-caption b::after {width:19px}
+    #main .chapter-cover h2 span {
+      position:absolute;top:calc(100% + 5px);left:0;font-size:14px;opacity:var(--reveal);
+    }
+    #main .chapter-cover h2 i {display:none}
+    #main #projects .chapter-art {
+      right:var(--left);height:calc(var(--chapter-height) - 50px);
+      transform:translateY(calc(-50% + var(--lift-y) - 18px)) scale(calc(.33 + .67 * var(--open)));
+    }
+    html[data-theme] body #main #projects .chapter-cover .project-library-link {
+      transform:translateY(calc(-50% + var(--open) * (var(--travel) - 3px)));
+      font-size:14px;
+    }
+  }
+  @media(max-width:360px) {
+    #main .resume-flow {--title-size:20px;--shrink:.82}
+    #main #projects .chapter-cover .project-library-link [data-sketch] {display:none}
+  }
+  @media(max-height:680px) and (max-width:700px) {
+    #main .resume-flow #projects .packaging-cases {--case-peek:8px}
+  }
+  @media(max-height:480px) {
+    #main .resume-flow {--compact:44px;--chapter-gap:3px;--chapter-height:124px}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    html[data-theme] body #main .resume-flow[data-chapters] .chapter-cover {position:relative;top:0}
+  }
+}
+@media screen and (forced-colors:none) {
+  /* Scope the glass tints to these cards, leaving the opening profile, preview
+     imagery, works catalogue and PDF palette untouched. */
+  #main .resume-flow [data-chapter] :is(.cv-jobs,.cv-education,.cv-skills,.packaging-cases,.coding-grid,.hobby-scenes) {
+    --accent:var(--chapter-label);--stripe:var(--chapter-base);
+    --pane-body:color-mix(in srgb,var(--chapter-light) 48%,transparent);
+    --pane-wash:color-mix(in srgb,var(--chapter-start) 74%,transparent);
+    --pane-foot:color-mix(in srgb,var(--chapter-light) 55%,transparent);
+  }
+  html[data-theme=dark] #main .resume-flow [data-chapter] :is(.cv-jobs,.cv-education,.cv-skills,.packaging-cases,.coding-grid,.hobby-scenes) {
+    --stripe:var(--chapter-edge);
+    --pane-body:color-mix(in srgb,var(--chapter-base) 47%,transparent);
+    --pane-wash:color-mix(in srgb,var(--chapter-deep) 61%,transparent);
+    --pane-foot:color-mix(in srgb,var(--chapter-deep) 76%,transparent);
+  }
+  #main .resume-flow [data-chapter] :is(.cv-skills .cv-card,.hobby-scenes figure),
+  #main .resume-flow :is(#projects .case-card,#tools .coding-card) {border-color:var(--chapter-rim)}
+  @media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+    html[data-theme] #main .resume-flow [data-chapter] :is(.cv-jobs,.cv-education,.cv-skills,.packaging-cases,.coding-grid,.hobby-scenes) {
+      --pane-body:var(--chapter-paper);--pane-wash:transparent;--pane-foot:transparent;
+    }
+  }
+}
+@media screen and (forced-colors:active) {
+  #main .chapter-panel {background:Canvas;outline:1px solid CanvasText}
+  #main .chapter-panel::before {content:none}
 }

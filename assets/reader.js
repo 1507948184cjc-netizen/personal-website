@@ -96,7 +96,7 @@ function home(){
     '<button type="button" data-scroll-resume="projects">代表项目</button><button type="button" data-scroll-resume="tools">工程工具</button>'+
     '<a href="'+link('/works/')+'">全部作品 ↗</a></nav></div>'+
     '<div class="resume-flow">'+resumeCards(true)+workWall()+careerProjects()+
-    '<section class="cv-section resume-tools" id="tools" tabindex="-1">'+codingShowcase()+'</section></div></div>'+
+    '<section class="cv-section resume-tools" data-chapter="tools" id="tools" tabindex="-1">'+codingShowcase(chapterHeading('tools','05','Engineering','个人工程工具'))+'</section></div></div>'+
     '<footer class="resume-end"><div class="wrap">'+
     '<div class="resume-signature"><strong>陈嘉琛</strong><span>结构设计 · AI 辅助工具开发</span><a href="'+link('/about/')+'">'+footerIcon('<path d="M3 4v15a2 2 0 0 0 2 2h14"/><g><rect x="6" y="3" width="15" height="15" rx="2"/><circle cx="11" cy="8" r="1"/><path d="m7 16 4-4 3 2 4-5 3 4"/></g>')+(OFFLINE?'完整履历与兴趣相册':'查看完整履历')+''+portfolioIcons['arrow-up-right']+'</a></div>'+
     '<nav aria-label="页尾操作"><a href="mailto:1507948184@qq.com">'+footerIcon('<rect x="2" y="5" width="20" height="15" rx="3"/><g><path d="m3 7 9 6 9-6"/></g>')+'邮件联系我</a>'+
@@ -140,7 +140,7 @@ function careerProjects(){
     const p=items.find(item=>item.id===id);
     return '<a class="case-card" style="--case-order:'+index+'" href="'+link(pathFor(p))+'"><div class="case-art">'+img(poster||p.image,poster?p.name+'吸塑内衬爆炸视图':id==='dungeon-dice'?'骰闯地牢组合包拆解与装箱对照':'','loading="lazy" decoding="async"')+'</div><div class="case-text"><span class="case-kind">'+cats[p.cat]+projectAward(id)+'</span><h3>'+p.name+'</h3><p>'+summary+'</p><span class="case-open" aria-hidden="true">查看项目'+portfolioIcons['arrow-up-right']+'</span></div></a>';
   });
-  return '<section class="cv-section" id="projects" tabindex="-1"><div class="cv-heading"><h2>代表项目</h2><a class="project-library-link" href="'+link('/works/')+'"><span aria-hidden="true" data-sketch="folder"></span>全部 '+items.length+' 项作品 ↗</a></div><div class="career-links cv-projects packaging-cases">'+cards.join('')+'<a class="case-card bi-home-link" style="--case-order:'+cards.length+'" href="'+link('/works/graphics/longpack-boardgame-icons/')+'"><div class="bi-home-preview" aria-hidden="true">'+['lp-002','lp-013','lp-019','lp-031','lp-043','lp-073'].map(key=>img(key,'',OFFLINE?'loading="eager"':'loading="lazy"')).join('')+'</div><div class="case-text"><span class="case-kind">图标设计</span><h3>180 个桌游图标</h3><p>从骰子、卡牌和棋子，到打样与包装。</p><span class="case-open">浏览图标库'+portfolioIcons['arrow-up-right']+'</span></div></a></div></section>';
+  return '<section class="cv-section" data-chapter="projects" id="projects" tabindex="-1">'+chapterHeading('projects','04','Projects','代表项目','<a class="project-library-link" href="'+link('/works/')+'"><span aria-hidden="true" data-sketch="folder"></span>全部 '+items.length+' 项作品 ↗</a>')+'<div class="career-links cv-projects packaging-cases">'+cards.join('')+'<a class="case-card bi-home-link" style="--case-order:'+cards.length+'" href="'+link('/works/graphics/longpack-boardgame-icons/')+'"><div class="bi-home-preview" aria-hidden="true">'+['lp-002','lp-013','lp-019','lp-031','lp-043','lp-073'].map(key=>img(key,'',OFFLINE?'loading="eager"':'loading="lazy"')).join('')+'</div><div class="case-text"><span class="case-kind">图标设计</span><h3>180 个桌游图标</h3><p>从骰子、卡牌和棋子，到打样与包装。</p><span class="case-open">浏览图标库'+portfolioIcons['arrow-up-right']+'</span></div></a></div></section>';
 }
 function workWall(){
   const rows=[
@@ -187,7 +187,17 @@ function interests(entries){
     '<figcaption><h3>旅行相册</h3><p>从巴黎的晚霞、多瑙河畔的灯火，到四姑娘山的日照金山。</p>'+
     '<button type="button" class="album-open" data-album="travel" aria-haspopup="dialog">查看旅行相册'+portfolioIcons['arrow-up-right']+'</button></figcaption></figure>';
   const card=h=>'<figure id="interest-'+h.key+'" tabindex="-1">'+(h.image?img(h.image,h.alt,'loading="lazy" width="840" height="840"'):'')+'<figcaption><h3>'+h.name+'</h3><p>'+h.description+'</p>'+(OFFLINE?'<button type="button" class="album-open" data-album="'+h.key+'">查看'+h.name+'相册</button>':'')+'</figcaption></figure>';
-  return '<section class="cv-section"><div class="cv-heading"><h2>兴趣爱好</h2></div><div class="hobby-scenes">'+travel+entries.filter(h=>h.key!=='travel').map(card).join('')+'</div></section>';
+  return '<section class="cv-section" data-chapter="hobbies">'+chapterHeading('hobbies','04','Interests','兴趣爱好')+'<div class="hobby-scenes">'+travel+entries.filter(h=>h.key!=='travel').map(card).join('')+'</div></section>';
+}
+// A single heading remains in the accessibility tree in both cover states.
+function chapterHeading(key,number,label,title,action=''){
+  const tools=key==='tools';
+  return '<div class="cv-heading chapter-cover"><div class="chapter-panel">'+
+    '<span class="chapter-caption" aria-hidden="true"><b>'+number+'</b>'+label+'</span>'+
+    '<h2'+(tools?' class="project-subtitle"':'')+'>'+title+
+      (tools?'<span><i> · </i>AI 辅助开发</span>':'')+'</h2>'+
+    img('chapter-'+key,'','class="chapter-art" loading="lazy" decoding="async" fetchpriority="low" width="320" height="220"')+
+    action+'</div></div><div class="chapter-space" aria-hidden="true"></div>';
 }
 function resumeCards(homepage=false){
   const caseLinks=entries=>entries.map(entry=>'<li><a href="'+link(pathFor(entry))+'"><strong>《'+entry.name+'》</strong><span>'+entry.title+'</span>'+portfolioIcons['arrow-up-right']+'</a></li>').join('');
@@ -202,10 +212,10 @@ function resumeCards(homepage=false){
       : description?'<p>'+description+'</p>':'';
     return '<article class="cv-card"><span class="career-node" aria-hidden="true">'+portfolioIcons[icon]+'</span><span class="cv-date">'+date+'</span><h3>'+name+'</h3><strong>'+role+'</strong>'+summary+(hasCourses?studyCourses():'')+'</article>';
   }).join('');
-  return '<section class="cv-section" id="experience" tabindex="-1">'+resumeLead(homepage)+
-    '<div class="cv-heading"><h2>工作与实习经历</h2></div><div class="cv-jobs">'+cards(jobs,'timeline-briefcase-business')+'</div></section>'+
-    '<section class="cv-section"><div class="cv-heading"><h2>教育背景</h2></div><div class="cv-education">'+cards(studies,'timeline-graduation-cap')+'</div></section>'+
-    '<section class="cv-section"><div class="cv-heading"><h2>特长与技能</h2></div><div class="cv-skills"><article class="cv-card packaging-skill"><h3>吸塑内衬设计</h3><p>根据配件轮廓和叠高设计槽位。沿取件方向检查手指空间，核对拔模后的槽底尺寸和合盖余量。</p><ul class="skill-case-links">'+caseLinks(trayCases)+'</ul></article><article class="cv-card packaging-skill"><h3>装箱防护</h3><p>按盒体尺寸和组合关系归并箱规。比较不同摆放方向的余隙，判断哪些位置需要护角支撑，哪些位置需要缓冲填充。</p><ul class="skill-case-links">'+caseLinks(['avatar','all-star','dungeon-dice'].map(id=>items.find(entry=>entry.id===id)))+'</ul></article>'+skills.map(([name,text])=>'<article class="cv-card"><h3>'+name+'</h3><p>'+text+'</p></article>').join('')+'</div></section>'+
+  return '<section class="cv-section" data-chapter="work" id="experience" tabindex="-1">'+resumeLead(homepage)+
+    chapterHeading('work','01','Experience','工作与实习经历')+'<div class="cv-jobs">'+cards(jobs,'timeline-briefcase-business')+'</div></section>'+
+    '<section class="cv-section" data-chapter="education">'+chapterHeading('education','02','Education','教育背景')+'<div class="cv-education">'+cards(studies,'timeline-graduation-cap')+'</div></section>'+
+    '<section class="cv-section" data-chapter="skills">'+chapterHeading('skills','03','Skills','特长与技能')+'<div class="cv-skills"><article class="cv-card packaging-skill"><h3>吸塑内衬设计</h3><p>根据配件轮廓和叠高设计槽位。沿取件方向检查手指空间，核对拔模后的槽底尺寸和合盖余量。</p><ul class="skill-case-links">'+caseLinks(trayCases)+'</ul></article><article class="cv-card packaging-skill"><h3>装箱防护</h3><p>按盒体尺寸和组合关系归并箱规。比较不同摆放方向的余隙，判断哪些位置需要护角支撑，哪些位置需要缓冲填充。</p><ul class="skill-case-links">'+caseLinks(['avatar','all-star','dungeon-dice'].map(id=>items.find(entry=>entry.id===id)))+'</ul></article>'+skills.map(([name,text])=>'<article class="cv-card"><h3>'+name+'</h3><p>'+text+'</p></article>').join('')+'</div></section>'+
     (homepage ? '' : interests(resumeInterests));
 }
 function about(){return '<div class="cv-page about-resume"><div class="resume-flow">'+resumeCards()+'</div></div>';}
@@ -526,7 +536,7 @@ function attachArchive(main) {
   update(false);
 }
 
-function codingShowcase(){
+function codingShowcase(heading='<h2 class="project-subtitle">个人工程工具 · AI 辅助开发</h2>'){
   const cards=featuredToolIds.map((id,index)=>{
     const tool=items.find(item=>item.id===id);
     const [cover,description,summary]=tool.card||[tool.image,tool.caption,tool.work];
@@ -535,7 +545,7 @@ function codingShowcase(){
       '<div class="coding-copy"><h3>'+esc(tool.name)+'</h3><p>'+esc(summary)+'</p>'+
       '<footer><span>查看工具详情'+portfolioIcons['arrow-up-right']+'</span></footer></div></a>';
   });
-  return '<section class="coding-picks"><h2 class="project-subtitle">个人工程工具 · AI 辅助开发</h2><p class="personal-tool-intro">'+personalToolIntro+'</p><div class="coding-grid">'+cards.join('')+'</div></section>';
+  return '<section class="coding-picks">'+heading+'<p class="personal-tool-intro">'+personalToolIntro+'</p><div class="coding-grid">'+cards.join('')+'</div></section>';
 }
 
 function codingStory(entry){
@@ -2776,7 +2786,7 @@ function attachPortfolioMotion(main){
       }
     },{rootMargin:'0px 0px -3% 0px'});
     main.querySelectorAll('.cv-heading,.project-subtitle,.coding-card,.career-links .case-card,.resume-flow .cv-card,.hobby-scenes figure,.selected-spread a,.archive-figure,.record-copy section,.projectlayout,.study-board').forEach(el=>{
-      if(!el.closest('.tool-project'))observer.observe(el);
+      if(!el.closest('.tool-project,.chapter-cover'))observer.observe(el);
     });
   }
   return ()=>{events.abort();observer?.disconnect();cancelAnimationFrame(frame);marker.remove();arrivals.forEach(tween=>tween.revert());arrivals.clear();};
@@ -2798,6 +2808,57 @@ function sizeTimeline(grid,cards){
   const end=heights.at(-1)+pins.at(-1);
   grid.style.setProperty('--timeline-rows',heights.map(h=>h+'px').join(' '));
   cards.forEach((card,i)=>card.style.setProperty('--release-margin',(end-pins[i]-heights[i])+'px'));
+}
+
+// The spacer is a normal-flow ruler. It never changes height as the cover
+// folds, so its bottom and the following stack move by the exact scroll delta.
+function attachChapterCovers(main){
+  const flow=main.querySelector('.resume-flow');
+  if(!flow)return;
+  const nav=main.querySelector('.resume-bar')||document.querySelector('.hdr');
+  const covers=Array.from(flow.querySelectorAll('.chapter-cover'),cover=>({
+    cover,space:cover.nextElementSibling,open:1
+  }));
+  if(!covers.length)return;
+  const events=new AbortController();
+  const options={passive:true,signal:events.signal};
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  let frame=0,pin=0;
+  function draw(){
+    frame=0;
+    const amounts=covers.map(({space})=>{
+      if(reduced.matches)return 1;
+      const {height,bottom}=space.getBoundingClientRect();
+      return Math.max(0,Math.min(1,(bottom-pin)/height));
+    });
+    covers.forEach((entry,i)=>{
+      if(entry.open===amounts[i])return;
+      entry.open=amounts[i];
+      entry.cover.style.setProperty('--open',entry.open.toFixed(4));
+    });
+  }
+  function measure(){
+    const style=nav&&getComputedStyle(nav);
+    const height=style&&['sticky','fixed'].includes(style.position)?nav.getBoundingClientRect().height:0;
+    flow.style.setProperty('--chapter-nav',height+'px');
+    const first=covers[0].cover;
+    pin=parseFloat(getComputedStyle(first).top)+first.getBoundingClientRect().height;
+    draw();
+  }
+  function schedule(){
+    if(!frame&&!reduced.matches)frame=requestAnimationFrame(draw);
+  }
+  flow.setAttribute('data-chapters','');
+  const observer=new ResizeObserver(measure);
+  if(nav)observer.observe(nav);
+  observer.observe(flow);
+  observer.observe(covers[0].cover);
+  reduced.addEventListener('change',measure,options);
+  window.addEventListener('resize',measure,options);
+  window.addEventListener('scroll',schedule,options);
+  window.addEventListener('pageshow',measure,options);
+  measure();
+  return ()=>{events.abort();observer.disconnect();cancelAnimationFrame(frame);};
 }
 
 function attachCardStacks(main){
@@ -3036,6 +3097,11 @@ function attachCardStacks(main){
      };
      const stopTurn=attachCompanion(main.querySelector('.astronaut-shot'));
      dispose=()=>{stopIntroFilm();stopTurn();stopPlanet();stopDeck?.();};
+   }
+   const stopChapters=attachChapterCovers(main);
+   if(stopChapters){
+     const stopContent=dispose;
+     dispose=()=>{stopChapters();stopContent?.();};
    }
    function printResume(){
      const menu=main.querySelector('.cover-menu[open]');
