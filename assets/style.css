@@ -4250,18 +4250,24 @@ html:has(#intro-film[open]) {overflow:hidden}
 }
 /* Both fixed surfaces sample the moving content. The section tint stays
    stronger behind the type and thins towards the middle of the pane. */
-@media screen and (forced-colors:none) and (not (prefers-reduced-transparency:reduce)) and (not (prefers-contrast:more)) {
+@media screen and (forced-colors:none) {
   @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+    /* Engines without a transparency preference may also report blur
+       support without painting it. Keep text legible in that case. */
+    @media (prefers-reduced-transparency:no-preference) and (not (prefers-contrast:more)) {
+      html[data-theme] #main {--rail-opacity:.36;--lens-opacity:.07;--gap-fill:transparent}
+      html[data-theme=dark] #main {--rail-opacity:.46;--lens-opacity:.14}
+    }
     html[data-theme] #main {
-      --rail-base:rgb(243 250 255 / .36);--rail-glow:rgb(255 255 255 / .27);
+      --rail-base:rgb(243 250 255 / var(--rail-opacity,.96));--rail-glow:rgb(255 255 255 / .27);
       --rail-edge:#ffffffed;--rail-floor:#6592b844;--rail-cast:#173b6644;
-      --label-weight:60%;--lens-base:rgb(246 251 255 / .07);
+      --label-weight:60%;--lens-base:rgb(246 251 255 / var(--lens-opacity,.94));
       --rail-active:#084371;--rail-key:rgb(240 249 255 / .22);
     }
     html[data-theme=dark] #main {
-      --rail-base:rgb(6 18 35 / .46);--rail-glow:rgb(192 226 255 / .105);
+      --rail-base:rgb(6 18 35 / var(--rail-opacity,.96));--rail-glow:rgb(192 226 255 / .105);
       --rail-edge:#d8eeff9e;--rail-floor:#020e2585;--rail-cast:#020b2394;
-      --label-weight:72%;--lens-base:rgb(6 18 33 / .14);
+      --label-weight:72%;--lens-base:rgb(6 18 33 / var(--lens-opacity,.94));
       --rail-active:#ffedc6;--rail-key:rgb(5 16 34 / .29);
     }
     html[data-theme] #main .home-resume .resume-bar {
@@ -4289,6 +4295,7 @@ html:has(#intro-film[open]) {overflow:hidden}
       content:"";position:absolute;inset-inline:0;pointer-events:none;
       top:calc(-1 * var(--chapter-gap) - 1px);height:calc(var(--chapter-gap) + 13px);
       opacity:calc(1 - var(--open));
+      background:var(--gap-fill,var(--rail-base));
       -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
       -webkit-mask-image:linear-gradient(black calc(var(--chapter-gap) + 1px),transparent);
       mask-image:linear-gradient(black calc(var(--chapter-gap) + 1px),transparent);
@@ -4318,6 +4325,17 @@ html:has(#intro-film[open]) {overflow:hidden}
         inset 0 0 9px 1px var(--rail-glow);
     }
   }
+}
+@media screen and (prefers-reduced-transparency:reduce),screen and (prefers-contrast:more) {
+  html[data-theme] #main .home-resume .resume-bar {background:var(--theme-paper)}
+  html[data-theme] body #main .resume-flow .chapter-cover[data-folded]::before {
+    background:var(--theme-paper);-webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  #main .chapter-cover[data-folded] .chapter-panel {
+    background:linear-gradient(112deg,var(--chapter-start) 8%,var(--chapter-end));
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  #main .chapter-cover[data-folded] .chapter-panel::after {content:none}
 }
 @media screen and (forced-colors:active) {
   #main .chapter-panel {background:Canvas;outline:1px solid CanvasText}
@@ -4808,7 +4826,7 @@ html:has(#intro-film[open]) {overflow:hidden}
     clip-path:var(--continuous-edge);
   }
 }
-@media screen and (forced-colors:none) and (not (prefers-reduced-transparency:reduce)) and (not (prefers-contrast:more)) {
+@media screen and (forced-colors:none) {
   @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
     #main .chapter-cover[data-folded] .chapter-panel::after {--cr0:inherit;--cr1:inherit;--cr2:inherit;--cr3:inherit;clip-path:var(--continuous-edge);
     }
