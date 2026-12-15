@@ -2329,11 +2329,13 @@ function attachWorkMotion(main){
   },{threshold:.12});
   // A focus event can queue a preview check before the scroll frame moves
   // the accent. Recheck on that change even if intersections arrive late.
-  const activeCards=new MutationObserver(schedule);
+  const activeCards=new MutationObserver(refresh);
   for(const [img,{card}] of previews){
     observer?.observe(img);
     activeCards.observe(card,{attributeFilter:['data-current-stack']});
   }
+  // A jump can finish before the observer has registered its first change.
+  refresh();
   for(const type of ['scroll','resize','focusin','focusout'])window.addEventListener(type,schedule,{passive:true});
   document.addEventListener('visibilitychange',refresh);
   function onPreference(){manual=null;labelToggle();refresh();}
@@ -2652,27 +2654,7 @@ function renderAlbumPhotos({photos,travel,node,remove,thumbnail,restore}){
   return dispose;
 }
 
-function labelPoseControl(button, locked) {
-  const hints = '<span class="mouse-hint">移动转头 · 轻拉脸颊</span><span class="touch-hint">拖动转头 · 轻拉脸颊</span>';
-  button.innerHTML = locked ? portfolioIcons.play+'解除锁定' : portfolioIcons.pause+hints;
-  button.setAttribute('aria-pressed', String(locked));
-  button.setAttribute('aria-label', locked ? '解除视角锁定' : '锁定视角');
-  button.title = locked ? '恢复手动控制' : '移动鼠标转头，按住脸颊轻拖，松手回弹。点击锁定当前视角';
-}
-
-function setupCoverTools(cover, section) {
-  const tools = document.createElement('nav');
-  tools.className = 'cover-tools';
-  tools.setAttribute('aria-label','首页操作');
-  const resume = cover.querySelector('.resume-scroll');
-  const tracking = cover.querySelector('.tracking-toggle');
-  const planet = cover.querySelector('.planet-gate');
-  resume.innerHTML = portfolioIcons['arrow-down']+'查看简历';
-  labelPoseControl(tracking, false);
-  const arrow = planet.querySelector('b');
-  if (arrow) arrow.innerHTML = portfolioIcons['arrow-up-right'];
-  tools.append(resume, tracking, planet);
-  cover.append(tools);
+function setupResumeJumps(section) {
   const labels = {tools:'settings',projects:'folder',experience:'user'};
   for (const item of section.querySelectorAll('.resume-jumps :is(a,button)')) {
     const name = labels[item.dataset.scrollResume] || 'search';
@@ -2801,8 +2783,7 @@ function clipStackCard(card,overlap){
 // same release point. The browser can now pin and release the whole stack
 // without a scroll-frame translate correction on taller cards.
 function sizeStack(grid,cards,variableRows){
-  // Detect visual rows from their inline positions. On wide screens several
-  // skill cards or photo cards can share a row and must travel together.
+  // On wide screens the photos in each row of the interests grid travel together.
   const rows=[];
   let previousLeft=Infinity;
   for(const card of cards){
@@ -2888,8 +2869,9 @@ function attachChapterCovers(main){
 }
 
 function attachCardStacks(main){
-  const grids=main.querySelectorAll('#projects .packaging-cases,#tools .coding-grid,.resume-flow :is(.cv-jobs,.cv-education,.cv-skills,.hobby-scenes)');
+  const grids=main.querySelectorAll('#projects .packaging-cases,#tools .coding-grid,.resume-flow :is(.cv-jobs,.cv-education,.hobby-scenes)');
   if(!grids.length)return ()=>{};
+  main.setAttribute('data-stacks','');
   const events=new AbortController();
   const options={passive:true,signal:events.signal};
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -2901,7 +2883,7 @@ function attachCardStacks(main){
   function rewindTo(top){
     stopRewind();
     const start=window.scrollY,distance=top-start;
-    if(reduce.matches){
+    if(reduce.matches||typeof ResumeSketch==='undefined'){
       window.scrollTo({top,behavior:'instant'});
       return;
     }
@@ -2917,7 +2899,7 @@ function attachCardStacks(main){
 
   const stacks=Array.from(grids,grid=>{
     const cards=Array.from(grid.children);
-    const variableRows=grid.matches('.cv-jobs,.cv-education,.cv-skills,.hobby-scenes');
+    const variableRows=grid.matches('.cv-jobs,.cv-education,.hobby-scenes');
     const rim=variableRows?'data-covered-node':'data-stack-rim';
     let activeCard,rows;
     function measure(){rows=sizeStack(grid,cards,variableRows);}
@@ -3005,7 +2987,10 @@ function attachCardStacks(main){
     fitFooter();
     schedule();
   }
-  const observer=new ResizeObserver(resizeStacks);
+  let resizeFrame=0;
+  const observer=new ResizeObserver(()=>{
+    if(!resizeFrame)resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;resizeStacks();});
+  });
   if(lastTool)observer.observe(lastTool);
   const bar=main.querySelector('.resume-bar');
   if(bar)observer.observe(bar,{box:'border-box'});
@@ -3021,6 +3006,8 @@ function attachCardStacks(main){
   window.addEventListener('resize',resizeStacks,options);
   return ()=>{
     footerMotion.disconnect();
+    main.removeAttribute('data-stacks');
+    cancelAnimationFrame(resizeFrame);
     stopRewind();
     cancelAnimationFrame(frame);
     events.abort();
@@ -3080,11 +3067,8 @@ function attachCardStacks(main){
    }
    attachDesignViews(main);
    const v=main.querySelector('.viewer');if(v)dispose=attachViewer(v,v.dataset.model);
-   const drawer=main.querySelector('.cover-menu');
-   if(drawer)drawer.ontoggle=()=>drawer.querySelector('summary').setAttribute('aria-label',drawer.open?'关闭简历导航菜单':'打开简历导航菜单');
    const cover=main.querySelector('.editorial-cover');if(cover){
-     // Keep the PDF and menu consecutive in the tab order.
-     if(drawer)cover.querySelector('.sky-header')?.after(drawer);
+     const stopIntroFilm=prepareCover(cover);
      const section=main.querySelector('.home-resume');
      // The opaque cover fills the first viewport. Let the footer cache the
      // shared horizon at low priority before painting the fixed reading sky.
@@ -3114,16 +3098,7 @@ function attachCardStacks(main){
      const deck=section.querySelector('.resume-deck');
      const stopDeck=deck?attachResumeDeck(deck):null;
      const stopPlanet=attachPlanet(main.querySelector('.editorial-cover'));
-     const tracking=main.querySelector('.tracking-toggle');
-     setupCoverTools(cover,section);
-     const stopIntroFilm=attachIntroFilm(cover);
-     tracking.hidden=false;
-     tracking.onclick=()=>{
-       const paused=cover.dataset.trackingPaused!=='true';
-       cover.dataset.trackingPaused=String(paused);
-       labelPoseControl(tracking, paused);
-       cover.dispatchEvent(new Event('trackingchange'));
-     };
+     setupResumeJumps(section);
      const stopTurn=attachCompanion(main.querySelector('.astronaut-shot'));
      dispose=()=>{stopIntroFilm();stopTurn();stopPlanet();stopDeck?.();};
    }
@@ -3134,6 +3109,19 @@ function attachCardStacks(main){
      const stopContent=dispose;
      dispose=()=>{stopChapters();stopContent?.();};
    }
+   // Positioning and clipping should work even if the icon bundle is slow.
+   const beforeStacks=dispose;
+   let stopStacks,stopPreviews;
+   function startStacks(){
+     stopStacks=attachCardStacks(main);
+     stopPreviews=attachWorkMotion(main);
+   }
+   if(root.hasAttribute('data-cover-first'))document.addEventListener('resume-flow-ready',startStacks,{once:true});
+   else startStacks();
+   dispose=()=>{
+     document.removeEventListener('resume-flow-ready',startStacks);
+     stopPreviews?.();stopStacks?.();beforeStacks?.();
+   };
    function printResume(){
      const menu=main.querySelector('.cover-menu[open]');
      closeCoverMenu(true);
@@ -3153,8 +3141,8 @@ function attachCardStacks(main){
      const stopAppearance=mountAppearanceControls(route==='/'?main.querySelector('.resume-bar'):header.querySelector('.top'));
      const stopIcons=ResumeSketch.mount(document.body,printResume),stopFoil=attachFoil(main);
      const stopIconPreview=attachIconPreview(main),stopTrips=attachTravelPreview(main);
-     const stopStacks=attachCardStacks(main),stopPage=dispose,stopMotion=attachPortfolioMotion(main),stopPreviews=attachWorkMotion(main);
-     dispose=()=>{categoryObserver?.disconnect();stopIconPreview();stopTrips?.();stopIcons();stopFoil();stopAppearance?.();stopStacks();stopPreviews();stopMotion();stopPage?.();};
+     const stopPage=dispose,stopMotion=attachPortfolioMotion(main);
+     dispose=()=>{categoryObserver?.disconnect();stopIconPreview();stopTrips?.();stopIcons();stopFoil();stopAppearance?.();stopMotion();stopPage?.();};
    }
    if(cover && !OFFLINE){
      for(const button of document.querySelectorAll('button[data-print]'))button.onclick=printResume;
@@ -3191,26 +3179,34 @@ function attachCardStacks(main){
      if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
    });
    const root=document.documentElement;
-   if(!OFFLINE && !document.querySelector('link[rel="stylesheet"]')?.sheet)return;
-   // Late scripts must not push someone already reading back up to the cover.
-   const reading=root.hasAttribute('data-reading') && !root.hasAttribute('data-starting');
-   const resume=reading && main.querySelector('.home-resume');
-   const resumeTop=resume && resume.getBoundingClientRect().top;
-   root.removeAttribute('data-plain');
-   root.removeAttribute('data-reading');
-   if(OFFLINE)attachHobbyAlbums();else attachTravelGallery();
-   if(OFFLINE && document.readyState==='loading'){
-     // Deep links require the full asset table. The home cover can run now.
-     if(routeNow()==='/'){
-       mount(true);
-       document.dispatchEvent(new Event('resume-cover-mounted'));
-     }
-     document.addEventListener('DOMContentLoaded',()=>{
-       if(!route)mount(true);
-       else if(routeNow()!==route)mount(false);
-     },{once:true,capture:true});
-   }else mount(true);
-   if(resume)window.scrollBy({top:resume.getBoundingClientRect().top-resumeTop,behavior:'instant'});
+   // WebKit can execute a deferred script before a body stylesheet has loaded.
+   // Wait for that sheet, keeping the readable HTML fallback if it fails.
+   const sheet=document.querySelector('link[rel="stylesheet"]');
+   if(!OFFLINE&&(!sheet?.sheet||sheet.media==='print'))sheet?.addEventListener('load',start,{once:true});
+   else start();
+   function start(){
+     // Late scripts must not push someone already reading back up to the cover.
+     const reading=root.hasAttribute('data-reading') && !root.hasAttribute('data-starting');
+     const resume=reading && main.querySelector('.home-resume');
+     const resumeTop=resume && resume.getBoundingClientRect().top;
+     root.removeAttribute('data-plain');
+     root.removeAttribute('data-fast-cover');
+     root.removeAttribute('data-reading');
+     if(OFFLINE)attachHobbyAlbums();else attachTravelGallery();
+     if(OFFLINE && document.readyState==='loading'){
+       // Deep links require the full asset table. The home cover can run now.
+       if(routeNow()==='/'){
+         mount(true);
+         document.dispatchEvent(new Event('resume-cover-mounted'));
+       }
+       document.addEventListener('DOMContentLoaded',()=>{
+         if(!route)mount(true);
+         else if(routeNow()!==route)mount(false);
+       },{once:true,capture:true});
+     }else mount(true);
+     if(resume)window.scrollBy({top:resume.getBoundingClientRect().top-resumeTop,behavior:'instant'});
+     if(!OFFLINE && route!=='/')document.dispatchEvent(new Event('resume-page-mounted'));
+   }
 })();
 
 
