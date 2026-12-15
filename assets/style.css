@@ -1596,7 +1596,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 }
 .editorial-cover.crew-view .sunset-bounce {display:none}
 @media print {.editorial-cover .sunset-bounce {display:none}}
-.editorial-cover[data-rig-ready="true"][data-plate-video-ready="true"] .resume-film {visibility:visible}
+.editorial-cover[data-rig-ready="true"][data-plate-video-ready="true"]:not([data-still-ready="true"]) .resume-film {visibility:visible}
 .editorial-cover :is(.rig-plate,.resume-film-poster) img {display:block;width:100%;height:100%}
 .editorial-cover :is(.resume-pose,.resume-film,.rig-plate img,.resume-film-poster img) {object-fit:cover;object-position:center}
 @media (min-aspect-ratio:16/9), (orientation:portrait) {
@@ -1616,10 +1616,16 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   .editorial-cover :is(.rig-plate,.resume-film,.resume-pose,.resume-film-poster) {display:none}
 }
 
-.editorial-cover .resume-cheek {
+.editorial-cover :is(.resume-cheek,.resume-expression) {
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;
 }
-@media print { .editorial-cover .resume-cheek {display:none} }
+.editorial-cover .resume-expression {object-position:center;filter:saturate(1.27) contrast(1.035)}
+@media (min-aspect-ratio:16/9), (orientation:portrait) {
+  .editorial-cover .resume-expression {object-position:center 20%}
+}
+.editorial-cover:not([data-rig-ready="true"]) :is(.resume-cheek,.resume-expression),
+.editorial-cover.crew-view :is(.resume-cheek,.resume-expression) {display:none}
+@media print { .editorial-cover :is(.resume-cheek,.resume-expression) {display:none} }
 
 @keyframes planet-entry-float {0%,100%{translate:0 0}50%{translate:0 -5px}}
 

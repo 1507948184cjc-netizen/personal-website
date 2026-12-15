@@ -2769,7 +2769,7 @@ async function createPortraitGaze(loadImage, config, onReady) {
 
 // Each tile is a preregistered view of the same portrait. The suit stays on the
 // independent, paused background video. All image coordinates are isotropic.
-async function createIdentityPortrait(canvas, onViewsReady, cheeks) {
+async function createIdentityPortrait(canvas, onViewsReady, cheeks, expressions) {
   const grid = HERO_IDENTITY;
   const context = canvas.getContext('2d', {alpha:true});
   const [left, top, width, height] = grid.sourceRect;
@@ -2784,6 +2784,9 @@ async function createIdentityPortrait(canvas, onViewsReady, cheeks) {
     await image.decode();
     return image;
   };
+  let active = true, layoutKind;
+  // A missing expression sheet must not disable head tracking.
+  const expressionSheet=expressions?sourceImage('hero-expressions').catch(()=>null):null;
   const [original, drawEyes, neck] = await Promise.all([
     sourceImage('hero-reference-head'),
     typeof HERO_EYES==='undefined' ? null : createPortraitGaze(sourceImage,HERO_EYES,onViewsReady),
@@ -2792,7 +2795,10 @@ async function createIdentityPortrait(canvas, onViewsReady, cheeks) {
   const reference = HERO_REFERENCE;
   const [rx, ry] = reference.crop_xyxy;
   const cache = new Map();
-  let active = true, layoutKind;
+  if(expressionSheet){
+    const image=await expressionSheet;
+    if(image)expressions.setSheet(image);
+  }
 
   function sheet(row, chunk) {
     const key = grid.sheetKeys[row][chunk];
@@ -2925,6 +2931,7 @@ async function createIdentityPortrait(canvas, onViewsReady, cheeks) {
     if (neck) neck.drawFront(context,throat,offset);
     drawEyes?.(context,r,c,left+offset[0],top+offset[1],gazeX,gazeY);
     cheeks?.apply(context,r,c,left+offset[0],top+offset[1]);
+    expressions?.align(context,r,c,left+offset[0],top+offset[1]);
     return true;
   }
   // Present the opening portrait first, then decode only its immediate turning range.
@@ -3008,8 +3015,12 @@ function createCheekPull(canvas) {
     }
     animation=requestAnimationFrame(frame);
   }
-  function release(id) {
+  function release(id,tapped=false) {
     if (!grab || grab.id!==id) return false;
+    // A tap gives a small local blush. Only dragging displaces the skin.
+    if(tapped&&!grab.pulled){
+      dx=dy=0;warmth=.78;repaint();
+    }
     grab=null;
     rebound();
     return true;
@@ -3073,6 +3084,263 @@ function createCheekPull(canvas) {
   return {begin,move,release,cancel,nudge,apply,dispose(){cancel();overlay?.remove();},get pulled(){return !!grab?.pulled;}};
 }
 
+// The eye and mouth gestures follow the elastic-head example by huangbai-AI.
+// Each sprite contains only the local expression of this portrait. The original
+// pose, gaze, neck and suit remain in their own layers throughout the gesture.
+function createPortraitExpressions(canvas, link, blocked) {
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const hoverPose={left:'winkL',right:'winkR',mouth:'kiss'};
+  const parts=new Map();
+  let sheet,layer,ink,pose,point,press;
+  let zone,hover,held,blink,awake=false;
+  let dwellTimer,holdTimer,blinkTimer,frame;
+  let active='rest',previous='rest',started=0,duration=0;
+  let pullX=0,pullY=0,recoil;
+  const hint=link.closest('.editorial-cover').querySelector('.tracking-toggle .mouse-hint');
+  const defaultHint=hint?.textContent;
+  function guide(target) {
+    if(!hint)return;
+    hint.textContent=target==='mouth'?'悬停嘟嘴 · 轻点吐舌':target?'悬停眨眼 · 轻点眯眼':defaultHint;
+  }
+  const setSheet=image=>{sheet=image;};
+
+  // Source cells are 176 x 152. Keep the individual lid mattes below the
+  // brows. Surprise and the wince have their own brow and lip detail.
+  function part(index) {
+    if(parts.has(index))return parts.get(index);
+    const tile=document.createElement('canvas');
+    tile.width=176;tile.height=152;
+    const ctx=tile.getContext('2d');
+    ctx.drawImage(sheet,index%2*176,Math.floor(index/2)*152,176,152,0,0,176,152);
+    const [cy,rx,ry]=index<4 ? [94,55,29] : index<8 ? [74,71,64]
+      : index===9 ? [63,85,54] : [49,85,42];
+    ctx.globalCompositeOperation='destination-in';
+    ctx.translate(88,cy);ctx.scale(rx,ry);
+    const soft=ctx.createRadialGradient(0,0,.65,0,0,1);
+    soft.addColorStop(0,'#000');soft.addColorStop(1,'#0000');
+    ctx.fillStyle=soft;ctx.fillRect(-3,-4,6,8);
+    parts.set(index,tile);
+    return tile;
+  }
+  function render(name,opacity,x,y) {
+    if(name==='rest'||opacity<=0)return;
+    const {eyes,mouth,turn,tilt}=pose;
+    const brow=name==='ouch'||name==='shock'||name==='scared';
+    const target=press?.target||recoil?.target;
+    function draw(index,center,sx,sy,offset) {
+      const local=target===(index<8?(index%2?'right':'left'):'mouth');
+      ink.drawImage(part(index),center.x+(local?x:0)-88*sx,
+        center.y+(local?y:0)+offset-(index<8?94:48)*sy,176*sx,152*sy);
+    }
+    ink.globalAlpha=opacity;
+    if(brow||name==='winkL'||name==='winkR'||name==='half'||name==='closed') {
+      const first=name==='half'?2:name==='ouch'?4:brow?6:0;
+      for(let i=0;i<2;i++) {
+        if(name===(i?'winkL':'winkR'))continue;
+        const far=Math.max(0,i?turn:-turn);
+        const width=1-(i ? .34 : .25)*far*far;
+        draw(first+i,eyes[i],.64*width,.64,brow?0:2);
+      }
+    }
+    if(brow||name==='kiss'||name==='tongue') {
+      const index=name==='kiss'?8:name==='tongue'?9:name==='shock'?11:10;
+      // A pucker projects further forward than a relaxed or open smile.
+      const center={x:mouth.x+(name==='kiss'?1:-3.3)*turn,y:mouth.y};
+      draw(index,center,.66*(1-.095*turn*turn),.64*(1-.045*tilt),name==='kiss'?3:1);
+    }
+  }
+  function paint(now) {
+    if(!pose||!sheet)return;
+    const progress=duration?Math.min(1,Math.max(0,(now-started)/duration)):1;
+    if(progress===1)previous='rest';
+    if(recoil) {
+      const seconds=Math.max(0,now-recoil.start)/1000;
+      if(seconds>.5) {pullX=pullY=0;recoil=null;}
+      else {
+        const spring=Math.exp(-11*seconds)*(Math.cos(16*seconds)+.69*Math.sin(16*seconds));
+        pullX=recoil.x*spring;pullY=recoil.y*spring;
+      }
+    }
+    if(previous==='rest'&&active==='rest') {
+      if(layer)layer.hidden=true;
+      return;
+    }
+    if(!layer) {
+      layer=document.createElement('canvas');
+      layer.className='resume-expression';
+      layer.setAttribute('aria-hidden','true');
+      canvas.after(layer);
+      ink=layer.getContext('2d');
+    }
+    if(layer.width!==canvas.width||layer.height!==canvas.height) {
+      layer.width=canvas.width;layer.height=canvas.height;
+    }
+    layer.hidden=false;
+    ink.resetTransform();
+    ink.clearRect(0,0,layer.width,layer.height);
+    ink.setTransform(pose.matrix);
+    ink.imageSmoothingQuality='high';
+    render(previous,1-progress,pullX,pullY);
+    render(active,progress,pullX,pullY);
+    // On a profile view an outer brow can touch the silhouette. Mask the
+    // expression with the actual pose so the skin cannot spill onto the sky.
+    if(Math.abs(pose.turn)>.45) {
+      ink.resetTransform();
+      ink.globalAlpha=1;
+      ink.globalCompositeOperation='destination-in';
+      const p=pose.matrix.transformPoint(pose.eyes[0]),s=pose.matrix.a;
+      const bounds=[Math.floor(p.x-64*s),Math.floor(p.y-64*s),Math.ceil(208*s),Math.ceil(200*s)];
+      ink.drawImage(canvas,...bounds,...bounds);
+      ink.globalCompositeOperation='source-over';
+    }
+    if((progress<1||recoil)&&!frame)frame=requestAnimationFrame(()=>{frame=0;paint(performance.now());});
+  }
+  function choose(ms=70) {
+    const next=press?.name||held||hover||blink||'rest';
+    if(next===active)return;
+    const now=performance.now();
+    previous=now-started>=duration/2?active:previous;
+    active=next;started=now;duration=reduced.matches?0:ms;
+    canvas.dataset.expression=active;
+    paint(now);
+  }
+  function contact(e) {
+    const rect=canvas.getBoundingClientRect();
+    const zoom=Math.max(rect.width/canvas.width,rect.height/canvas.height);
+    const align=parseFloat(getComputedStyle(canvas).objectPosition.split(' ')[1])/100;
+    const x=(e.clientX-rect.left-(rect.width-canvas.width*zoom)/2)/zoom;
+    const y=(e.clientY-rect.top-(rect.height-canvas.height*zoom)*align)/zoom;
+    const p=pose.matrix.inverse().transformPoint({x,y});
+    return {x:p.x,y:p.y,scale:zoom*pose.matrix.a};
+  }
+  function hit(p,touch=false) {
+    if(!p)return null;
+    const near=(c,w,h)=>((p.x-c.x)/w)**2+((p.y-c.y)/h)**2<=1;
+    if(near(pose.mouth,42,touch?23:18))return 'mouth';
+    for(let i=0;i<2;i++)if(near(pose.eyes[i],31,touch?21:15))return i?'right':'left';
+    return null;
+  }
+  function aim(next) {
+    if(zone===next)return;
+    clearTimeout(dwellTimer);
+    if(hover)guide(null);
+    zone=next;hover=null;
+    if(zone)dwellTimer=setTimeout(()=>{
+      if(blocked()||press||!zone)return;
+      hover=hoverPose[zone];guide(zone);choose();
+    },80);
+    choose();
+  }
+  function align(ctx,row,col,x,y) {
+    const o=HERO_EYES.origins[row][col];
+    const turn=2*col/(HERO_IDENTITY.columns-1)-1;
+    const tilt=2*row/(HERO_IDENTITY.rows-1)-1;
+    const centers=[0,2].map(i=>({x:x+o[i]+HERO_EYES.patchWidth/2,y:y+o[i+1]+HERO_EYES.patchHeight/2}));
+    // Fit of the measured lip centres across the 49 x 13 photographed poses.
+    // The mouth travels farther than the eyes in yaw, especially looking up.
+    const mouth={
+      x:(centers[0].x+centers[1].x)/2-2+.65*tilt+turn*(11.7+5.4*tilt),
+      y:(centers[0].y+centers[1].y)/2+68.5+.6*turn-4.3*tilt-1.45*tilt*tilt
+    };
+    centers[0].x-=1.5*(1-Math.max(0,-turn));
+    centers[1].x+=2*(1-Math.max(0,turn));
+    pose={matrix:ctx.getTransform(),turn,tilt,eyes:centers,mouth};
+    if(point&&!press)aim(hit(point));
+    if(active!=='rest'||previous!=='rest')paint(performance.now());
+  }
+
+  // Blink only while a desktop pointer is active in the hero. No animation
+  // clock or automatic pose changes on first load, on touch or after leaving.
+  function planBlink(delay) {
+    clearTimeout(blinkTimer);
+    if(!awake||reduced.matches)return;
+    let step=0;
+    function advance() {
+      if(blocked()){reset();return;}
+      if(press||held||hover||reduced.matches)step=3;
+      blink=['half','closed','half',null][step++];
+      choose(20);
+      if(blink)blinkTimer=setTimeout(advance,62);
+      else planBlink(2200+Math.random()*3400);
+    }
+    blinkTimer=setTimeout(advance,delay);
+  }
+  function observe(e) {
+    if(!pose||!sheet||press||e.pointerType==='touch')return;
+    if(!awake){awake=true;planBlink(1600);}
+    point=link.contains(e.target)?contact(e):null;
+    aim(hit(point));
+  }
+  function hold(name) {
+    clearTimeout(holdTimer);
+    held=name;blink=null;choose();
+    holdTimer=setTimeout(()=>{held=null;choose();},1100);
+  }
+  function begin(e) {
+    if(!sheet||!pose||press||e.button!==0||!e.isPrimary)return false;
+    const p=contact(e),target=hit(p,e.pointerType==='touch');
+    if(!target)return false;
+    clearTimeout(holdTimer);held=blink=null;
+    recoil=null;pullX=pullY=0;
+    press={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),scale:p.scale,
+      target,name:'shock',distance:0};
+    choose();
+    return true;
+  }
+  function move(e) {
+    if(!press||press.id!==e.pointerId)return false;
+    const x=(e.clientX-press.x)/press.scale,y=(e.clientY-press.y)/press.scale;
+    const distance=Math.hypot(x,y);
+    press.distance=Math.max(press.distance,distance);
+    press.name=distance>76?'scared':distance>38?'ouch':'shock';
+    // Only an intentional pull moves the small expression, never the skull.
+    if(!reduced.matches&&distance) {
+      const offset=2.5*Math.tanh(distance/32)/distance;
+      pullX=x*offset;pullY=y*offset;
+    } else pullX=pullY=0;
+    choose();paint(performance.now());
+    return true;
+  }
+  function release(e) {
+    if(!move(e))return false;
+    const {target,t,distance}=press,now=performance.now();
+    press=null;
+    if(pullX||pullY)recoil={x:pullX,y:pullY,target,start:now};
+    if(e.pointerType!=='touch')observe(e);
+    if(distance<11.5&&now-t<380)hold(target==='mouth'?'tongue':'ouch');
+    else {choose();paint(now);}
+    return true;
+  }
+  function reset(fade=false) {
+    clearTimeout(blinkTimer);clearTimeout(holdTimer);clearTimeout(dwellTimer);
+    cancelAnimationFrame(frame);frame=0;
+    awake=false;
+    if(hover)guide(null);
+    point=hover=press=zone=blink=held=recoil=null;
+    if(fade&&active!=='rest'&&!document.hidden) {
+      pullX=pullY=0;choose();
+      return;
+    }
+    pullX=pullY=duration=0;
+    previous=active='rest';
+    canvas.dataset.expression='rest';
+    if(layer)layer.hidden=true;
+  }
+  function cancel(id) {
+    if(!press||press.id!==id)return false;
+    reset();return true;
+  }
+  function key(e) {
+    if(!sheet||!pose||press||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return false;
+    const name={'1':'winkL','2':'winkR','3':'kiss','4':'tongue'}[e.key];
+    if(!name)return false;
+    if(!e.repeat)hold(name);
+    return true;
+  }
+  return {setSheet,align,observe,begin,move,release,cancel,key,reset,
+    dispose(){reset();layer?.remove();parts.clear();sheet=pose=null;}};
+}
+
 function attachCompanion(link) {
   const cover = link.closest('.editorial-cover');
   const video = cover.querySelector('.resume-film');
@@ -3102,6 +3370,15 @@ function attachCompanion(link) {
   let scrollCheck = 0, suppressClick = false;
 
   const cheeks=createCheekPull(canvas);
+  const expressions=createPortraitExpressions(canvas,link,inputBlocked);
+  const still=cover.querySelector('.rig-plate img');
+  // Keep a complete sky and suit under every transparent face layer. A decoder
+  // repaint during a gesture can otherwise replace the sky with a black tile.
+  function syncStill(){
+    cover.dataset.stillReady=String(!!still?.complete&&still.naturalWidth>0);
+  }
+  still?.addEventListener('load',syncStill,events);
+  still?.addEventListener('error',syncStill,events);
   function setReadout() {
     canvas.dataset.yawFrame = String(Math.round(paintedYaw));
     canvas.dataset.yaw = String(paintedYaw);
@@ -3111,7 +3388,7 @@ function attachCompanion(link) {
   }
   function updatePlate() {
     if (decoded === null || seekingTo !== null || video.seeking || video.readyState < 2) return;
-    const selected = Math.round(paintedYaw);
+    const selected = cover.dataset.stillReady==='true'?centerFrame:Math.round(paintedYaw);
     if (selected === decoded) {
       cover.dataset.plateVideoReady = 'true';
       return;
@@ -3139,6 +3416,7 @@ function attachCompanion(link) {
   }, events);
 
   function releaseRig() {
+    expressions.reset();cheeks.cancel();
     ++rigVersion;
     const previous = rig;
     rig = null;
@@ -3190,7 +3468,7 @@ function attachCompanion(link) {
   async function loadRig() {
     const version = ++rigVersion;
     try {
-      const model = await createIdentityPortrait(canvas,schedule,cheeks);
+      const model = await createIdentityPortrait(canvas,schedule,cheeks,expressions);
       if (version !== rigVersion || listeners.signal.aborted) { model.dispose(); return; }
       rig = model;
       rig.setLayout(kind);
@@ -3203,7 +3481,7 @@ function attachCompanion(link) {
     }
   }
   function setLayout() {
-    cheeks.cancel();
+    cheeks.cancel();expressions.reset();syncStill();
     kind = portrait.matches ? 'tall' : 'wide';
     decoded = seekingTo = null;
     cover.dataset.plateVideoReady = 'false';
@@ -3303,6 +3581,7 @@ function attachCompanion(link) {
     frameRequest = 0;
   }
   function leaveHero() {
+    expressions.reset(!document.hidden);
     if (pointer && cheeks.release(pointer.id)) suppressClick=true;
     pointer = null;
     if (locked() || returning) return;
@@ -3326,11 +3605,13 @@ function attachCompanion(link) {
   }
   function pointerMove(event) {
     if (!event.isPrimary) return;
-    if (inputBlocked()) { pointer = null; return; }
+    if (inputBlocked()) { pointer = null; expressions.reset();return; }
+    if (expressions.move(event))return;
     if (cheeks.move(event)) {
       if (cheeks.pulled) suppressClick=true;
       return;
     }
+    expressions.observe(event);
     if (event.pointerType === 'touch' && !inHero(event.clientX,event.clientY)) { leaveHero(); return; }
     if (!pointer || pointer.id !== event.pointerId) {
       if (event.pointerType !== 'touch') startPointer(event);
@@ -3382,18 +3663,20 @@ function attachCompanion(link) {
     leaveHero();
   },events);
   function cancelGrab(event) {
-    if (cheeks.release(event.pointerId)) suppressClick=true;
+    if (expressions.cancel(event.pointerId)||cheeks.release(event.pointerId)) suppressClick=true;
     if (pointer?.id===event.pointerId) pointer=null;
   }
   cover.addEventListener('pointercancel',cancelGrab,events);
   cover.addEventListener('lostpointercapture',event=>{
-    if (cheeks.release(event.pointerId)) {suppressClick=true;pointer=null;}
+    if (expressions.cancel(event.pointerId)||cheeks.release(event.pointerId)) {suppressClick=true;pointer=null;}
   },events);
   link.addEventListener('dragstart',event=>event.preventDefault(),events);
   cover.addEventListener('pointerdown',event=>{
     suppressClick=false;
     rememberPoint(event);
-    if (rig && link.contains(event.target) && !inputBlocked() && cheeks.begin(event)) {
+    if (rig && link.contains(event.target) && !inputBlocked() && (expressions.begin(event)||cheeks.begin(event))) {
+      // Even a motionless tap is a face gesture, not the résumé link below it.
+      suppressClick=true;
       holdVisible();
       startPointer(event);
       link.setPointerCapture(event.pointerId);
@@ -3404,7 +3687,8 @@ function attachCompanion(link) {
     if (event.isPrimary && link.contains(event.target) && !inputBlocked()) startPointer(event);
   },events);
   cover.addEventListener('pointerup',event=>{
-    if (cheeks.release(event.pointerId)) {
+    if (expressions.release(event)||cheeks.release(event.pointerId,true)) {
+      suppressClick=true;
       if (inHero(event.clientX,event.clientY)) startPointer(event);
       else leaveHero();
     }
@@ -3415,6 +3699,7 @@ function attachCompanion(link) {
     suppressClick=false;event.preventDefault();event.stopPropagation();
   },{capture:true,...events});
   link.addEventListener('keydown',event=>{
+    if(!inputBlocked()&&expressions.key(event)){event.preventDefault();return;}
     if (event.code==='Space' && !inputBlocked()) {
       event.preventDefault();
       if (!event.repeat) cheeks.nudge();
@@ -3436,10 +3721,10 @@ function attachCompanion(link) {
   },events);
   cover.addEventListener('trackingchange',()=>{
     pointer=null;
-    if (locked()) {cheeks.cancel();holdVisible();if(needsPaint)schedule();}
+    if (locked()) {expressions.reset();cheeks.cancel();holdVisible();if(needsPaint)schedule();}
     else scrollBounds();
   },events);
-  cover.querySelector('.cover-menu').addEventListener('toggle',()=>{pointer=null;},events);
+  cover.querySelector('.cover-menu').addEventListener('toggle',()=>{pointer=null;expressions.reset();cheeks.cancel();},events);
   window.addEventListener('blur',()=>{lastPoint=null;leaveHero();},events);
   document.addEventListener('visibilitychange',()=>{
     if (document.hidden) {
@@ -3453,7 +3738,7 @@ function attachCompanion(link) {
   cover.dataset.rigReady='false';
   setLayout(); loadRig();
   return ()=>{
-    cheeks.dispose();
+    expressions.dispose();cheeks.dispose();
     listeners.abort();
     cancelAnimationFrame(frameRequest);
     cancelAnimationFrame(scrollCheck);
