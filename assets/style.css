@@ -2960,20 +2960,21 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   .tool-project-sequence [data-prepack-toggle] {margin-top:12px;min-height:44px}
 }
 
-/* The cover keeps its own opaque artwork. All reading routes share one
-   stationary, non-interactive layer and use the original cover posters. */
+/* Decorative sky shared by reading routes, underneath the existing hero. */
 .reader-sky {display:none}
 @media screen {
   html[data-theme] body {
     isolation:isolate;
     /* Derived from the timeline blue #427cb6. Keep the sky subdued behind text. */
-    --frost-base:#b0d2f4;
-    --frost-strength:.16;
-    --frost-blur:clamp(10px,1.2vw,18px);
-    --liquid-glint:#ffffffbe;
-    --liquid-glow:#ebf9ff87;
-    --liquid-shade:#3278b72e;
-    --frost-veil:linear-gradient(128deg,#f0faff88,#cde4ff30 48%,#93c6ed4d);
+    --frost-base:#b2d4f6;
+    --frost-strength:.19;
+    --liquid-glint:#ffffff77;
+    --liquid-glow:#eefaff4a;
+    --liquid-shade:#4372ac18;
+    --space-glow:radial-gradient(ellipse at 86% 26%,#7aaee784,transparent 50%),
+      linear-gradient(156deg,#a2c1ed,#bfdff8 47%,#edf5ff 68%,#bdd8f3);
+    --space-stars:.99;
+    --space-planet:.59;
     --frost-panel:linear-gradient(115deg,rgba(255,255,255,.82),rgba(248,252,255,.62));
     --frost-rim:rgba(255,255,255,.88);
     --frost-shadow:0 9px 30px -16px rgba(28,65,107,.24);
@@ -2984,12 +2985,15 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     --frost-edge:inset 0 1px 0 var(--frost-rim),inset 0 0 0 1px rgba(255,255,255,.08);
   }
   html[data-theme="dark"] body {
-    --frost-base:#0b192c;
-    --frost-strength:.12;
-    --liquid-glint:#a1d9ff66;
-    --liquid-glow:#589de735;
-    --liquid-shade:#02091e88;
-    --frost-veil:linear-gradient(124deg,#081221ba,#0a183147 48%,#071022ae);
+    --frost-base:#08182d;
+    --frost-strength:.34;
+    --liquid-glint:#9ad4ff36;
+    --liquid-glow:#5595de1f;
+    --liquid-shade:#02091e42;
+    --space-glow:radial-gradient(ellipse at 80% 39%,#14396688,transparent 62%),
+      linear-gradient(158deg,#040916,#0c2342 56%,#18395a 80%);
+    --space-stars:.66;
+    --space-planet:.87;
     --frost-panel:linear-gradient(115deg,rgba(34,48,68,.83),rgba(24,37,55,.68));
     --frost-rim:rgba(227,243,255,.12);
     --frost-shadow:0 12px 32px -16px rgba(2,7,18,.64);
@@ -3001,25 +3005,39 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   }
   .reader-sky {
     display:block;position:fixed;inset:0;overflow:hidden;z-index:-1;
-    background:var(--frost-base);pointer-events:none;user-select:none;
+    background:var(--space-glow) var(--frost-base);pointer-events:none;user-select:none;
   }
-  .reader-sky img {
-    position:absolute;inset:-24px;
-    height:calc(100% + 48px);width:calc(100% + 48px);max-width:none;
-    object-fit:cover;object-position:50% 52%;opacity:var(--frost-strength);
-    filter:blur(var(--frost-blur)) saturate(1.23);
+  /* The fine stars and the brighter glints repeat at different intervals. */
+  .reader-sky .sky-stars {
+    position:absolute;inset:0;opacity:var(--space-stars);
+    -webkit-mask-image:linear-gradient(black 47%,transparent 73%);
+    mask-image:linear-gradient(black 47%,transparent 73%);
   }
-  /* Broad, refracted edges on one shared layer. No extra texture downloads. */
+  .reader-sky .earth-limb {
+    position:absolute;top:73%;width:100%;height:max(82%,57vw);transform:translateY(-57%);
+    background:var(--orbit-horizon) 20% 50% / cover no-repeat;opacity:var(--frost-strength);
+    -webkit-mask-image:linear-gradient(transparent 20%,#000 56%);
+    mask-image:linear-gradient(transparent 20%,#000 56%);
+  }
+  .reader-sky .reader-planet {
+    position:absolute;width:clamp(125px,15.2vw,232px);
+    right:clamp(12px,calc(25vw - 345px),115px);top:clamp(58px,7svh,75px);
+    opacity:var(--space-planet);height:auto;max-width:none;
+  }
+  @media (max-width:700px) {
+    .reader-sky .reader-planet {width:clamp(90px,29vw,132px);top:74px;right:1vw}
+  }
+  @media (max-width:359px) {
+    .reader-sky .reader-planet {width:26vw;top:76px}
+  }
+  /* Reflected arcs move independently of the stars and the horizon. */
   .reader-sky::after {
     content:"";position:absolute;inset:-8%;
     background:
       radial-gradient(ellipse 85% 83% at -18% -3%,transparent 76%,var(--liquid-glow) 96%,
-        var(--liquid-glint) 99.6%,var(--liquid-shade) 100%,transparent 108%),
-      radial-gradient(ellipse 73% 82% at 116% 106%,transparent 72%,var(--liquid-glow) 97%,
-        var(--liquid-glint) 99.7%,var(--liquid-shade) 100%,transparent 109%),
-      radial-gradient(ellipse 105% 70% at 90% -28%,var(--liquid-glow),transparent 92%,
-        var(--liquid-glow) 99%,var(--liquid-glint) 99.7%,transparent 100%),
-      var(--frost-veil);
+        var(--liquid-glint) 99.7%,var(--liquid-shade) 100%,transparent 108%),
+      radial-gradient(ellipse 73% 82% at 116% 106%,transparent 79%,var(--liquid-glow) 97%,
+        var(--liquid-glint) 99.7%,var(--liquid-shade) 100%,transparent 109%);
   }
   @media (prefers-reduced-motion:no-preference) {
     @supports (animation-timeline:scroll()) {

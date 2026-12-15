@@ -2996,6 +2996,18 @@ function attachCardStacks(main){
      // Keep the PDF and menu consecutive in the tab order.
      if(drawer)cover.querySelector('.sky-header')?.after(drawer);
      const section=main.querySelector('.home-resume');
+     // The opaque cover fills the first viewport. Let the footer cache the
+     // shared horizon at low priority before painting the fixed reading sky.
+     const sky=document.querySelector('.reader-sky');
+     if(!OFFLINE && sky && 'IntersectionObserver' in window && section.getBoundingClientRect().top>=innerHeight){
+       sky.hidden=true;
+       const firstRead=new IntersectionObserver(([entry])=>{
+         if(!entry.isIntersecting)return;
+         sky.hidden=false;
+         firstRead.disconnect();
+       },{rootMargin:'0px 0px -1px 0px'});
+       firstRead.observe(section);
+     }
      section.querySelector('[data-back-top]').onclick=()=>{
        main.focus({preventScroll:true});
        window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
