@@ -3551,3 +3551,110 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   body.resume-page #main .proof-list a small {font-size:12px}
   body.resume-page #main .proof-list a strong {font-size:14px}
 }
+
+/* Keep all cover actions in the same keyboard and pointer region. */
+@media screen {
+  #main .editorial-cover .cover-tools:has(.intro-play) {
+    grid-template-columns:max-content minmax(0,1fr) auto minmax(0,1fr) max-content;
+  }
+  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-column:5}
+  #main .editorial-cover .cover-tools .intro-play {
+    position:relative;justify-self:start;pointer-events:auto;display:inline-flex;
+    align-items:center;justify-content:center;gap:8px;min-height:50px;
+    margin:0 0 0 12px;padding:0 16px;white-space:nowrap;cursor:pointer;
+    background:linear-gradient(173deg,#354f6df5,#17293ff7 55%,#0d1b30fc);
+    border:1px solid #d8eaff61;border-radius:999px;color:#fff;
+    font:inherit;font-size:clamp(16px,1.25vw,20px);font-weight:750;letter-spacing:.025em;
+    --key-shine:#d3ebff57;--key-side:#071020;--key-depth:3px;
+  }
+  #main .editorial-cover .cover-tools .intro-play svg {
+    width:17px;height:17px;fill:#ffe0ad;color:#ffe0ad;stroke-width:1;
+  }
+  #main .editorial-cover .cover-tools .intro-play small {
+    font:600 .78em/1 var(--sans);letter-spacing:.01em;color:#ccdcf0;font-variant-numeric:tabular-nums;
+  }
+}
+@media screen and (min-width:701px) and (max-width:989px) {
+  #main .editorial-cover .cover-tools:has(.intro-play) {
+    grid-template-columns:max-content max-content 1fr max-content;
+  }
+  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-column:4}
+  #main .editorial-cover .cover-tools .intro-play {margin-left:9px;padding-inline:13px}
+  #main .editorial-cover .cover-tools .intro-play small {display:none}
+}
+@media screen and (min-width:701px) and (max-width:750px) {
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {
+    gap:6px;padding-inline:11px;font-size:15px;
+  }
+}
+@media screen and (max-width:700px) {
+  #main .editorial-cover .cover-tools:has(.intro-play) {grid-template-columns:max-content 1fr;gap:9px 6px}
+  #main .editorial-cover .cover-tools .intro-play {
+    grid-area:1/1;margin:0;min-height:46px;gap:6px;padding:0 12px;font-size:15px;
+  }
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {
+    grid-area:1/2;justify-self:end;min-height:46px;gap:6px;padding-inline:10px;font-size:clamp(13px,3.7vw,16px);
+  }
+  #main .editorial-cover .cover-tools:has(.intro-play) .resume-scroll {grid-area:2/1}
+  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-area:2/2}
+}
+@media screen and (max-width:375px) {
+  #main .editorial-cover .cover-tools .intro-play small {display:none}
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {padding-inline:8px;gap:4px}
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle::before {content:none}
+}
+@media screen and (orientation:landscape) and (max-height:600px) and (min-width:510px) and (max-width:700px) {
+  #main .editorial-cover .cover-tools:has(.intro-play) {grid-template-columns:auto auto 1fr auto}
+  #main .editorial-cover .cover-tools:has(.intro-play) .resume-scroll {grid-area:1/1}
+  #main .editorial-cover .cover-tools .intro-play {grid-area:1/2;padding-inline:9px;font-size:14px}
+  #main .editorial-cover .cover-tools .intro-play small {display:none}
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {
+    grid-area:1/3;justify-self:center;gap:4px;padding-inline:7px;font-size:13px;
+  }
+  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-area:1/4}
+}
+@media screen and (orientation:landscape) and (min-width:510px) and (max-width:614px) {
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle :is(.mouse-hint,.touch-hint) {display:none}
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {min-width:44px}
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle::before {content:none}
+}
+html:has(#intro-film[open]) {overflow:hidden}
+#intro-film::backdrop {background:#02040a}
+#intro-film[open] {
+  position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);
+  width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;
+  box-sizing:border-box;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border:0;border-radius:0;overflow:hidden;background:#02040a;color:#f5f8ff;pointer-events:auto;
+  font:inherit;cursor:default;touch-action:auto;overscroll-behavior:contain;
+}
+#intro-film .intro-bar {
+  display:flex;justify-content:space-between;align-items:center;
+  padding:clamp(4px,1.15vh,12px) clamp(12px,2.8vw,56px);
+}
+#intro-film .intro-bar strong {
+  margin-left:5px;font-size:clamp(16px,1.38vw,21px);letter-spacing:.055em;line-height:1.4;color:inherit;
+}
+#intro-film button {
+  display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:44px;height:44px;
+  margin:0;padding:0 12px;background:#1d293f;color:#fff;border:0;border-radius:999px;
+  font:inherit;cursor:pointer;box-shadow:none;touch-action:manipulation;
+}
+#intro-film .intro-close {width:44px;padding:0}
+#intro-film button:hover {background:#354f6e}
+#intro-film :is(video,button):focus-visible {outline:2px solid #ffe1ac;outline-offset:-2px}
+#intro-film .intro-screen {display:grid;position:relative;place-items:center;min-height:0;min-width:0;container-type:size}
+#intro-film video {
+  position:static;display:block;max-width:100%;max-height:100%;width:100%;height:100%;
+  transform:none;border:0;border-radius:0;background:#02040a;object-fit:contain;touch-action:auto;
+}
+@supports (width:1cqh) {
+  #intro-film video {width:min(100cqw,calc(100cqh * var(--film-ratio)));height:auto;aspect-ratio:var(--film-ratio)}
+}
+#intro-film .intro-info {
+  position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
+  display:flex;align-items:center;gap:12px;color:#fff;pointer-events:none;
+  font-size:15px;white-space:nowrap;text-shadow:0 2px 4px #000;
+}
+#intro-film .intro-info button {pointer-events:auto}
+#intro-film [hidden] {display:none}
+@media print { #intro-film[open],.intro-play {display:none!important} }

@@ -2950,6 +2950,7 @@ function attachCardStacks(main){
      const stopPlanet=attachPlanet(main.querySelector('.editorial-cover'));
      const tracking=main.querySelector('.tracking-toggle');
      setupCoverTools(cover,section);
+     const stopIntroFilm=attachIntroFilm(cover);
      tracking.hidden=false;
      tracking.onclick=()=>{
        const paused=cover.dataset.trackingPaused!=='true';
@@ -2958,7 +2959,7 @@ function attachCardStacks(main){
        cover.dispatchEvent(new Event('trackingchange'));
      };
      const stopTurn=attachCompanion(main.querySelector('.astronaut-shot'));
-     dispose=()=>{stopTurn();stopPlanet();stopDeck?.();};
+     dispose=()=>{stopIntroFilm();stopTurn();stopPlanet();stopDeck?.();};
    }
    mountAppearanceControls(main,header);
    const stopIcons=ResumeSketch.mount(document.body),stopFoil=attachFoil(main);

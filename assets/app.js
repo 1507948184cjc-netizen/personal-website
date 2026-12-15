@@ -5308,6 +5308,82 @@ function attachPlanet(cover){
   return ()=>{thumbObserver.disconnect();clearTimeout(thumbTimer);if(idlePrint)cancelIdleCallback(idlePrint);flight?.finish();clearTimeout(ambient);events.abort();canvas.resumeScene?.dispose();sky.dispose();sizeObserver.disconnect();cancelAnimationFrame(frame);if(dialog.open)dialog.close();};
 }
 
+// The movie is optional. Never attach a media source during the cover's first paint.
+function attachIntroFilm(cover) {
+  const launch = document.createElement('button');
+  launch.type = 'button';
+  launch.className = 'intro-play';
+  launch.setAttribute('aria-label', '播放个人短片《从毫米到公里》，约 20 秒');
+  launch.setAttribute('aria-haspopup', 'dialog');
+  launch.innerHTML = portfolioIcons.play+'个人短片<small aria-hidden="true">00:20</small>';
+  cover.querySelector('.resume-scroll').after(launch);
+
+  const dialog = document.createElement('dialog');
+  dialog.id = 'intro-film';
+  dialog.setAttribute('aria-labelledby', 'intro-title');
+  dialog.innerHTML = '<div class="intro-bar">'+
+    '<strong id="intro-title">从毫米到公里</strong>'+
+    '<button type="button" class="intro-close" autofocus aria-label="关闭短片">'+
+    '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>'+
+    '<div class="intro-screen"><video playsinline controls preload="none" aria-label="陈嘉琛的个人短片" aria-describedby="intro-description"></video>'+
+    '<div class="intro-info"><span role="status"></span><button type="button" hidden>重试</button></div></div>'+
+    '<p hidden id="intro-description">无旁白，配乐短片。铅笔画出的弧线串起装箱计算、0.9 毫米 PET 七槽骰子泡壳、246.72 公里环太湖骑行和旅行摄影。画面最后出现陈嘉琛和片名《从毫米到公里》。</p>';
+  const screen = dialog.querySelector('.intro-screen');
+  const video = dialog.querySelector('video');
+  const status = dialog.querySelector('[role="status"]');
+  const retry = dialog.querySelector('.intro-info button');
+  const events = new AbortController();
+
+  function play() {
+    const tall = window.innerHeight > window.innerWidth;
+    screen.style.setProperty('--film-ratio', tall ? '9 / 16' : '16 / 9');
+    retry.hidden = true;
+    status.textContent = '正在加载短片…';
+    // Keep the chosen cut for this viewing, even if the screen rotates mid-shot.
+    video.src = ASSETS[tall ? 'jiachen-intro-tall' : 'jiachen-intro-wide'];
+    video.play().catch(error => {
+      if (error.name === 'NotAllowedError') status.textContent = '请点按播放键';
+    });
+  }
+  function release() {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    dialog.remove();
+  }
+
+  launch.addEventListener('click', () => {
+    if (dialog.open) return;
+    cover.append(dialog);
+    dialog.showModal();
+    play();
+  });
+  dialog.querySelector('.intro-close').onclick = () => dialog.close();
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog || e.target === screen) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    if (dialog.open || !dialog.isConnected) return;
+    release();
+    if (launch.isConnected) launch.focus({preventScroll:true});
+  });
+  video.onplaying = video.onloadeddata = () => { status.textContent = ''; };
+  video.onerror = () => {
+    if (!dialog.open || !video.hasAttribute('src')) return;
+    status.textContent = '短片加载失败';
+    retry.hidden = false;
+  };
+  retry.onclick = play;
+  window.addEventListener('pagehide', () => {
+    if (dialog.open) video.pause();
+  }, {signal:events.signal});
+  return () => {
+    events.abort();
+    if (dialog.open) dialog.close();
+    if (video.hasAttribute('src')) release();
+  };
+}
+
 const travelHighlights=[{"title":"巴黎的白昼与晚霞","posted":"2025-09-02","dates":["2025-08-31","2025-09-02","2025-09-02"],"place":"法国 · 巴黎","captions":["蓝天下的凯旋门","阳台外的落日","最后一晚的火烧云"],"images":["trip-paris-arc","trip-paris-2","trip-paris-3"]},{"title":"在多瑙河边一个人坐了很久","posted":"2025-08-07","place":"匈牙利 · 布达佩斯","captions":["隔河眺望国会大厦","月光下的多瑙河","河对岸的灯火"],"images":["trip-danube-1","trip-danube-2","trip-danube-3"]},{"title":"四姑娘山的日照金山","posted":"2023-02-04","place":"四川 · 四姑娘山","captions":["云隙间的雪峰","夕阳落在山尖","山前看雪"],"images":["trip-siguniang-1","trip-siguniang-2","trip-siguniang-3"]}];
 // Animated WebP previews use local artwork, the original CAD viewer and the
 // mailer workbench's exported drawing. Keep only visible previews playing.
@@ -6066,6 +6142,7 @@ function attachCardStacks(main){
      const stopPlanet=attachPlanet(main.querySelector('.editorial-cover'));
      const tracking=main.querySelector('.tracking-toggle');
      setupCoverTools(cover,section);
+     const stopIntroFilm=attachIntroFilm(cover);
      tracking.hidden=false;
      tracking.onclick=()=>{
        const paused=cover.dataset.trackingPaused!=='true';
@@ -6074,7 +6151,7 @@ function attachCardStacks(main){
        cover.dispatchEvent(new Event('trackingchange'));
      };
      const stopTurn=attachCompanion(main.querySelector('.astronaut-shot'));
-     dispose=()=>{stopTurn();stopPlanet();stopDeck?.();};
+     dispose=()=>{stopIntroFilm();stopTurn();stopPlanet();stopDeck?.();};
    }
    mountAppearanceControls(main,header);
    const stopIcons=ResumeSketch.mount(document.body),stopFoil=attachFoil(main);
