@@ -5337,7 +5337,7 @@ function attachIntroFilm(cover) {
     '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>'+
     '<div class="intro-screen"><video playsinline controls preload="none" aria-label="陈嘉琛的个人短片" aria-describedby="intro-description"></video>'+
     '<div class="intro-info"><span role="status"></span><button type="button" hidden>重试</button></div></div>'+
-    '<p hidden id="intro-description">无旁白，配乐短片。铅笔画出的弧线串起装箱计算、0.9 毫米 PET 七槽骰子泡壳、246.72 公里环太湖骑行和旅行摄影。画面最后出现陈嘉琛和片名《从毫米到公里》。</p>';
+    '<p hidden id="intro-description">配乐短片，无旁白。铅笔勾出七槽泡壳的展开图，七枚骰子依次入槽。装箱代码闪过，特写标出站脚与连通槽的间距，平盖沿折线合拢。镜头从标称厚度 0.9 毫米的 PET 片材切到 246.72 公里的环太湖骑行，再到布达佩斯国会大厦的日与夜。片尾出现陈嘉琛和片名《从毫米到公里》。</p>';
   const screen = dialog.querySelector('.intro-screen');
   const video = dialog.querySelector('video');
   const status = dialog.querySelector('[role="status"]');
