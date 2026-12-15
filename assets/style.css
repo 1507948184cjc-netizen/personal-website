@@ -2357,6 +2357,9 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   [data-theme="dark"] .theme-stars {opacity:1;transform:translateY(0)}
   [data-theme="dark"] .theme-orbit {transform:translateX(100%)}
   [data-theme="dark"] .theme-moon {transform:translateX(0) rotate(0deg)}
+  /* The circle must reveal final text and surface colours together. Keep the
+     sky and the pressed switch moving independently of the page palette. */
+  html[data-ul-theme-switching] :is(.home-resume,.hdr,.footer,body:not(.portrait-home) #main) :not(.theme-cycle,.theme-cycle *),
   #main .home-resume[data-theme-snap] :is(.resume-flow,.resume-end,.resume-bar,.profile-intro,.profile-actions) :not(.theme-cycle,.theme-cycle *) {
     transition:none!important;
   }
