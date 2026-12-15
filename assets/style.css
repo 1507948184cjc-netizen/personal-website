@@ -2840,3 +2840,300 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 @media screen {
   .tool-project-sequence [data-prepack-toggle] {margin-top:12px;min-height:44px}
 }
+
+/* The cover keeps its own opaque artwork. All reading routes share one
+   stationary, non-interactive layer and use the original cover posters. */
+.reader-sky {display:none}
+@media screen {
+  html[data-theme] body {
+    isolation:isolate;
+    --frost-base:#f5fbff;
+    --frost-strength:.215;
+    --frost-blur:clamp(5px,.54vw,9px);
+    --frost-veil:
+      linear-gradient(180deg,rgba(233,245,255,.86),rgba(233,245,255,.43) 34%,transparent 61%),
+      linear-gradient(117deg,rgba(251,254,255,.72),rgba(244,250,255,.16) 52%,rgba(205,230,255,.34));
+    --frost-panel:linear-gradient(115deg,rgba(255,255,255,.82),rgba(248,252,255,.62));
+    --frost-rim:rgba(255,255,255,.88);
+    --frost-shadow:0 9px 30px -16px rgba(28,65,107,.24);
+    --frost-bar:rgba(247,251,255,.79);
+    --frost-stroke:rgba(66,97,134,.19);
+    --frost-secondary:#334b63;
+    --frost-accent:#0d5094;
+    --frost-edge:inset 0 1px 0 var(--frost-rim),inset 0 0 0 1px rgba(255,255,255,.08);
+  }
+  html[data-theme="dark"] body {
+    --frost-base:#0e1828;
+    --frost-strength:.265;
+    --frost-veil:linear-gradient(115deg,rgba(12,24,43,.52),rgba(18,31,51,.15) 50%,rgba(14,26,42,.48));
+    --frost-panel:linear-gradient(115deg,rgba(34,48,68,.83),rgba(24,37,55,.68));
+    --frost-rim:rgba(227,243,255,.12);
+    --frost-shadow:0 12px 32px -16px rgba(2,7,18,.64);
+    --frost-bar:rgba(14,25,42,.88);
+    --frost-stroke:rgba(186,211,248,.22);
+    --frost-secondary:#d1ddec;
+    --frost-accent:#ffdda9;
+    --frost-edge:inset 0 1px 0 var(--frost-rim);
+  }
+  .reader-sky {
+    display:block;position:fixed;inset:0;overflow:hidden;z-index:-1;
+    background:var(--frost-base);pointer-events:none;user-select:none;
+  }
+  .reader-sky img {
+    position:absolute;inset:-24px;
+    height:calc(100% + 48px);width:calc(100% + 48px);max-width:none;
+    object-fit:cover;object-position:50% 52%;opacity:var(--frost-strength);
+    filter:blur(var(--frost-blur)) saturate(1.23);
+  }
+  .reader-sky::after {content:"";position:absolute;inset:0;background:var(--frost-veil)}
+  html[data-theme] body:not(.portrait-home),html[data-theme] body.portrait-home .home-resume {
+    --mid:var(--frost-secondary);--muted:var(--mid);--accent:var(--frost-accent);
+    --line:var(--frost-stroke);--lift:var(--frost-shadow);
+  }
+  html[data-theme] body.portrait-home .home-resume {background:transparent}
+  html[data-theme] #main .about-resume {--accent:var(--frost-accent)}
+  html[data-theme] #main .resume-flow .cv-jobs > .cv-card {
+    border-radius:18px;border-block:1px solid var(--line);border-inline-end:1px solid var(--line);
+  }
+  html[data-theme] body:not(.portrait-home) .hdr,
+  html[data-theme] #main .home-resume .resume-bar {
+    background:var(--frost-bar);
+    -webkit-backdrop-filter:blur(22px) saturate(130%);
+    backdrop-filter:blur(22px) saturate(130%);
+    border-color:var(--frost-stroke);
+  }
+  html[data-theme] #main .home-resume .resume-bar {
+    /* Let the glass itself reach both edges, including beside the image strip. */
+    margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);
+    box-shadow:inset 0 1px 0 var(--frost-rim);
+  }
+  html[data-theme] #main .home-resume .resume-jumps {background:transparent}
+  /* The profile starts right after the sticky bar. Keep the cover fully above
+     the viewport when its shortcut positions the first reading section. */
+  #main .home-resume .resume-flow #experience {scroll-margin-top:calc(64px + var(--resume-inset,0px))}
+  html[data-theme] #main .resume-bar .orbit-marker {box-shadow:inset 0 0 0 1px var(--frost-stroke)}
+  /* Keep timeline nodes and the active edge outside the glass paint. */
+  html[data-theme] #main .resume-flow :is(.cv-jobs,.cv-education,.cv-skills) > .cv-card,
+  html[data-theme] #main :is(#projects .case-card,#tools .coding-card),
+  html[data-theme] #main :is(.selected-lead,.selected-others a,.works-page .coding-card,.hobby-scenes figure,.tool-project-lead) {
+    background:var(--frost-panel);
+    box-shadow:var(--frost-edge),var(--frost-shadow);
+    -webkit-backdrop-filter:blur(18px) saturate(118%);
+    backdrop-filter:blur(18px) saturate(118%);
+  }
+  html[data-theme] #main .resume-end {
+    background:var(--frost-bar);color:var(--text);border-top:1px solid var(--line);
+    -webkit-backdrop-filter:blur(20px);
+    backdrop-filter:blur(20px);
+  }
+  html[data-theme] #main .resume-end :is(.resume-signature span,.resume-signature a) {color:var(--mid)}
+  html[data-theme] #main .resume-end nav a {color:var(--accent)}
+  html[data-theme] #main :is(.archive-field input,.project-files a,.filter a:not(.sel)) {
+    background:var(--frost-bar);
+  }
+  @media (hover:hover) {
+    html[data-theme] #main :is(.project-files a,.filter a:not(.sel)):hover {
+      background:var(--raised);color:var(--text);border-color:var(--accent);
+    }
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+    html[data-theme] body {--frost-panel:var(--theme-panel);--frost-bar:var(--theme-paper)}
+  }
+}
+@media screen and (prefers-reduced-transparency:reduce),screen and (prefers-contrast:more),screen and (forced-colors:active) {
+  html[data-theme] body {
+    --frost-panel:var(--theme-panel);--frost-bar:var(--theme-paper);
+    --frost-stroke:var(--theme-rule);
+  }
+  .reader-sky {display:none}
+  html[data-theme] body.portrait-home .home-resume {background:var(--paper)}
+  html[data-theme] :is(.hdr,#main .resume-bar,#main .cv-card,#main .case-card,#main .coding-card,#main .selected-spread a,#main .hobby-scenes figure,#main .tool-project-lead,#main .resume-end) {
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+}
+
+/* A short bevel and a contact shadow give each control a physical edge.
+   Keep all press states out of layout and preserve the original focus rings. */
+@media screen {
+  html[data-theme] {
+    --key-face:linear-gradient(#ffffffed,#edf5ffe6);
+    --key-shine:#fff;
+    --key-edge:#294d7629;
+    --key-side:#96aec6;
+    --key-shade:#2746672b;
+    --key-well:#132d4740;
+    --key-depth:2px;
+    --key-return:190ms cubic-bezier(.22,1.45,.38,1);
+  }
+  html[data-theme="dark"],.sky-header,.cover-tools,.cover-menu:not([open]) > summary,#planet-dialog {
+    --key-face:linear-gradient(#344c69d9,#182b44f2);
+    --key-shine:#f5fbff42;
+    --key-edge:#c9e5ff38;
+    --key-side:#061123;
+    --key-shade:#02081478;
+    --key-well:#010810a6;
+  }
+  html[data-theme] :is(#main,.hdr,dialog) :is(
+    button,summary,[role="button"],.cover-cv,.resume-scroll,.sky-nav a,.resume-jumps a,
+    .profile-actions a,.email-button,.resume-end nav a,.filter a,.project-files a,
+    .solid,.resume-action,.textlink[download],[data-station-link],.project-library-link
+  ):not(.horizon-gate,.bi-card,.drawing-open,.tour-road button,.album-grid figure>button) {
+    box-shadow:inset 0 1px 0 var(--key-shine),inset 0 0 0 1px var(--key-edge),
+      0 var(--key-depth) 0 var(--key-side),0 4px 7px -2px var(--key-shade);
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+
+  /* Match the warm suit light and cool sky, whichever reader theme is active. */
+  #main .editorial-cover .cover-tools :is(.tracking-toggle,.planet-gate) {
+    background:linear-gradient(173deg,#354f6df5,#17293ff7 55%,#0d1b30fc);
+    --key-shine:#d3ebff57;--key-side:#071020;--key-depth:3px;
+  }
+  #main .editorial-cover .cover-tools .resume-scroll {
+    background:linear-gradient(#ffedc7,#ffd796 90%);
+    --key-side:#af7035;--key-depth:3px;--key-shine:#fff7e5;--key-edge:#ffedb9c4;--key-well:#9b551d61;
+  }
+  #main .editorial-cover .cover-tools .tracking-toggle[aria-pressed="true"] {
+    background:linear-gradient(#14263c,#253e59);--key-depth:1px;
+  }
+  #main .editorial-cover :is(.sky-header .theme-button,.sky-header .cover-cv,.cover-menu:not([open]) summary) {
+    background:var(--key-face);border-radius:999px;
+  }
+  #main .editorial-cover .sky-nav a {
+    padding-inline:clamp(6px,.74vw,12px);margin-inline:clamp(-12px,-.74vw,-6px);
+    border-radius:999px;background:linear-gradient(#abcfff24,#5b89c21a);
+    --key-side:#050d1a;--key-edge:#cbe4ff25;--key-shine:#cde5ff38;
+  }
+  #main .editorial-cover .sky-nav {margin-right:7px}
+  html[data-theme] body .hdr .menu {padding-inline:12px;gap:4px}
+  html[data-theme] .hdr .top #nav a,
+  html[data-theme] #main .cover-panel .drawer-primary a {
+    min-height:44px;align-self:center;padding-inline:10px;
+    background:linear-gradient(#fcfdff12,#89b5e50c);
+    box-shadow:inset 0 1px var(--key-shine),inset 0 0 0 1px var(--key-edge),0 1px var(--key-side),0 3px 6px -3px var(--key-shade);
+  }
+  html[data-theme] .hdr .top #nav a {border-radius:999px;margin-inline:-8px}
+  html[data-theme] .hdr .top #nav a[aria-current] {background:var(--theme-raised);--key-side:var(--accent)}
+  html[data-theme] .hdr .top #nav a[aria-current]::after {bottom:4px}
+  html[data-theme] #main .cover-panel .drawer-primary a {border-radius:12px;width:100%}
+  html[data-theme] :is(.hdr .menu,.hdr .theme-button,#main .resume-bar .theme-button,
+      #main .profile-actions :is(.cv-file-link,button),#main .resume-end nav :is(a,button),
+      #main :is([data-watch-cutt],[data-tray-demo],.project-library-link,.textlink[download])) {
+    border-radius:999px;background:var(--key-face);text-decoration:none;
+  }
+  html[data-theme] #main :is(.profile-actions .cv-file-link,.profile-actions button,[data-watch-cutt],
+      [data-tray-demo],.project-library-link,.textlink[download]) {
+    padding-inline:clamp(10px,1vw,16px);justify-content:center;
+  }
+  html[data-theme] #main .resume-end nav :is(button,a) {padding-inline:clamp(4px,1.5vw,16px)}
+  html[data-theme] #main :is(.textlink[download],[data-watch-cutt],[data-tray-demo]) {
+    min-height:44px;display:inline-flex;align-items:center;margin-block:8px 3px;
+  }
+  html[data-theme] #main #projects .case-text .case-open,
+  html[data-theme] #main .coding-copy footer span {
+    width:fit-content;max-width:100%;padding:6px 12px;
+    line-height:1.4;border-radius:999px;background:var(--key-face);
+    box-shadow:inset 0 1px var(--key-shine),inset 0 0 0 1px var(--key-edge),0 2px var(--key-side),0 3px 7px -2px var(--key-shade);
+  }
+  html[data-theme] #main #projects .case-text .case-open {margin-top:clamp(12px,1.35vw,22px)}
+  html[data-theme] #main .coding-copy footer span svg {flex:none}
+  html[data-theme] #main .resume-flow .email-button,
+  html[data-theme] #main .filter .sel {
+    background-image:linear-gradient(#ffffff24,transparent 65%,#02183215);
+    --key-shine:#ffffff61;--key-side:color-mix(in srgb,var(--accent) 67%,black);
+  }
+  /* Leave the sliding current-section marker visible through the key faces. */
+  html[data-theme] #main .home-resume .resume-jumps :is(button,a) {
+    background:linear-gradient(#fff2,#93afce0c);border-radius:10px;
+    --key-depth:1px;--key-side:var(--key-edge);
+  }
+  html[data-theme] #main .home-resume .resume-jumps [aria-current] {--key-side:var(--accent);--key-depth:2px}
+  html[data-theme] #main .home-resume .resume-jumps .orbit-marker {
+    background:color-mix(in srgb,var(--raised) 80%,var(--accent));
+  }
+  html[data-theme] #main .cover-panel .drawer-areas :is(a,button),
+  html[data-theme] #main .study-courses summary {
+    background:var(--key-face);border-radius:999px;padding-inline:12px;border-top:0;
+    box-shadow:inset 0 1px var(--key-shine),inset 0 0 0 1px var(--key-edge),0 2px var(--key-side);
+  }
+  #main .editorial-cover .cover-panel .drawer-areas {row-gap:10px}
+  #main .study-courses summary {width:fit-content;min-height:44px;line-height:34px;text-decoration:none}
+  html[data-theme] #main .tool-project-zoom {border-radius:12px}
+  #main .tool-project .tool-project-toolbar .study-switch {overflow:visible}
+  html[data-theme] #main :is(.bi-frame,.drawing-open > span),
+  html[data-theme] body .hobby-album .album-grid figure>button {
+    box-shadow:inset 0 1px var(--key-shine),0 2px var(--key-side),0 4px 7px -2px var(--key-shade);
+  }
+  #planet-dialog .workshop-pin {--key-side:#b99d78;--key-shine:#fffbe2}
+  #planet-dialog .tour-road button::before {box-shadow:inset 0 1px #fffd,0 2px #152c45,0 0 0 2px #152c45}
+  #planet-dialog .tour-road button[aria-current]::before {box-shadow:inset 0 1px #fff,0 0 0 3px #152c45,0 0 0 5px var(--sun)}
+  html[data-theme] :is(#main,.hdr,dialog) :is(button:disabled,[aria-disabled="true"]) {
+    box-shadow:inset 0 0 0 1px var(--key-edge);cursor:default;
+  }
+  /* Don't stack the older per-control scale/translate over the shared travel. */
+  html[data-theme] :is(#main,.hdr,dialog) :is(button:not(.horizon-gate),summary,.filter a,.resume-scroll):active {scale:none;opacity:1}
+  html[data-theme] #main :is(.resume-jumps button,.filter a,.gallery-tools button,.study-switch button,
+    .drawing-open,.tool-project-zoom,.resume-action):active {transform:none}
+  html[data-theme] #main :is(.case-card,.coding-card,.selected-spread a):active {translate:none}
+
+  /* Do not move a sticky card, change its hit box or touch the timeline offsets.
+     Press the card surface and its action label instead. */
+  html[data-theme] body [data-press]:not(.tour-road button) {
+    box-shadow:inset 0 2px 5px var(--key-well),inset 0 0 0 1px var(--key-edge),
+      inset 0 -1px var(--key-shine),0 1px 1px var(--key-shade)!important;
+  }
+  html[data-theme] #main .bi-card[data-press] .bi-frame,
+  html[data-theme] #main .drawing-open[data-press] > span,
+  html[data-theme] #main [data-press] :is(.case-open,.coding-copy footer span) {
+    box-shadow:inset 0 3px 6px var(--key-well)!important;
+  }
+  #planet-dialog .tour-road button[data-press]::before {box-shadow:inset 0 2px 3px #091e3ba8,0 1px #091e3b}
+  html[data-theme] body [data-press="key"] {transition:none!important}
+  html[data-theme] body :is(button,summary,a)[data-press]:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+}
+@media screen and (max-width:700px) {
+  /* Preserve four contiguous touch targets. Only the painted caps have gaps. */
+  html[data-theme] #main .home-resume .resume-bar .resume-jumps :is(button,a) {box-shadow:none;background:none}
+  html[data-theme] #main .home-resume .resume-jumps :is(button,a)::before {
+    content:"";position:absolute;inset:0 2px;z-index:-1;pointer-events:none;border-radius:inherit;
+    background:linear-gradient(#fff2,#93afce0c);
+    box-shadow:inset 0 1px var(--key-shine),inset 0 0 0 1px var(--key-edge),
+      0 var(--key-depth) var(--key-side),0 4px 7px -2px var(--key-shade);
+  }
+  html[data-theme] #main .home-resume .resume-jumps [data-press]::before {box-shadow:none}
+  html[data-theme] #main .home-resume .resume-jumps .orbit-marker {clip-path:inset(0 2px round 10px)}
+  html[data-theme] #main .profile-actions:has([data-print]) {gap:8px}
+  html[data-theme] #main .resume-end nav {gap:6px}
+  html[data-theme] #main .resume-end nav :is(button,a) {flex:1;justify-content:center}
+}
+@media screen and (max-width:386px) {
+  html[data-theme] #main #experience .profile-actions:has([data-print]) :is(a,button) {
+    font-size:13px;padding-inline:8px;
+  }
+  html[data-theme] #main .profile-actions:has([data-print]) svg {display:none}
+}
+@media screen and (hover:hover) and (pointer:fine) {
+  html[data-theme] :is(#main,.hdr,dialog) :is(button:enabled,summary,.sky-nav a,.cover-cv,.resume-scroll,.filter a,
+    .resume-jumps a,.profile-actions a,.project-files a,.project-library-link,.email-button,.resume-end nav a):hover:not(.horizon-gate,.tour-road button,.drawing-open,.bi-card) {
+    --key-edge:color-mix(in srgb,currentColor 36%,transparent);
+    --key-shine:#ffffff99;
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  html[data-theme] :is(#main,.hdr,dialog,.footer) :is(button,summary,[role="button"],a[href]):not(.astronaut-shot,.horizon-gate,.case-card,.coding-card,.selected-spread a,.brand,.crumb a),
+  html[data-theme] #main :is(.case-open,.coding-copy footer span) {
+    transition:translate var(--key-return),scale var(--key-return),box-shadow 135ms ease-out,
+      color 150ms ease,border-color 150ms ease,background-color 150ms ease,transform .2s ease-out;
+  }
+  html[data-theme] body [data-press="pointer"]:not(.cv-card,.case-card,.coding-card,.selected-spread a),
+  html[data-theme] #main [data-press="pointer"] :is(.case-open,.coding-copy footer span) {
+    scale:.968!important;translate:0 var(--key-depth)!important;
+    transition-duration:62ms!important;transition-timing-function:cubic-bezier(.2,.8,.32,1)!important;
+  }
+  html[data-theme] body [data-press="pointer"]:is(.drawing-open,.bi-card,.proof-list a,.archive-row a,.skill-case-links a,.album-grid button) {
+    scale:.988!important;
+  }
+}
+@media screen and (forced-colors:active) {
+  html[data-theme] body [data-press] {outline:2px solid Highlight;outline-offset:-3px}
+}

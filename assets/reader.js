@@ -2575,3 +2575,63 @@ function attachCardStacks(main){
    mount(true);
 })();
 
+
+// One listener set covers static pages, offline hash navigation and lazy dialogs.
+// Never intercept native clicks, pointer capture, dragging, scrolling or focus.
+;(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const capture = {capture:true, passive:true};
+  const selector = 'button,summary,[role="button"],a[href],.cv-card[data-covered-node]';
+  function control(target) {
+    const el = target.closest?.(selector);
+    if (!el || el.matches(':disabled,[aria-disabled="true"],.astronaut-shot,.skip,.brand,.crumb a')) return;
+    // The invisible horizon shortcut opens the same planet as the visible key.
+    return el.matches('.horizon-gate') ? document.querySelector('.planet-gate') : el;
+  }
+
+  let held, timer;
+  function clear() {
+    clearTimeout(timer);
+    held?.el.removeAttribute('data-press');
+    held = null;
+  }
+  function press(el, id, type) {
+    clear();
+    if (!el) return;
+    held = {el, id, start:performance.now()};
+    el.dataset.press = type;
+  }
+  function release(id) {
+    if (!held || held.id !== id) return;
+    // Make very quick taps visible for one short stroke, without delaying the action.
+    const remaining = 86 - (performance.now() - held.start);
+    if (remaining > 0 && typeof id === 'number' && !reduced.matches) {
+      timer = setTimeout(clear, remaining);
+    } else clear();
+  }
+  window.addEventListener('pointerdown',e => {
+    if (e.isPrimary && e.button === 0) press(control(e.target), e.pointerId, 'pointer');
+  },capture);
+  window.addEventListener('pointerup',e => release(e.pointerId),capture);
+  window.addEventListener('pointercancel',e => { if (held?.id === e.pointerId) clear() },capture);
+  window.addEventListener('pointerout',e => {
+    if (held?.id === e.pointerId && e.buttons && !held.el.contains(e.relatedTarget)) clear();
+  },capture);
+  window.addEventListener('keydown',e => {
+    if (e.key === 'Escape' || e.key === 'Tab') clear();
+    if (e.repeat || e.altKey || e.metaKey || e.ctrlKey || (e.key !== 'Enter' && e.key !== ' ')) return;
+    const el = control(e.target);
+    if (el && (e.key === 'Enter' || !el.matches('a'))) press(el, e.key, 'key');
+  },capture);
+  window.addEventListener('keyup',e => release(e.key),capture);
+  window.addEventListener('focusout',e => {
+    if (held?.el === e.target && typeof held.id === 'string') clear();
+  },capture);
+  for (const event of ['blur','pagehide','dragstart','contextmenu']) window.addEventListener(event,clear);
+  document.addEventListener('visibilitychange',clear);
+  window.addEventListener('click',e => {
+    if (e.isTrusted && e.pointerType === 'touch' && !reduced.matches && control(e.target)) {
+      try { navigator.vibrate?.(9) } catch { /* Device may disallow haptics. */ }
+    }
+  },capture);
+})();
