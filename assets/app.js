@@ -5382,7 +5382,8 @@ function attachIntroFilm(cover) {
   }
   placeFilm();
   const placement = new ResizeObserver(placeFilm);
-  for (const element of [cover, header, heading]) placement.observe(element);
+  // Safe-area changes can resize only the header padding.
+  for (const element of [cover, header, heading]) placement.observe(element, {box:'border-box'});
 
   const dialog = document.createElement('dialog');
   dialog.id = 'intro-film';

@@ -2738,7 +2738,10 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 @media screen and (max-width:700px) and (orientation:portrait) {
   #main .editorial-cover:not(.crew-view) {height:100svh;min-height:490px}
   #main .editorial-cover:not(.crew-view) .orbit-heading {top:max(calc(var(--sky-top) + 54px),clamp(68px,12svh,108px))}
-  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {font-size:clamp(42px,min(14vw,9svh),75px)}
+  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {
+    /* Reserve 54px for the mast and 52px for the two lines around the name. */
+    font-size:clamp(42px,min(14vw,9svh,32svh - var(--sky-top) - 106px),75px);
+  }
 }
 @media screen and (orientation:landscape) and (max-height:600px) {
   #main .editorial-cover:not(.crew-view) {height:100svh;min-height:320px}
@@ -3648,7 +3651,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .editorial-cover .sky-header .intro-play small {display:none}
 }
 @media screen and (max-width:700px) and (orientation:portrait) {
-  #main .editorial-cover {--intro-heading:calc(var(--sky-top) + 104px)}
+  #main .editorial-cover {--intro-heading:max(calc(var(--sky-top) + 98px),15.5svh)}
   #main .editorial-cover .sky-header {height:var(--intro-heading)}
   #main .editorial-cover .sky-header .intro-play {
     min-height:36px;font-size:13px;letter-spacing:.01em;padding-inline:7px;gap:4px;
@@ -3660,7 +3663,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     content:"";position:absolute;inset:-5px -1px;
   }
   #main .editorial-cover:not(.crew-view):has(.sky-header .intro-play) .orbit-heading {
-    top:max(var(--intro-heading),12svh);
+    top:var(--intro-heading);
   }
   #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {margin-bottom:8px}
   #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {margin-top:7px}
