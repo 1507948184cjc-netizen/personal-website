@@ -3444,13 +3444,17 @@ function attachCompanion(link) {
   const cheeks=createCheekPull(canvas);
   const expressions=createPortraitExpressions(canvas,link,inputBlocked);
   const still=cover.querySelector('.rig-plate img');
+  const poster=cover.querySelector('.resume-film-poster img');
   // Keep a complete sky and suit under every transparent face layer. A decoder
   // repaint during a gesture can otherwise replace the sky with a black tile.
   function syncStill(){
     cover.dataset.stillReady=String(!!still?.complete&&still.naturalWidth>0);
+    cover.dataset.posterReady=String(!!poster?.complete&&poster.naturalWidth>0);
   }
-  still?.addEventListener('load',syncStill,events);
-  still?.addEventListener('error',syncStill,events);
+  for(const image of [still,poster]){
+    image?.addEventListener('load',syncStill,events);
+    image?.addEventListener('error',syncStill,events);
+  }
   function setReadout() {
     canvas.dataset.yawFrame = String(Math.round(paintedYaw));
     canvas.dataset.yaw = String(paintedYaw);

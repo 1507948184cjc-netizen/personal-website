@@ -1583,9 +1583,12 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 }
 .editorial-cover :is(.rig-plate,.resume-film) {z-index:0}
 .editorial-cover :is(.resume-pose,.resume-film-poster) {z-index:1}
-.editorial-cover :is(.resume-pose,.resume-film) {visibility:hidden}
-.editorial-cover[data-rig-ready="true"] .resume-pose {visibility:visible}
-.editorial-cover[data-rig-ready="true"] .resume-film-poster {visibility:hidden}
+/* A complete poster stays in place until the head and suit can appear together. */
+.editorial-cover :is(.rig-plate,.resume-pose,.resume-film) {visibility:hidden}
+.editorial-cover[data-rig-ready="true"][data-still-ready="true"] .rig-plate,
+.editorial-cover[data-rig-ready="true"]:is([data-still-ready="true"],[data-plate-video-ready="true"]) .resume-pose {visibility:visible}
+.editorial-cover[data-poster-ready="false"] .resume-film-poster,
+.editorial-cover[data-rig-ready="true"]:is([data-still-ready="true"],[data-plate-video-ready="true"]) .resume-film-poster {visibility:hidden}
 .editorial-cover:not(.crew-view) :is(.resume-film,.rig-plate,.resume-film-poster,.resume-pose) {
   filter:saturate(1.27) contrast(1.035);
 }
@@ -1604,6 +1607,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 }
 .editorial-cover.crew-view :is(.rig-plate,.resume-film,.resume-pose,.resume-film-poster) {display:none}
 .editorial-cover:not(.crew-view) .cover-ground {visibility:hidden}
+.editorial-cover:not(.crew-view)[data-poster-ready="false"]:not([data-rig-ready="true"]:is([data-still-ready="true"],[data-plate-video-ready="true"])) .cover-ground {visibility:visible}
 .editorial-cover {touch-action:pan-y pinch-zoom}
 .editorial-cover .touch-hint {display:none}
 @media (hover:none), (pointer:coarse) {
@@ -1623,7 +1627,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 @media (min-aspect-ratio:16/9), (orientation:portrait) {
   .editorial-cover .resume-expression {object-position:center 20%}
 }
-.editorial-cover:not([data-rig-ready="true"]) :is(.resume-cheek,.resume-expression),
+.editorial-cover:not([data-rig-ready="true"]:is([data-still-ready="true"],[data-plate-video-ready="true"])) :is(.resume-cheek,.resume-expression),
 .editorial-cover.crew-view :is(.resume-cheek,.resume-expression) {display:none}
 @media print { .editorial-cover :is(.resume-cheek,.resume-expression) {display:none} }
 
