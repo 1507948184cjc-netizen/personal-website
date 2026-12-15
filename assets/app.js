@@ -3936,7 +3936,7 @@ const planetPaper = (() => {
     const clips=[];
     let covered=false,painted=false,leaving=false,hold,release;
     function play(node,keys,duration,easing){
-      const a=node.animate(keys,{duration,fill:'both',easing});
+      const a=node.animate(keys,{duration:duration*1.3,fill:'both',easing});
       clips.push(a);return a;
     }
     function finish(){
@@ -3980,7 +3980,7 @@ const planetPaper = (() => {
         unveil();
       },()=>{});
       // A browser that suspends animations must still leave an operable dialog.
-      release=setTimeout(finish,3400);
+      release=setTimeout(finish,4100);
     }
     layer.addEventListener('click',finish,opts);
     dialog.addEventListener('close',finish,opts);
@@ -4049,10 +4049,27 @@ function createPlanetTour(dialog, names, notes, reduce, callbacks, signal) {
     prev.disabled=id===0;next.disabled=id===route.length-1;
     $('.tour-hint').textContent=id===route.length-1?'已到最后一站，向上滚动可以返航':'滚动或上下滑动，飞往下一站';
   }
+  let arrowFlight=null;
+  function interruptArrow(){arrowFlight=null;}
+  for(const event of ['wheel','pointerdown','touchstart']){
+    track.addEventListener(event,interruptArrow,{passive:true,signal});
+  }
   function pose(dt,maxZoom){
     if(!active)return null;
+    if(arrowFlight){
+      const {from,to,start,duration}=arrowFlight;
+      const u=clamp((performance.now()-start)/duration);
+      // Keep the camera and the scroll position together so a gesture can take over.
+      progress=goal=from+(to-from)*(.65*u+.35*ease(u));
+      track.scrollTop=span*progress/route.length;
+      if(u<1)callbacks.schedule();
+      else arrowFlight=null;
+    }
     const diff=goal-progress;
-    progress+=Math.abs(diff)<.001||reduce.matches?diff:diff*(1-Math.exp(-dt/83));
+    // Limit speed on short hops, but let a long jump catch up smoothly.
+    const stepLimit=dt/730*Math.max(1,Math.abs(diff));
+    const follow=diff*(1-Math.exp(-dt/125));
+    progress+=Math.abs(diff)<.001||reduce.matches?diff:Math.max(-stepLimit,Math.min(stepLimit,follow));
     if(Math.abs(goal-progress)>.0001)callbacks.schedule();
     const i=Math.min(route.length-1,Math.floor(progress)),t=progress-i;
     const a=i?route[i-1]:origin,b=route[i];
@@ -4069,19 +4086,27 @@ function createPlanetTour(dialog, names, notes, reduce, callbacks, signal) {
   }
   function measure(){
     lastWidth=track.clientWidth;
-    const length=Math.max(330,Math.round(track.clientHeight*.79))*route.length;
+    const length=Math.max(440,Math.round(track.clientHeight*1.05))*route.length;
     track.firstElementChild.style.height='calc(100% + '+length+'px)';
     span=track.scrollHeight-track.clientHeight;
     track.scrollTop=span*goal/route.length;
   }
-  function go(step){
+  function go(step,byArrow=false){
     if(!active)return;
     const n=Math.max(1,Math.min(route.length,step));
+    if(byArrow&&!reduce.matches&&Math.abs(n-progress)>.001){
+      if(arrowFlight?.to===n)return;
+      arrowFlight={from:progress,to:n,start:performance.now(),duration:1750*Math.min(1.4,Math.max(.35,Math.abs(n-progress)))};
+      track.scrollTo({top:span*progress/route.length,behavior:'instant'});
+      callbacks.schedule();
+      return;
+    }
+    interruptArrow();
     track.scrollTo({top:span*n/route.length,behavior:reduce.matches?'instant':'smooth'});
   }
   function close(focus=true){
     if(!active)return;
-    active=false;track.hidden=panel.hidden=true;
+    interruptArrow();active=false;track.hidden=panel.hidden=true;
     dialog.classList.remove('touring');toggle.setAttribute('aria-pressed','false');
 
     callbacks.end(origin,current);
@@ -4097,12 +4122,12 @@ function createPlanetTour(dialog, names, notes, reduce, callbacks, signal) {
   }
   toggle.addEventListener('click',()=>active?close():start(),{signal});
   track.addEventListener('scroll',()=>{
-    if(!active||!span)return;
+    if(!active||!span||arrowFlight)return;
     goal=clamp(track.scrollTop/span)*route.length;
     if(reduce.matches)goal=Math.max(1,Math.round(goal));
     callbacks.schedule();
   },{passive:true,signal});
-  prev.onclick=()=>go(current);next.onclick=()=>go(current+2);
+  prev.onclick=()=>go(current,true);next.onclick=()=>go(current+2,true);
   $('.tour-actions [data-visit]').onclick=()=>{
     const id=current;close(false);callbacks.visit(id);
   };
@@ -4110,7 +4135,7 @@ function createPlanetTour(dialog, names, notes, reduce, callbacks, signal) {
     if(!active)return;
     if(e.key==='Escape'){e.preventDefault();close();return;}
     const key={ArrowLeft:current,ArrowUp:current,PageUp:current,ArrowRight:current+2,ArrowDown:current+2,PageDown:current+2,Home:1,End:route.length}[e.key];
-    if(key!==undefined){e.preventDefault();go(key);}
+    if(key!==undefined){e.preventDefault();go(key,e.key.startsWith("Arrow"));}
   },{signal});
   window.addEventListener('resize',()=>{
     if(active&&(track.clientWidth!==lastWidth||!matchMedia('(pointer:coarse)').matches))measure();
