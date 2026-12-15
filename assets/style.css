@@ -2364,6 +2364,9 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   [data-theme="dark"] .theme-stars {opacity:1;transform:translateY(0)}
   [data-theme="dark"] .theme-orbit {transform:translateX(100%)}
   [data-theme="dark"] .theme-moon {transform:translateX(0) rotate(0deg)}
+  #main .home-resume[data-theme-snap] :is(.resume-flow,.resume-end,.resume-bar,.profile-intro,.profile-actions) :not(.theme-cycle,.theme-cycle *) {
+    transition:none!important;
+  }
   @media (prefers-reduced-motion:no-preference) {
     .theme-orbit,.theme-moon {transition:transform 280ms cubic-bezier(.77,0,.175,1)}
     .theme-sky::before {transition:opacity 250ms ease}
