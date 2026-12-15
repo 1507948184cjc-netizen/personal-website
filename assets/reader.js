@@ -2357,7 +2357,7 @@ function attachFoil(main){
   const events=new AbortController(),opts={signal:events.signal,passive:true};
   const surfaces=main.querySelectorAll([
     '.sky-header :is(.sky-nav a,.cover-cv,.intro-play)', '.cover-menu > summary',
-    '.cover-tools > :is(a,button)', '.resume-bar :is(a,button)', '.profile-actions :is(a,button)', '#interest-travel .album-open',
+    '.cover-tools > :is(a,button)', '.resume-jumps :is(a,button)', '.profile-actions :is(a,button)', '#interest-travel .album-open',
     '.home-resume .project-library-link', '.resume-end nav :is(a,button)',
     '.home-resume .case-open','.home-resume .coding-copy footer span'
   ].join(','));
@@ -3133,7 +3133,12 @@ function attachCardStacks(main){
      const controls=document.createElement('script');
      controls.src=document.querySelector('script[data-resume-runtime]').dataset.controls;
      controls.fetchPriority='high';
-     controls.onload=enhance;
+     controls.onload=()=>{
+       // Cached controls can beat the first portrait. Zero-size cards would
+       // all look overlapped and lose their content and blur until scrolling.
+       if(root.hasAttribute('data-cover-first'))document.addEventListener('resume-flow-ready',enhance,{once:true});
+       else enhance();
+     };
      document.head.append(controls);
      document.dispatchEvent(new Event('resume-cover-mounted'));
    }else enhance();
