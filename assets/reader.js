@@ -3016,7 +3016,7 @@ function attachCardStacks(main){
      const stopTurn=attachCompanion(main.querySelector('.astronaut-shot'));
      dispose=()=>{stopIntroFilm();stopTurn();stopPlanet();stopDeck?.();};
    }
-   const stopAppearance=route==='/'?null:mountAppearanceControls(header);
+   const stopAppearance=mountAppearanceControls(route==='/'?main.querySelector('.resume-bar'):header.querySelector('.top'));
    const stopIcons=ResumeSketch.mount(document.body,()=>{
      const menu=main.querySelector('.cover-menu[open]');
      closeCoverMenu(true);

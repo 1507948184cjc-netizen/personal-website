@@ -2288,22 +2288,28 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 /* Preserve the full 44px touch target around the compact header switch. */
 @media screen {
   .theme-switch-slot {display:contents}
-  .hdr #appearance.theme-cycle {padding:0;background:none;--key-face:transparent}
-  .hdr #appearance > svg {display:none}
-  .hdr #appearance .theme-track {
+  /* Balance the switch on wide screens so the four links stay centred. */
+  @media(min-width:701px){
+    .resume-bar:has(.theme-switch-slot)::before {
+      content:"";flex:0 1 clamp(66px,6.3vw,86px);
+    }
+  }
+  .theme-switch-slot #appearance.theme-cycle {padding:0;background:none;--key-face:transparent}
+  .theme-switch-slot #appearance > svg {display:none}
+  .theme-switch-slot #appearance .theme-track {
     display:block;position:relative;flex:none;width:100%;height:1em;font-size:22px;
     border-radius:999px;background:linear-gradient(#33495c,#73899a 50%,#fff 97%);
     pointer-events:none;forced-color-adjust:none;
   }
 
-  .hdr .theme-button.theme-cycle {
+  .theme-switch-slot .theme-button.theme-cycle {
     box-shadow:none!important;
     width:clamp(66px,6.3vw,86px);padding:0;
   }
-  @media(max-width:700px){.hdr .theme-button.theme-cycle {width:44px}}
-  @media(min-width:701px){.hdr #appearance.theme-cycle .theme-track {font-size:clamp(30px,3vw,40px)}}
-  .hdr .theme-button.theme-cycle:focus-visible {outline:none}
-  .hdr .theme-button.theme-cycle:focus-visible .theme-track {outline:2px solid var(--orbit-ink);outline-offset:2px}
+  @media(max-width:700px){.theme-switch-slot .theme-button.theme-cycle {width:44px}}
+  @media(min-width:701px){.theme-switch-slot #appearance.theme-cycle .theme-track {font-size:clamp(30px,3vw,40px)}}
+  .theme-switch-slot .theme-button.theme-cycle:focus-visible {outline:none}
+  .theme-switch-slot .theme-button.theme-cycle:focus-visible .theme-track {outline:2px solid var(--orbit-ink);outline-offset:2px}
   .theme-sky {
     position:absolute;inset:1px;border-radius:inherit;overflow:hidden;isolation:isolate;
     background:#54a5d5;
@@ -2313,8 +2319,8 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   }
   .theme-sky::before {background:#0b1014;opacity:0}
   .theme-sky::after {box-shadow:inset .025em .055em .085em #06121ece}
-  .hdr .theme-cycle[data-press] .theme-sky::after {box-shadow:inset .025em .1em .15em #06121eed}
-  .hdr #appearance.theme-cycle .theme-track .theme-sky svg {
+  .theme-switch-slot .theme-cycle[data-press] .theme-sky::after {box-shadow:inset .025em .1em .15em #06121eed}
+  .theme-switch-slot #appearance.theme-cycle .theme-track .theme-sky svg {
     position:absolute;inset:0;width:100%;height:100%;stroke:none;fill:white;
   }
   .theme-stars {opacity:0;transform:translateY(-16%)}
@@ -2354,7 +2360,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   }
   @media (prefers-reduced-motion:no-preference) {
     /* Give even a quick tap immediate depth, then use the normal spring on release. */
-    .hdr .theme-cycle[data-press="pointer"] {transition-property:box-shadow!important}
+    .theme-switch-slot .theme-cycle[data-press="pointer"] {transition-property:box-shadow!important}
     .theme-orbit,.theme-moon {transition:transform 280ms cubic-bezier(.77,0,.175,1)}
     .theme-sky::before {transition:opacity 250ms ease}
     .theme-stars,.theme-clouds {transition:transform 280ms ease-in-out,opacity 250ms ease-in-out}
