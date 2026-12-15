@@ -2772,10 +2772,18 @@ function attachPortfolioMotion(main){
   }
   return ()=>{events.abort();observer?.disconnect();cancelAnimationFrame(frame);marker.remove();arrivals.forEach(tween=>tween.revert());arrivals.clear();};
 }
+// In WebKit the continuous edge and the stack cut share the same CSS path.
+const shapedClips=!CSS.supports('corner-shape','superellipse(1.55)') &&
+  CSS.supports('clip-path','shape(from 0 0,line to 1px 1px,close)');
 // A text-free lip may extend under the next curved corner. Clip all
 // partially readable cards at the seam so letters cannot bleed through.
 function clipStackCard(card,overlap,covered){
   const inset=Math.ceil(overlap)-(covered?12:0);
+  if(shapedClips){
+    const cut=inset>0?inset+'px':'';
+    if(card.style.getPropertyValue('--stack-cut')!==cut)card.style.setProperty('--stack-cut',cut);
+    return;
+  }
   const clip=inset>0 ? 'inset(-14px -35px '+inset+'px -65px)' : '';
   if(card.style.clipPath!==clip)card.style.clipPath=clip;
 }
