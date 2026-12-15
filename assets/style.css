@@ -1877,6 +1877,18 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     background:var(--paper);
   }
   .tool-project--comparison .tool-project-lead {border-style:dashed}
+  .tool-project-recording {
+    min-width:0;
+    align-self:center;
+    padding:clamp(12px,1.6vw,22px);
+  }
+  .tool-project-recording .tool-film figcaption {font-size:.92rem;line-height:1.65}
+  #main .tool-project > .tool-project-showcase {
+    width:100%;
+    max-width:1040px;
+    margin:clamp(24px,4vw,58px) auto 0;
+    border:1px solid var(--line);
+  }
   .tool-project--drawing .tool-project-lead .pagehead.tool-project-hero,
   .tool-project--comparison .tool-project-lead .pagehead.tool-project-hero {
     display:flex;
@@ -2086,6 +2098,22 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     .tool-project--comparison .tool-project-showcase {border-top-style:dashed}
     .tool-project-facts {max-width:35em;margin-top:20px}
     .tool-project-section-head {grid-template-columns:1fr;align-items:start;gap:7px}
+    .tool-project .tool-project-lead:has(> .tool-project-recording) {padding:var(--tool-inline-pad)}
+    .tool-project .tool-project-lead:has(> .tool-project-recording) .pagehead.tool-project-hero {display:contents}
+    .tool-project .tool-project-recording {grid-row:2;padding:16px 0 0;margin-inline:-8px}
+    .tool-project-lead:has(> .tool-project-recording) .tool-project-facts > div {padding-inline:6px}
+  }
+
+  @media(max-width:860px) and (max-height:480px) and (orientation:landscape) {
+    .tool-project:has(.tool-project-recording) .tool-project-crumb {margin-top:8px}
+    .tool-project .tool-project-lead:has(> .tool-project-recording) {
+      margin-top:8px;
+      grid-template-columns:minmax(0,.82fr) minmax(0,1fr);
+      column-gap:18px;
+      align-items:start;
+    }
+    .tool-project .tool-project-recording {grid-area:1 / 2 / span 3;margin:0;padding:0;align-self:start;max-width:max(224px,calc((100svh - 164px)*5/3))}
+    .tool-project-lead:has(> .tool-project-recording) .project-files {grid-column:1/-1}
   }
 
   @media(max-width:660px) {
