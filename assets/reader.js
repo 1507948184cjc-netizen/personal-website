@@ -2834,6 +2834,7 @@ function attachChapterCovers(main){
     covers.forEach((entry,i)=>{
       if(entry.open===amounts[i])return;
       entry.open=amounts[i];
+      entry.cover.toggleAttribute('data-folded',entry.open<1);
       entry.cover.style.setProperty('--open',entry.open.toFixed(4));
     });
   }
