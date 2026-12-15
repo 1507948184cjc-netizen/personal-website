@@ -2314,7 +2314,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .theme-button.theme-cycle:focus-visible .theme-track {
     outline:2px solid var(--orbit-ink);outline-offset:1px;
   }
-  #main .sky-header .theme-button.theme-cycle:focus-visible .theme-track {outline-color:#d4efff}
+  #main .cover-tools .theme-button.theme-cycle:focus-visible .theme-track {outline-color:#d4efff}
   .theme-sky {
     position:absolute;inset:1px;border-radius:inherit;overflow:hidden;isolation:isolate;
     background:#54a5d5;
@@ -2422,7 +2422,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     font-size:16px;font-weight:600;gap:4px;color:inherit;line-height:1.3;
     text-shadow:0 1px 4px #091a32;
   }
-  #main .sky-header .theme-button {
+  #main .cover-tools .theme-button {
     pointer-events:auto;position:relative;
     color:var(--orbit-ink);
   }
@@ -2666,7 +2666,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   body:not(.portrait-home) .footer {margin-top:clamp(32px,5vw,76px)}
   @media (hover:hover) and (pointer:fine) {
     #main .skill-case-links a:hover strong,#main .works-page .filter a:not(.sel):hover {text-decoration:underline;text-underline-offset:4px}
-    #main .editorial-cover .sky-nav a:hover,#main .sky-header .theme-button:hover {color:#ffe0ad}
+    #main .editorial-cover .sky-nav a:hover,#main .cover-tools .theme-button:hover {color:#ffe0ad}
   }
 }
 @media screen and (max-width:900px) {
@@ -3115,7 +3115,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .editorial-cover .cover-tools .tracking-toggle[aria-pressed="true"] {
     background:linear-gradient(#14263c,#253e59);--key-depth:1px;
   }
-  #main .editorial-cover :is(.sky-header .theme-button,.sky-header .cover-cv,.cover-menu:not([open]) summary) {
+  #main .editorial-cover :is(.cover-tools .theme-button,.sky-header .cover-cv,.cover-menu:not([open]) summary) {
     background:var(--key-face);border-radius:999px;
   }
   #main .editorial-cover .sky-nav a {
@@ -3644,6 +3644,9 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .editorial-cover .cover-tools:has(.intro-play) {
     grid-template-columns:max-content minmax(0,1fr) auto minmax(0,1fr) max-content;
   }
+  #main .editorial-cover .cover-tools .theme-button {
+    justify-self:end;margin-inline-end:clamp(6px,1vw,12px);
+  }
   #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-column:5}
   #main .editorial-cover .cover-tools .intro-play {
     position:relative;justify-self:start;pointer-events:auto;display:inline-flex;
@@ -3663,27 +3666,33 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 }
 @media screen and (min-width:701px) and (max-width:989px) {
   #main .editorial-cover .cover-tools:has(.intro-play) {
-    grid-template-columns:max-content max-content 1fr max-content;
+    grid-template-columns:max-content max-content 1fr max-content max-content;
   }
-  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-column:4}
   #main .editorial-cover .cover-tools .intro-play {margin-left:9px;padding-inline:13px}
   #main .editorial-cover .cover-tools .intro-play small {display:none}
 }
-@media screen and (min-width:701px) and (max-width:750px) {
+@media screen and (min-width:701px) and (max-width:800px) {
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {
-    gap:6px;padding-inline:11px;font-size:15px;
+    gap:6px;padding-inline:9px;
   }
 }
+@media screen and (min-width:701px) and (max-width:750px) {
+  #main .editorial-cover .cover-tools .resume-scroll {gap:6px;padding-right:9px}
+  #main .editorial-cover .cover-tools .intro-play {margin-left:6px;padding-inline:8px}
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {padding-inline:8px;gap:4px;font-size:15px}
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle::before {content:none}
+}
 @media screen and (max-width:700px) {
-  #main .editorial-cover .cover-tools:has(.intro-play) {grid-template-columns:max-content 1fr;gap:9px 6px}
+  #main .editorial-cover .cover-tools:has(.intro-play) {grid-template-columns:max-content 1fr max-content;gap:9px 6px}
   #main .editorial-cover .cover-tools .intro-play {
-    grid-area:1/1;margin:0;min-height:46px;gap:6px;padding:0 12px;font-size:15px;
+    grid-area:1/1/2/3;margin:0;min-height:46px;gap:6px;padding:0 12px;font-size:15px;
   }
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {
-    grid-area:1/2;justify-self:end;min-height:46px;gap:6px;padding-inline:10px;font-size:clamp(13px,3.7vw,16px);
+    grid-area:1/2/2/-1;justify-self:end;min-height:46px;gap:6px;padding-inline:10px;font-size:clamp(13px,3.7vw,16px);
   }
   #main .editorial-cover .cover-tools:has(.intro-play) .resume-scroll {grid-area:2/1}
-  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-area:2/2}
+  #main .editorial-cover .cover-tools .theme-button {grid-area:2/2;margin:0}
+  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-area:2/3}
 }
 @media screen and (max-width:375px) {
   #main .editorial-cover .cover-tools .intro-play small {display:none}
@@ -3691,19 +3700,25 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle::before {content:none}
 }
 @media screen and (orientation:landscape) and (max-height:600px) and (min-width:510px) and (max-width:700px) {
-  #main .editorial-cover .cover-tools:has(.intro-play) {grid-template-columns:auto auto 1fr auto}
+  #main .editorial-cover .cover-tools:has(.intro-play) {grid-template-columns:auto auto 1fr auto auto}
   #main .editorial-cover .cover-tools:has(.intro-play) .resume-scroll {grid-area:1/1}
   #main .editorial-cover .cover-tools .intro-play {grid-area:1/2;padding-inline:9px;font-size:14px}
   #main .editorial-cover .cover-tools .intro-play small {display:none}
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {
     grid-area:1/3;justify-self:center;gap:4px;padding-inline:7px;font-size:13px;
   }
-  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-area:1/4}
+  #main .editorial-cover .cover-tools .theme-button {grid-area:1/4}
+  #main .editorial-cover .cover-tools:has(.intro-play) .planet-gate {grid-area:1/5}
 }
-@media screen and (orientation:landscape) and (min-width:510px) and (max-width:614px) {
-  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle :is(.mouse-hint,.touch-hint) {display:none}
+@media screen and (orientation:landscape) and (max-height:600px) and (min-width:510px) and (max-width:664px) {
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle :is(.mouse-hint,.touch-hint,.unlock-hint) {display:none}
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {min-width:44px}
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle::before {content:none}
+}
+@media screen and (max-width:355px), screen and (orientation:landscape) and (min-width:510px) and (max-width:535px) {
+  #main .editorial-cover .cover-tools:has(.intro-play) {column-gap:4px}
+  #main .editorial-cover .cover-tools .resume-scroll {padding-inline:3px 7px;gap:3px}
+  #main .editorial-cover .cover-tools .planet-gate {padding-right:5px;gap:2px}
 }
 html:has(#intro-film[open]) {overflow:hidden}
 #intro-film::backdrop {background:#02040a}
