@@ -6208,11 +6208,11 @@ function attachCardStacks(main){
      const stopTurn=attachCompanion(main.querySelector('.astronaut-shot'));
      dispose=()=>{stopIntroFilm();stopTurn();stopPlanet();stopDeck?.();};
    }
-   mountAppearanceControls(main,header);
+   const stopAppearance=mountAppearanceControls(main,header);
    const stopIcons=ResumeSketch.mount(document.body),stopFoil=attachFoil(main);
    const stopIconPreview=attachIconPreview(main),stopTrips=attachTravelPreview(main);
    const stopStacks=attachCardStacks(main),stopPage=dispose,stopMotion=attachPortfolioMotion(main),stopPreviews=attachWorkMotion(main);
-   dispose=()=>{categoryObserver?.disconnect();stopIconPreview();stopTrips?.();stopIcons();stopFoil();stopStacks();stopPreviews();stopMotion();stopPage?.();};
+   dispose=()=>{categoryObserver?.disconnect();stopIconPreview();stopTrips?.();stopIcons();stopFoil();stopAppearance();stopStacks();stopPreviews();stopMotion();stopPage?.();};
    const menu=header.querySelector('.menu');menu.onclick=()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));header.querySelector('nav').classList.toggle('open',open);};
    document.querySelectorAll('[data-print]').forEach(btn=>btn.onclick=()=>{closeCoverMenu(true);window.print();});
    for(const ph of main.querySelectorAll('.photos')){const bar=ph.querySelector('.gallery-tools');bar.hidden=false;const figs=[...ph.querySelectorAll('figure')];figs.forEach((f,i)=>f.hidden=i!==0);bar.onclick=e=>{let btn=e.target.closest('[data-photo]');if(!btn)return;let ix=Number(btn.dataset.photo);figs.forEach((f,i)=>f.hidden=i!==ix);bar.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===ix)));};}
