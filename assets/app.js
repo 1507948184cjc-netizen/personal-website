@@ -5361,9 +5361,9 @@ function attachIntroFilm(cover) {
   const launch = document.createElement('button');
   launch.type = 'button';
   launch.className = 'intro-play';
-  launch.setAttribute('aria-label', '播放个人短片《从毫米到公里》，约 28 秒');
+  launch.setAttribute('aria-label', '播放个人短片《从毫米到公里》，约 30 秒');
   launch.setAttribute('aria-haspopup', 'dialog');
-  launch.innerHTML = portfolioIcons.play+'个人短片<small aria-hidden="true">00:28</small>';
+  launch.innerHTML = portfolioIcons.play+'个人短片<small aria-hidden="true">00:30</small>';
   cover.querySelector('.resume-scroll').after(launch);
 
   const dialog = document.createElement('dialog');
@@ -5375,7 +5375,7 @@ function attachIntroFilm(cover) {
     '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>'+
     '<div class="intro-screen"><video playsinline controls preload="none" aria-label="陈嘉琛的个人短片" aria-describedby="intro-description"></video>'+
     '<div class="intro-info"><span role="status"></span><button type="button" hidden>重试</button></div></div>'+
-    '<p hidden id="intro-description">配乐短片，无旁白。铅笔勾出七槽泡壳的展开图。七枚骰子入槽，特写标出站脚与连通槽的间距，平盖合拢。陈嘉琛用 22 种箱规覆盖 1,949 种 SKU。接着是他独立开发的刀线工作台，飞机盒从平面折成立体。镜头扫过 180 枚桌游图标中的代表作品，米宝轮廓衔接到获得 LongPack 周年徽章设计比赛一等奖的四枚奖章。0.9 毫米厚的 PET 片材边缘化作山路，串起 246.72 公里的环太湖骑行、巴黎晚霞、四姑娘山和布达佩斯国会大厦夜景。快门合上，星空中出现陈嘉琛和片名《从毫米到公里》。</p>';
+    '<p hidden id="intro-description">配乐短片，无旁白。七枚骰子落入各自的槽位。三维示意中，《考古寻宝》B 处的槽底抬高，槽深从 29.2 毫米减至 15 毫米。《灵魂之歌》的两叠卡牌落入净深 28 毫米的卡槽。托盘四角与装箱方案的外框重合，陈嘉琛用 22 种箱规覆盖 1,949 种 SKU。外箱轮廓对准他独立开发的刀线工作台中的展开图，飞机盒折起并合盖。镜头从盒形图标拉远，扫过 180 枚桌游图标中的代表作品，米宝轮廓衔接到获得 LongPack 周年徽章设计比赛一等奖的四枚奖章。0.9 毫米厚的 PET 片材边缘化作山路，串起 246.72 公里的环太湖骑行、巴黎晚霞、四姑娘山和布达佩斯国会大厦夜景。快门合上，星空中出现陈嘉琛和片名《从毫米到公里》。</p>';
   const screen = dialog.querySelector('.intro-screen');
   const video = dialog.querySelector('video');
   const status = dialog.querySelector('[role="status"]');
