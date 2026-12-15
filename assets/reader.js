@@ -172,7 +172,7 @@ function resumeLead(homepage=false){
     '<p class="profile-bio">我曾任上海朗印助理包装工程师，用 UG/NX 设计了 <strong>22 款吸塑内托</strong>，在《阿凡达》项目中用 22 种箱规覆盖 1949 种 SKU。工作之余，我用 Codex 独立开发了装箱规划器、CUTT 和刀线工作台。</p>'+
     '<div class="profile-actions"><a class="email-button" aria-label="邮件联系我" href="mailto:1507948184@qq.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg><span>邮件联系<span class="full-label">我</span></span></a>'+
     '<a class="cv-file-link" data-resume-pdf aria-label="下载简历 PDF" href="assets/chen-jiachen-resume.pdf?v=061a7e4c9700" download="陈嘉琛_个人简历.pdf">'+portfolioIcons['arrow-down']+'<span><span class="full-label">下载</span>简历 PDF</span></a>'+
-    (!homepage?'<button type="button" data-print aria-label="打印简历">'+portfolioIcons.printer+'<span>打印<span class="full-label">简历</span></span></button>':'')+'</div></div>'+
+    (!homepage?'<button type="button" data-print aria-label="打印简历">'+portfolioIcons.printer+'<span>打印简历</span></button>':'')+'</div></div>'+
     '<nav class="proof-list" aria-label="精选案例">'+proofs+'</nav></header>';
 }
 const resumeInterests=[
@@ -2817,19 +2817,19 @@ function attachChapterCovers(main){
   if(!flow)return;
   const nav=main.querySelector('.resume-bar')||document.querySelector('.hdr');
   const covers=Array.from(flow.querySelectorAll('.chapter-cover'),cover=>({
-    cover,space:cover.nextElementSibling,open:1
+    cover,space:cover.nextElementSibling,open:1,pin:0
   }));
   if(!covers.length)return;
   const events=new AbortController();
   const options={passive:true,signal:events.signal};
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  let frame=0,pin=0;
+  let frame=0;
   function draw(){
     frame=0;
-    const amounts=covers.map(({space})=>{
+    const amounts=covers.map(({space,pin})=>{
       if(reduced.matches)return 1;
       const {height,bottom}=space.getBoundingClientRect();
-      return Math.max(0,Math.min(1,(bottom-pin)/height));
+      return height?Math.max(0,Math.min(1,(bottom-pin)/height)):1;
     });
     covers.forEach((entry,i)=>{
       if(entry.open===amounts[i])return;
@@ -2841,8 +2841,9 @@ function attachChapterCovers(main){
     const style=nav&&getComputedStyle(nav);
     const height=style&&['sticky','fixed'].includes(style.position)?nav.getBoundingClientRect().height:0;
     flow.style.setProperty('--chapter-nav',height+'px');
-    const first=covers[0].cover;
-    pin=parseFloat(getComputedStyle(first).top)+first.getBoundingClientRect().height;
+    for(const item of covers){
+      item.pin=parseFloat(getComputedStyle(item.cover).top)+item.cover.getBoundingClientRect().height;
+    }
     draw();
   }
   function schedule(){
@@ -2850,9 +2851,10 @@ function attachChapterCovers(main){
   }
   flow.setAttribute('data-chapters','');
   const observer=new ResizeObserver(measure);
-  if(nav)observer.observe(nav);
+  // A notch or rotating the phone may only change the bar's padding.
+  if(nav)observer.observe(nav,{box:'border-box'});
   observer.observe(flow);
-  observer.observe(covers[0].cover);
+  for(const {cover} of covers)observer.observe(cover);
   reduced.addEventListener('change',measure,options);
   window.addEventListener('resize',measure,options);
   window.addEventListener('scroll',schedule,options);
@@ -2977,7 +2979,7 @@ function attachCardStacks(main){
   const observer=new ResizeObserver(resizeStacks);
   if(lastTool)observer.observe(lastTool);
   const bar=main.querySelector('.resume-bar');
-  if(bar)observer.observe(bar);
+  if(bar)observer.observe(bar,{box:'border-box'});
   for(const {grid,refresh,timeline} of stacks){
     if(timeline){
       sizeTimeline(grid,timeline);

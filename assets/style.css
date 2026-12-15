@@ -3981,12 +3981,16 @@ html:has(#intro-film[open]) {overflow:hidden}
     --chapter-nav:0px;--chapter-gap:8px;--compact:52px;
     --chapter-height:clamp(166px,15vw,206px);
     --chapter-pin:calc(var(--chapter-nav) + var(--chapter-gap));
-    --travel:calc(var(--chapter-height) - var(--compact));
-    --stack-pin:calc(var(--chapter-pin) + var(--compact) + 12px);
+    --card-gap:12px;
     --chapter-pad:clamp(26px,3.5vw,52px);
     --title-size:clamp(30px,3.25vw,44px);--shrink:.51;
     --art-scale:.235;--label-lift:28px;
   }
+  #main .resume-flow [data-chapter] {
+    --travel:calc(var(--chapter-height) - var(--compact));
+    --stack-pin:calc(var(--chapter-pin) + var(--compact) + var(--card-gap));
+  }
+  #main .resume-flow #projects {--compact:56px}
   #main .resume-flow :is(.cv-jobs,.cv-education) {--entry-top:var(--stack-pin)}
   #main .resume-flow :is(#projects .packaging-cases,#tools .coding-grid) {--case-top:var(--stack-pin)}
   #main .resume-flow :is(.cv-skills,.hobby-scenes) :is(a,button) {scroll-margin-top:var(--stack-pin)}
@@ -4035,7 +4039,7 @@ html:has(#intro-film[open]) {overflow:hidden}
   html[data-theme] body #main .resume-flow .chapter-cover {
     --open:1;--reveal:clamp(0,(var(--open) - .32) * 2.6,1);
     --lift-y:calc(var(--open) * var(--travel) * .5);
-    --left:calc(22px + (var(--chapter-pad) - 22px) * var(--open));
+    --shift-x:calc((22px - var(--chapter-pad)) * (1 - var(--open)));
     display:block;position:relative;z-index:3;top:0;
     height:var(--compact);padding:0;margin:0;border:0;
   }
@@ -4059,8 +4063,8 @@ html:has(#intro-film[open]) {overflow:hidden}
     opacity:calc(.46 * var(--open));
   }
   #main .chapter-caption {
-    position:absolute;top:calc(var(--compact) / 2);left:var(--left);
-    transform:translateY(calc(-50% + var(--lift-y) - var(--label-lift)));
+    position:absolute;top:calc(var(--compact) / 2);left:var(--chapter-pad);
+    transform:translate(var(--shift-x),calc(-50% + var(--lift-y) - var(--label-lift)));
     opacity:var(--reveal);display:flex;align-items:center;gap:12px;
     color:var(--chapter-label);font:650 13px/1.1 system-ui,sans-serif;
     letter-spacing:.14em;text-transform:uppercase;
@@ -4070,9 +4074,9 @@ html:has(#intro-film[open]) {overflow:hidden}
   }
   #main .chapter-caption b::after {content:"";width:34px;height:1px;background:currentColor;opacity:.62}
   html[data-theme] body #main .resume-flow .chapter-cover h2 {
-    position:absolute;top:calc(var(--compact) / 2);left:var(--left);
+    position:absolute;top:calc(var(--compact) / 2);left:var(--chapter-pad);
     transform-origin:left center;
-    transform:translateY(calc(-50% + var(--lift-y) + 13px * var(--open)))
+    transform:translate(var(--shift-x),calc(-50% + var(--lift-y) + 13px * var(--open)))
       scale(calc(var(--shrink) + (1 - var(--shrink)) * var(--open)));
     font-size:var(--title-size);line-height:1.2;letter-spacing:-.025em;
     font-weight:780;color:var(--title-ink);white-space:nowrap;padding:0;margin:0;
@@ -4090,9 +4094,11 @@ html:has(#intro-film[open]) {overflow:hidden}
     right:24%;opacity:var(--reveal);
   }
   html[data-theme] body #main #projects .chapter-cover .project-library-link {
-    position:absolute;left:auto;right:var(--left);top:calc(var(--compact) / 2);
-    transform:translateY(calc(-50% + var(--lift-y)));min-height:44px;white-space:nowrap;
+    position:absolute;left:auto;right:var(--chapter-pad);top:calc(var(--compact) / 2);
+    transform:translate(calc(-1 * var(--shift-x)),calc(-50% + var(--lift-y)));min-height:44px;white-space:nowrap;
     color:var(--title-ink);font-weight:650;
+    /* The cover owns transform. Keep tap feedback without trailing the scroll. */
+    transition-property:translate,scale,box-shadow,color,border-color,background-color;
   }
   #main #projects .chapter-cover a:focus-visible {outline:2px solid currentColor;outline-offset:-2px}
   @media(max-width:1080px) {
@@ -4102,11 +4108,12 @@ html:has(#intro-film[open]) {overflow:hidden}
   @media(max-width:800px) {
     #main .resume-flow {
       --chapter-height:clamp(130px,32vw,154px);--compact:44px;--chapter-gap:5px;
-      --stack-pin:calc(var(--chapter-pin) + var(--compact) + 9px);
+      --card-gap:9px;
       --chapter-pad:clamp(15px,4.4vw,24px);--label-lift:18px;
       --title-size:clamp(20px,5.9vw,28px);--shrink:.73;--art-scale:.33;
     }
-    html[data-theme] body #main .resume-flow .chapter-cover {--left:var(--chapter-pad)}
+    html[data-theme] body #main .resume-flow .chapter-cover {--shift-x:0px}
+    #main .resume-flow #projects {--chapter-height:154px}
     #main .chapter-art {right:2.5%}
     #main .chapter-caption,#main .chapter-caption b {font-size:10.5px;gap:7px;letter-spacing:.09em}
     #main .chapter-caption b::after {width:19px}
@@ -4115,11 +4122,12 @@ html:has(#intro-film[open]) {overflow:hidden}
     }
     #main .chapter-cover h2 i {display:none}
     #main #projects .chapter-art {
-      right:var(--left);height:calc(var(--chapter-height) - 50px);
-      transform:translateY(calc(-50% + var(--lift-y) - 18px)) scale(calc(.33 + .67 * var(--open)));
+      right:calc(var(--chapter-pad) + 10px);height:calc(var(--chapter-height) - 66px);
+      opacity:clamp(0,(var(--open) - .58) * 3,1);
+      transform:translateY(calc(-50% + var(--lift-y) - 25px)) scale(calc(.33 + .67 * var(--open)));
     }
     html[data-theme] body #main #projects .chapter-cover .project-library-link {
-      transform:translateY(calc(-50% + var(--open) * (var(--travel) - 3px)));
+      transform:translateY(calc(-50% + var(--open) * (var(--travel) - 4px)));
       font-size:14px;
     }
   }
