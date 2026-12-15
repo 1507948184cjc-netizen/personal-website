@@ -2962,31 +2962,32 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 @media screen {
   html[data-theme] body {
     isolation:isolate;
-    --frost-base:#f5fbff;
+    /* Derived from the timeline blue #427cb6. Keep the sky subdued behind text. */
+    --frost-base:#bad8f6;
     --frost-strength:.215;
     --frost-blur:clamp(5px,.54vw,9px);
     --frost-veil:
-      linear-gradient(180deg,rgba(233,245,255,.86),rgba(233,245,255,.43) 34%,transparent 61%),
-      linear-gradient(117deg,rgba(251,254,255,.72),rgba(244,250,255,.16) 52%,rgba(205,230,255,.34));
+      linear-gradient(180deg,rgba(201,221,240,.8),rgba(209,227,244,.35) 40%,transparent 72%),
+      linear-gradient(117deg,rgba(240,248,255,.47),rgba(228,239,252,.12) 52%,rgba(182,210,239,.34));
     --frost-panel:linear-gradient(115deg,rgba(255,255,255,.82),rgba(248,252,255,.62));
     --frost-rim:rgba(255,255,255,.88);
     --frost-shadow:0 9px 30px -16px rgba(28,65,107,.24);
     --frost-bar:rgba(247,251,255,.79);
     --frost-stroke:rgba(66,97,134,.19);
-    --frost-secondary:#334b63;
-    --frost-accent:#0d5094;
+    --frost-secondary:#293f56;
+    --frost-accent:#094681;
     --frost-edge:inset 0 1px 0 var(--frost-rim),inset 0 0 0 1px rgba(255,255,255,.08);
   }
   html[data-theme="dark"] body {
-    --frost-base:#0e1828;
-    --frost-strength:.265;
-    --frost-veil:linear-gradient(115deg,rgba(12,24,43,.52),rgba(18,31,51,.15) 50%,rgba(14,26,42,.48));
+    --frost-base:#192f46;
+    --frost-strength:.25;
+    --frost-veil:linear-gradient(115deg,rgba(2,7,17,.82),rgba(4,10,23,.56) 50%,rgba(3,9,21,.8));
     --frost-panel:linear-gradient(115deg,rgba(34,48,68,.83),rgba(24,37,55,.68));
     --frost-rim:rgba(227,243,255,.12);
     --frost-shadow:0 12px 32px -16px rgba(2,7,18,.64);
     --frost-bar:rgba(14,25,42,.88);
     --frost-stroke:rgba(186,211,248,.22);
-    --frost-secondary:#d1ddec;
+    --frost-secondary:#dbe7f5;
     --frost-accent:#ffdda9;
     --frost-edge:inset 0 1px 0 var(--frost-rim);
   }
@@ -3901,18 +3902,18 @@ html:has(#intro-film[open]) {overflow:hidden}
    silhouette so that the timeline, accent strip and sticky offsets stay intact. */
 @media screen and (forced-colors:none) {
   html[data-theme] body {
-    --pane-body:rgb(241 249 255/.27);
+    --pane-body:rgb(255 255 255/.48);
     --pane-beam:rgb(255 255 255/.56);
-    --pane-wash:rgb(255 255 255/.18);
+    --pane-wash:rgb(255 255 255/.27);
     --pane-reflection:rgb(128 193 249/.13);
-    --pane-foot:rgb(177 209 243/.15);
+    --pane-foot:rgb(193 218 242/.12);
     --pane-bright:#fff;
     --pane-edge:#ffffffbb;
-    --pane-seam:#537ea635;
+    --pane-seam:#3c658b59;
     --pane-low:#527ba634;
-    --pane-cast:#183d682b;
+    --pane-cast:#173e694a;
     /* The fixed sky is already softened. Preserve its colour through the card. */
-    --pane-blur:blur(clamp(8px,.86vw,12px)) saturate(143%);
+    --pane-blur:blur(clamp(8px,.86vw,12px)) saturate(120%);
     --pane-shadow:
       inset 0 1.5px 1px var(--pane-bright), inset 1.5px 0 1px var(--pane-edge),
       inset -1px 0 1px var(--pane-edge), inset 0 -1.5px 1px var(--pane-edge),
@@ -3920,16 +3921,19 @@ html:has(#intro-film[open]) {overflow:hidden}
       0 1px 1px var(--pane-seam), 0 7px 18px -12px var(--pane-cast), 0 20px 46px -26px var(--pane-cast);
   }
   html[data-theme=dark] body {
-    --pane-body:rgb(15 32 54/.42);
-    --pane-beam:rgb(187 222 255/.14);
-    --pane-wash:rgb(183 218 255/.04);
+    --pane-body:rgb(50 76 108/.47);
+    --pane-beam:rgb(187 222 255/.18);
+    --pane-wash:rgb(183 218 255/.055);
     --pane-reflection:rgb(125 191 255/.085);
     --pane-foot:rgb(0 11 32/.16);
-    --pane-bright:#ebf9ff73;
-    --pane-edge:#bedfff36;
-    --pane-seam:#44668846;
+    --pane-bright:#ebf9ff93;
+    --pane-edge:#bedfff60;
+    --pane-seam:#82b5e254;
     --pane-low:#00092196;
-    --pane-cast:#020916a6;
+    --pane-cast:#010712cc;
+  }
+  html[data-theme=dark] #main :is(#projects .case-card,#tools .coding-card):focus-visible {
+    outline-color:#d4f559;
   }
   html[data-theme] body #main :is(
     .resume-flow .cv-card,#projects .case-card,#tools .coding-card,.works-page .coding-card,
