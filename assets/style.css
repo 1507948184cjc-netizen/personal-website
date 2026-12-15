@@ -2921,12 +2921,8 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     -webkit-backdrop-filter:blur(18px) saturate(118%);
     backdrop-filter:blur(18px) saturate(118%);
   }
-  html[data-theme] #main .resume-end {
-    background:var(--frost-bar);color:var(--text);border-top:1px solid var(--line);
-    -webkit-backdrop-filter:blur(20px);
-    backdrop-filter:blur(20px);
-  }
-  html[data-theme] #main .resume-end :is(.resume-signature span,.resume-signature a) {color:var(--mid)}
+  /* Retain the Earth horizon and signature palette from layout.css. */
+  html[data-theme] #main .resume-end nav button {color:var(--text)}
   html[data-theme] #main .resume-end nav a {color:var(--accent)}
   html[data-theme] #main :is(.archive-field input,.project-files a,.filter a:not(.sel)) {
     background:var(--frost-bar);
@@ -2947,7 +2943,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   }
   .reader-sky {display:none}
   html[data-theme] body.portrait-home .home-resume {background:var(--paper)}
-  html[data-theme] :is(.hdr,#main .resume-bar,#main .cv-card,#main .case-card,#main .coding-card,#main .selected-spread a,#main .hobby-scenes figure,#main .tool-project-lead,#main .resume-end) {
+  html[data-theme] :is(.hdr,#main .resume-bar,#main .cv-card,#main .case-card,#main .coding-card,#main .selected-spread a,#main .hobby-scenes figure,#main .tool-project-lead) {
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
 }
