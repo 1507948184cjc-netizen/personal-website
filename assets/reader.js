@@ -2462,7 +2462,7 @@ function attachWorkMotion(main){
 function attachFoil(main){
   const events=new AbortController(),opts={signal:events.signal,passive:true};
   const surfaces=main.querySelectorAll([
-    '.sky-header :is(.sky-nav a,.cover-cv,.intro-play)', '.cover-menu > summary',
+    '.sky-header :is(.sky-nav a,.cover-cv)', '.cover-menu > summary',
     '.cover-tools > :is(a,button)', '.resume-jumps :is(a,button)', '.profile-actions :is(a,button)', '#interest-travel .album-open',
     '.home-resume .project-library-link', '.resume-end nav :is(a,button)',
     '.home-resume .case-open','.home-resume .coding-copy footer span'
@@ -3654,7 +3654,7 @@ function attachCardStacks(main){
   const selector = 'button,summary,[role="button"],a[href],.cv-card[data-covered-node]';
   function control(target) {
     const el = target.closest?.(selector);
-    if (!el || el.matches(':disabled,[aria-disabled="true"],.astronaut-shot,.skip,.brand,.crumb a,.metal-host *')) return;
+    if (!el || el.matches(':disabled,[aria-disabled="true"],.astronaut-shot,.skip,.brand,.crumb a,.metal-host *,[data-intro-glow]')) return;
     // The invisible horizon shortcut opens the same planet as the visible key.
     return el.matches('.horizon-gate') ? document.querySelector('.planet-gate') : el;
   }
