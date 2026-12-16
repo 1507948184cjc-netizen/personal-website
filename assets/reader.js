@@ -2855,8 +2855,9 @@ const rollingCounts=new WeakMap();
 function setRollingCount(node,before,n,after,animate=true){
   const previous=rollingCounts.get(node);
   if(previous?.n===n&&previous.before===before)return;
-  previous?.stop();
+  // Continue from the visible position if another value arrives mid-roll.
   const from=previous?.value??(animate?0:n);
+  previous?.stop();
   const number=document.createElement('span');
   number.className='rolling-number';
   number.textContent=String(n);
@@ -2881,7 +2882,7 @@ function setRollingCount(node,before,n,after,animate=true){
   const start=performance.now();
   function render(now){
     if(!number.isConnected||motion.matches||document.hidden||now>=start+duration){
-      state.value=n;stop();return;
+      stop();return;
     }
     const p=Math.max(0,(now-start)/duration);
     state.value=n+(from-n)*(1-p)**3;
