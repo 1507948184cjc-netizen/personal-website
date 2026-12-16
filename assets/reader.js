@@ -2322,7 +2322,11 @@ function attachWorkWall(main){
       for(const row of rows)row.style.removeProperty('transform');
     }
   }
-  const visibility=new IntersectionObserver(([entry])=>{near=entry.isIntersecting;listen()},{rootMargin:'160px 0px'});
+  // Rotation and a scroll can queue exit and re-entry in the same delivery.
+  const visibility=new IntersectionObserver(entries=>{
+    near=entries[entries.length-1].isIntersecting;
+    listen();
+  },{rootMargin:'160px 0px'});
   const sizes=new ResizeObserver(resize);
   listen();
   visibility.observe(wall);
@@ -3500,8 +3504,8 @@ function attachCardStacks(main){
      const sky=document.querySelector('.reader-sky');
      if(!OFFLINE && sky && 'IntersectionObserver' in window && section.getBoundingClientRect().top>=innerHeight){
        sky.hidden=true;
-       const firstRead=new IntersectionObserver(([entry])=>{
-         if(!entry.isIntersecting)return;
+       const firstRead=new IntersectionObserver(entries=>{
+         if(!entries.some(entry=>entry.isIntersecting))return;
          sky.hidden=false;
          firstRead.disconnect();
        },{rootMargin:'0px 0px -1px 0px'});
