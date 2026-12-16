@@ -1871,13 +1871,13 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 }
 
 @media screen {
-  #planet-dialog .tour-entry{display:flex;align-items:center;gap:clamp(11px,1.4vw,24px);pointer-events:none}
+  #planet-dialog .tour-entry{display:flex;width:max-content;align-items:center;gap:clamp(11px,1.4vw,24px);pointer-events:none}
   #planet-dialog .tour-entry .tour-toggle{
     display:inline-flex;align-items:center;justify-content:center;gap:10px;pointer-events:auto;white-space:nowrap;
     min-height:52px;padding:0 20px;color:#3c2c28;background:#f8c364;border:1px solid #563b2d;border-radius:13px 10px 14px 9px;corner-shape:superellipse(1.55);
     box-shadow:inset 1px 2px 0 #fff2c09c,0 3px #c76c3e,0 4px #412b2e,3px 7px 9px #081a3194;font-size:17px;font-weight:700
   }
-  #planet-dialog .planet-intro .tour-entry [data-explore]{margin:0;padding:0 2px;min-height:44px;color:var(--paper);border:0;background:transparent;box-shadow:none;gap:5px;font-size:15px;font-weight:550}
+  #planet-dialog .planet-intro .tour-entry [data-explore]{margin:0;padding:0 16px;white-space:nowrap;min-height:44px;color:var(--paper);border:0;background:transparent;box-shadow:none;gap:8px;font-size:15px;font-weight:550}
   #planet-dialog .tour-entry [data-explore] svg{width:16px}
   @media(hover:hover){
     #planet-dialog .tour-entry .tour-toggle:hover{background:#ffda8f}
@@ -4261,9 +4261,36 @@ html:has(#intro-film[open]) {overflow:hidden}
     --pane-wash:color-mix(in srgb,var(--chapter-base) 21%,transparent);
     --pane-foot:color-mix(in srgb,var(--chapter-deep) 49%,transparent);
   }
-  #main .resume-flow [data-chapter] :is(.cv-skills .cv-card,.hobby-scenes figure),
-  #main .resume-flow :is(#projects .case-card,#tools .coding-card) {border-color:var(--chapter-rim)}
-  #main .resume-flow .cv-skills > .cv-card {border-inline-start-color:var(--stripe)}
+  /* A single contour replaces the stacked inset shadows. Keep the original
+     4px gutter, tapering the chapter colour before the corners so it doesn't
+     meet the fine top edge at a diagonal mitre. */
+  html[data-theme] body #main .resume-flow :is(#projects .case-card,#tools .coding-card,.cv-card,.hobby-scenes>figure) {
+    --edge-accent:transparent;
+    border-color:var(--chapter-rim);
+    border-top-color:color-mix(in srgb,var(--chapter-rim) 26%,var(--pane-bright));
+    box-shadow:none;
+  }
+  html[data-theme] body #main .resume-flow :is(#projects .case-card,#tools .coding-card,.cv-card) {
+    border-inline-start-color:transparent;
+    background:
+      linear-gradient(180deg,transparent 2px,var(--edge-accent) 24px,var(--edge-accent) calc(100% - 24px),transparent calc(100% - 2px)) left center / 3px 100% no-repeat border-box,
+      linear-gradient(90deg,var(--chapter-rim),var(--chapter-rim)) left center / 1px 100% no-repeat border-box,
+      linear-gradient(180deg,var(--pane-shine),transparent 4px,transparent calc(100% - 3px),var(--pane-shine)),
+      linear-gradient(113deg,transparent 3%,var(--pane-shine) 18%,transparent 37% 80%,var(--pane-shine)),
+      linear-gradient(178deg,var(--pane-wash),var(--pane-centre,transparent) 55%,var(--pane-foot)) var(--pane-body);
+  }
+  html[data-theme] body #main .resume-flow :is(#projects .case-card,#tools .coding-card,.cv-card):is([data-current-stack],.cv-skills > *) {
+    --edge-accent:var(--stripe);
+  }
+  html[data-theme] body #main .resume-flow :is(#projects .case-card,#tools .coding-card,.cv-card,.hobby-scenes>figure):is([data-covered-node],[data-stack-rim]) {
+    background:linear-gradient(115deg,var(--pane-shine),transparent 48%,var(--pane-shine)) var(--pane-body);
+    border-inline-start-color:transparent;
+  }
+  @media(hover:hover) {
+    html[data-theme] body #main .resume-flow :is(#projects .case-card,#tools .coding-card,.cv-card,.hobby-scenes>figure):is([data-covered-node],[data-stack-rim]):hover {
+      background:linear-gradient(var(--pane-wash),var(--pane-wash)) var(--pane-body);
+    }
+  }
   @media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
     html[data-theme] #main .resume-flow [data-chapter] :is(.cv-jobs,.cv-education,.cv-skills,.packaging-cases,.coding-grid,.hobby-scenes) {
       --pane-body:var(--chapter-paper);--pane-wash:transparent;--pane-foot:transparent;
@@ -4355,8 +4382,56 @@ html:has(#intro-film[open]) {overflow:hidden}
   #main .chapter-cover[data-folded] .chapter-panel::after {content:none}
 }
 @media screen and (forced-colors:active) {
-  #main .chapter-panel {background:Canvas;outline:1px solid CanvasText}
-  #main .chapter-panel::before {content:none}
+  #main .chapter-panel,#main .chapter-face {background:Canvas;outline:1px solid CanvasText}
+  #main .chapter-face::before {content:none}
+}
+/* The spacer crosses the pin line once per fold. Bind only composited
+   transforms and opacity to its exit, keeping the scroll direction reversible. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  #main .resume-flow[data-timeline-fold] [data-chapter] {
+    timeline-scope:--chapter-fold;
+    --closed-x:calc(22px - var(--chapter-pad));
+  }
+  #main .resume-flow[data-timeline-fold] .chapter-space {
+    view-timeline:--chapter-fold block;
+    view-timeline-inset:calc(var(--chapter-pin) + var(--compact)) 0px;
+  }
+  #main .resume-flow[data-timeline-fold] .chapter-cover {
+    &::before,& .chapter-panel,& .chapter-face,& .chapter-art,
+    & .chapter-caption,& h2,& .project-library-link {
+      animation-duration:1s;animation-timing-function:linear;animation-fill-mode:both;
+      animation-timeline:--chapter-fold;animation-range:exit 0% exit 100%;
+    }
+    &::before {animation-name:seal-gap}
+    & .chapter-panel {animation-name:raise-glass}
+    & .chapter-face {animation-name:lower-cover}
+    & .chapter-art {animation-name:pin-art}
+    & .chapter-caption {animation-name:move-caption}
+    & h2 {animation-name:pin-title}
+    & .project-library-link {animation-name:pin-action}
+  }
+  #main .resume-flow[data-timeline-fold] #projects .chapter-art {animation-name:hide-art}
+  @media(max-width:800px) {
+    #main .resume-flow[data-timeline-fold] [data-chapter] {--closed-x:0px}
+    #main .resume-flow[data-timeline-fold] .chapter-cover h2 span {
+      animation:hide-caption 1s linear both;
+      animation-timeline:--chapter-fold;animation-range:exit 0% exit 100%;
+    }
+    #main .resume-flow[data-timeline-fold] #projects .chapter-art {animation-name:hide-phone-art}
+  }
+  @keyframes seal-gap {to{opacity:1}}
+  @keyframes raise-glass {56%{opacity:1}to{opacity:1;transform:scaleY(1)}}
+  @keyframes lower-cover {37.5%{opacity:1}to{opacity:0;transform:scaleY(calc(1 - var(--collapse)))}}
+  @keyframes move-caption {
+    28%{opacity:1}68%{opacity:0}
+    to{opacity:0;transform:translate(var(--closed-x),calc(-50% - var(--label-lift)))}
+  }
+  @keyframes hide-caption {28%{opacity:1}68%,to{opacity:0}}
+  @keyframes pin-title {to{transform:translate(var(--closed-x),-50%) scale(var(--shrink))}}
+  @keyframes pin-art {to{transform:translateY(-50%) scale(var(--art-scale))}}
+  @keyframes hide-art {28%{opacity:1}68%{opacity:0}to{opacity:0;transform:translateY(-50%) scale(var(--art-scale))}}
+  @keyframes hide-phone-art {8%{opacity:1}42%{opacity:0}to{opacity:0;transform:translateY(calc(-50% - 25px)) scale(.33)}}
+  @keyframes pin-action {to{transform:translate(calc(-1 * var(--closed-x)),-50%)}}
 }
 
 /* The rail is a single moulded surface. The five controls are transparent,
@@ -4530,7 +4605,7 @@ html:has(#intro-film[open]) {overflow:hidden}
   }
 }
 
-@supports (clip-path:shape(from 0 0,line to 1px 1px,close)) and (not (corner-shape:superellipse(1.55))){:where(*),::before,::after{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;--stack-cut:-80px;--corner-stop:calc(100% - var(--stack-cut));--continuous-edge:shape(evenodd from -80px -80px,hline to calc(100% + 80px),vline to var(--corner-stop),hline to -80px,close,move to 0px min(0px,var(--corner-stop)),line to calc(1.44 * var(--cr0)) min(0px,var(--corner-stop)),curve to calc(0.3024 * var(--cr0)) min(calc(0.3024 * var(--cr0)),var(--corner-stop)) with calc(0.9216 * var(--cr0)) min(0px,var(--corner-stop)) / calc(0.6048 * var(--cr0)) min(0px,var(--corner-stop)),curve to 0px min(calc(1.44 * var(--cr0)),var(--corner-stop)) with 0px min(calc(0.6048 * var(--cr0)),var(--corner-stop)) / 0px min(calc(0.9216 * var(--cr0)),var(--corner-stop)),close,move to 100% min(0px,var(--corner-stop)),line to calc(100% - 1.44 * var(--cr1)) min(0px,var(--corner-stop)),curve to calc(100% - 0.3024 * var(--cr1)) min(calc(0.3024 * var(--cr1)),var(--corner-stop)) with calc(100% - 0.9216 * var(--cr1)) min(0px,var(--corner-stop)) / calc(100% - 0.6048 * var(--cr1)) min(0px,var(--corner-stop)),curve to 100% min(calc(1.44 * var(--cr1)),var(--corner-stop)) with 100% min(calc(0.6048 * var(--cr1)),var(--corner-stop)) / 100% min(calc(0.9216 * var(--cr1)),var(--corner-stop)),close,move to 100% min(100%,var(--corner-stop)),line to calc(100% - 1.44 * var(--cr2)) min(100%,var(--corner-stop)),curve to calc(100% - 0.3024 * var(--cr2)) min(calc(100% - 0.3024 * var(--cr2)),var(--corner-stop)) with calc(100% - 0.9216 * var(--cr2)) min(100%,var(--corner-stop)) / calc(100% - 0.6048 * var(--cr2)) min(100%,var(--corner-stop)),curve to 100% min(calc(100% - 1.44 * var(--cr2)),var(--corner-stop)) with 100% min(calc(100% - 0.6048 * var(--cr2)),var(--corner-stop)) / 100% min(calc(100% - 0.9216 * var(--cr2)),var(--corner-stop)),close,move to 0px min(100%,var(--corner-stop)),line to calc(1.44 * var(--cr3)) min(100%,var(--corner-stop)),curve to calc(0.3024 * var(--cr3)) min(calc(100% - 0.3024 * var(--cr3)),var(--corner-stop)) with calc(0.9216 * var(--cr3)) min(100%,var(--corner-stop)) / calc(0.6048 * var(--cr3)) min(100%,var(--corner-stop)),curve to 0px min(calc(100% - 1.44 * var(--cr3)),var(--corner-stop)) with 0px min(calc(100% - 0.6048 * var(--cr3)),var(--corner-stop)) / 0px min(calc(100% - 0.9216 * var(--cr3)),var(--corner-stop)),close)}.n{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.l{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.x:focus-visible{--cr0:var(--ul-radius-xs);--cr1:var(--ul-radius-xs);--cr2:var(--ul-radius-xs);--cr3:var(--ul-radius-xs);clip-path:var(--continuous-edge)}.v{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}.s{--cr0:inherit;--cr1:inherit;--cr2:inherit;--cr3:inherit;clip-path:var(--continuous-edge)}.a{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.e{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.d{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.logo{--cr0:2px;--cr1:2px;--cr2:2px;--cr3:2px;clip-path:var(--continuous-edge)}.pill,.solid,.outline{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}.headshot{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.viewer{--cr0:10px;--cr1:10px;--cr2:10px;--cr3:10px;clip-path:var(--continuous-edge)}.scene:after{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.mode-buttons button,.view-actions button{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}.viewer-status:before{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.art{--cr0:5px;--cr1:5px;--cr2:5px;--cr3:5px;clip-path:var(--continuous-edge)}.art .tinyarrow{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.filter a{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.photofig{--cr0:5px;--cr1:5px;--cr2:5px;--cr3:5px;clip-path:var(--continuous-edge)}.gallery-tools button{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}.metric{--cr0:6px;--cr1:6px;--cr2:6px;--cr3:6px;clip-path:var(--continuous-edge)}.portrait{--cr0:6px;--cr1:6px;--cr2:6px;--cr3:6px;clip-path:var(--continuous-edge)}.part-picker{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}.archive-tools input{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}.record-materials li{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}
+@supports (clip-path:shape(from 0 0,line to 1px 1px,close)) and (not (corner-shape:superellipse(1.55))){:where(*),::before,::after{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;--stack-cut:-80px;--corner-stop:calc(100% - var(--stack-cut));--continuous-edge:shape(evenodd from -80px -80px,hline to calc(100% + 80px),vline to var(--corner-stop),hline to -80px,close,move to 0px min(0px,var(--corner-stop)),line to calc(1.44 * var(--cr0)) min(0px,var(--corner-stop)),curve to calc(0.3024 * var(--cr0)) min(calc(0.3024 * var(--cr0)),var(--corner-stop)) with calc(0.9216 * var(--cr0)) min(0px,var(--corner-stop)) / calc(0.6048 * var(--cr0)) min(0px,var(--corner-stop)),curve to 0px min(calc(1.44 * var(--cr0)),var(--corner-stop)) with 0px min(calc(0.6048 * var(--cr0)),var(--corner-stop)) / 0px min(calc(0.9216 * var(--cr0)),var(--corner-stop)),close,move to 100% min(0px,var(--corner-stop)),line to calc(100% - 1.44 * var(--cr1)) min(0px,var(--corner-stop)),curve to calc(100% - 0.3024 * var(--cr1)) min(calc(0.3024 * var(--cr1)),var(--corner-stop)) with calc(100% - 0.9216 * var(--cr1)) min(0px,var(--corner-stop)) / calc(100% - 0.6048 * var(--cr1)) min(0px,var(--corner-stop)),curve to 100% min(calc(1.44 * var(--cr1)),var(--corner-stop)) with 100% min(calc(0.6048 * var(--cr1)),var(--corner-stop)) / 100% min(calc(0.9216 * var(--cr1)),var(--corner-stop)),close,move to 100% min(100%,var(--corner-stop)),line to calc(100% - 1.44 * var(--cr2)) min(100%,var(--corner-stop)),curve to calc(100% - 0.3024 * var(--cr2)) min(calc(100% - 0.3024 * var(--cr2)),var(--corner-stop)) with calc(100% - 0.9216 * var(--cr2)) min(100%,var(--corner-stop)) / calc(100% - 0.6048 * var(--cr2)) min(100%,var(--corner-stop)),curve to 100% min(calc(100% - 1.44 * var(--cr2)),var(--corner-stop)) with 100% min(calc(100% - 0.6048 * var(--cr2)),var(--corner-stop)) / 100% min(calc(100% - 0.9216 * var(--cr2)),var(--corner-stop)),close,move to 0px min(100%,var(--corner-stop)),line to calc(1.44 * var(--cr3)) min(100%,var(--corner-stop)),curve to calc(0.3024 * var(--cr3)) min(calc(100% - 0.3024 * var(--cr3)),var(--corner-stop)) with calc(0.9216 * var(--cr3)) min(100%,var(--corner-stop)) / calc(0.6048 * var(--cr3)) min(100%,var(--corner-stop)),curve to 0px min(calc(100% - 1.44 * var(--cr3)),var(--corner-stop)) with 0px min(calc(100% - 0.6048 * var(--cr3)),var(--corner-stop)) / 0px min(calc(100% - 0.9216 * var(--cr3)),var(--corner-stop)),close)}.resume-flow :is(.case-card,.coding-card,.cv-card,.hobby-scenes>figure){--continuous-edge:shape(evenodd from -80px -80px,hline to calc(100% + 80px),vline to calc(var(--corner-stop) + 1.44 * var(--cr1)),hline to 100%,curve to calc(100% - 0.3024 * var(--cr1)) calc(var(--corner-stop) + 0.3024 * var(--cr1)) with calc(100% - 0 * var(--cr1)) calc(var(--corner-stop) + 0.9216 * var(--cr1)) / calc(100% - 0 * var(--cr1)) calc(var(--corner-stop) + 0.6048 * var(--cr1)),curve to calc(100% - 1.44 * var(--cr1)) calc(var(--corner-stop) + 0 * var(--cr1)) with calc(100% - 0.6048 * var(--cr1)) calc(var(--corner-stop) + 0 * var(--cr1)) / calc(100% - 0.9216 * var(--cr1)) calc(var(--corner-stop) + 0 * var(--cr1)),hline to calc(1.44 * var(--cr0)),curve to calc(0.3024 * var(--cr0)) calc(var(--corner-stop) + 0.3024 * var(--cr0)) with calc(0.9216 * var(--cr0)) calc(var(--corner-stop) + 0 * var(--cr0)) / calc(0.6048 * var(--cr0)) calc(var(--corner-stop) + 0 * var(--cr0)),curve to calc(0 * var(--cr0)) calc(var(--corner-stop) + 1.44 * var(--cr0)) with calc(0 * var(--cr0)) calc(var(--corner-stop) + 0.6048 * var(--cr0)) / calc(0 * var(--cr0)) calc(var(--corner-stop) + 0.9216 * var(--cr0)),hline to -80px,close,move to 0px min(0px,var(--corner-stop)),line to calc(1.44 * var(--cr0)) min(0px,var(--corner-stop)),curve to calc(0.3024 * var(--cr0)) min(calc(0.3024 * var(--cr0)),var(--corner-stop)) with calc(0.9216 * var(--cr0)) min(0px,var(--corner-stop)) / calc(0.6048 * var(--cr0)) min(0px,var(--corner-stop)),curve to 0px min(calc(1.44 * var(--cr0)),var(--corner-stop)) with 0px min(calc(0.6048 * var(--cr0)),var(--corner-stop)) / 0px min(calc(0.9216 * var(--cr0)),var(--corner-stop)),close,move to 100% min(0px,var(--corner-stop)),line to calc(100% - 1.44 * var(--cr1)) min(0px,var(--corner-stop)),curve to calc(100% - 0.3024 * var(--cr1)) min(calc(0.3024 * var(--cr1)),var(--corner-stop)) with calc(100% - 0.9216 * var(--cr1)) min(0px,var(--corner-stop)) / calc(100% - 0.6048 * var(--cr1)) min(0px,var(--corner-stop)),curve to 100% min(calc(1.44 * var(--cr1)),var(--corner-stop)) with 100% min(calc(0.6048 * var(--cr1)),var(--corner-stop)) / 100% min(calc(0.9216 * var(--cr1)),var(--corner-stop)),close,move to 100% min(100%,var(--corner-stop)),line to calc(100% - 1.44 * var(--cr2)) min(100%,var(--corner-stop)),curve to calc(100% - 0.3024 * var(--cr2)) min(calc(100% - 0.3024 * var(--cr2)),var(--corner-stop)) with calc(100% - 0.9216 * var(--cr2)) min(100%,var(--corner-stop)) / calc(100% - 0.6048 * var(--cr2)) min(100%,var(--corner-stop)),curve to 100% min(calc(100% - 1.44 * var(--cr2)),var(--corner-stop)) with 100% min(calc(100% - 0.6048 * var(--cr2)),var(--corner-stop)) / 100% min(calc(100% - 0.9216 * var(--cr2)),var(--corner-stop)),close,move to 0px min(100%,var(--corner-stop)),line to calc(1.44 * var(--cr3)) min(100%,var(--corner-stop)),curve to calc(0.3024 * var(--cr3)) min(calc(100% - 0.3024 * var(--cr3)),var(--corner-stop)) with calc(0.9216 * var(--cr3)) min(100%,var(--corner-stop)) / calc(0.6048 * var(--cr3)) min(100%,var(--corner-stop)),curve to 0px min(calc(100% - 1.44 * var(--cr3)),var(--corner-stop)) with 0px min(calc(100% - 0.6048 * var(--cr3)),var(--corner-stop)) / 0px min(calc(100% - 0.9216 * var(--cr3)),var(--corner-stop)),close)}.n{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.l{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.x:focus-visible{--cr0:var(--ul-radius-xs);--cr1:var(--ul-radius-xs);--cr2:var(--ul-radius-xs);--cr3:var(--ul-radius-xs);clip-path:var(--continuous-edge)}.v{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}.s{--cr0:inherit;--cr1:inherit;--cr2:inherit;--cr3:inherit;clip-path:var(--continuous-edge)}.a{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.e{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.d{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.logo{--cr0:2px;--cr1:2px;--cr2:2px;--cr3:2px;clip-path:var(--continuous-edge)}.pill,.solid,.outline{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}.headshot{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.viewer{--cr0:10px;--cr1:10px;--cr2:10px;--cr3:10px;clip-path:var(--continuous-edge)}.scene:after{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.mode-buttons button,.view-actions button{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}.viewer-status:before{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.art{--cr0:5px;--cr1:5px;--cr2:5px;--cr3:5px;clip-path:var(--continuous-edge)}.art .tinyarrow{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.filter a{--cr0:0px;--cr1:0px;--cr2:0px;--cr3:0px;clip-path:none}.photofig{--cr0:5px;--cr1:5px;--cr2:5px;--cr3:5px;clip-path:var(--continuous-edge)}.gallery-tools button{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}.metric{--cr0:6px;--cr1:6px;--cr2:6px;--cr3:6px;clip-path:var(--continuous-edge)}.portrait{--cr0:6px;--cr1:6px;--cr2:6px;--cr3:6px;clip-path:var(--continuous-edge)}.part-picker{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}.archive-tools input{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}.record-materials li{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}
 .archive-figure{--cr0:5px;--cr1:5px;--cr2:5px;--cr3:5px;clip-path:var(--continuous-edge)}.index-thumb{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}
 .study-switch{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}
 .drawing-open>span{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}.drawing-tools button{--cr0:3px;--cr1:3px;--cr2:3px;--cr3:3px;clip-path:var(--continuous-edge)}

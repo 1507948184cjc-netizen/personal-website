@@ -2268,14 +2268,17 @@ function attachWorkWall(main){
     frame=0;
     if(!near||motion.matches)return;
     if(!manual){
-      const timeline=rows[0].getAnimations?.().find(a=>a.animationName==='wall-travel')?.timeline;
-      if(timeline&&timeline!==document.timeline&&timeline.currentTime!=null){
+      const animation=rows[0].getAnimations?.().find(a=>a.animationName==='wall-travel');
+      const timeline=animation?.timeline;
+      if(animation?.playState==='running'&&timeline&&timeline!==document.timeline&&timeline.currentTime!=null){
         const position=wall.getBoundingClientRect().top;
         if(position>innerHeight-12||position<-wall.offsetHeight+12)return;
         const current=timeline.currentTime.value;
-        if(!probe){probe={position,current};return}
+        const offsets=rows.map(row=>row.getBoundingClientRect().left);
+        if(!probe){probe={position,current,offsets};return}
         if(Math.abs(position-probe.position)<12)return;
-        if(Number.isFinite(current)&&current!==probe.current){
+        const moved=(offsets[0]-probe.offsets[0])*(offsets[1]-probe.offsets[1])<0;
+        if(moved&&Number.isFinite(current)&&current!==probe.current){
           window.removeEventListener('scroll',schedule);
           return;
         }
@@ -2379,22 +2382,23 @@ function attachWorkMotion(main){
   if(!previews.size)return ()=>{};
   // A sticky card stays in the viewport even when the next card hides it.
   function exposed(img,{card,next}){
+    if(card.hasAttribute('data-stack-rim'))return false;
     if(!next||card.matches(':focus-visible')||getComputedStyle(card).position!=='sticky')return true;
     const bounds=img.getBoundingClientRect();
     return next.getBoundingClientRect().top>=bounds.top+bounds.height*.12;
   }
   let frame=0;
   function schedule(){
-    if(!frame)frame=requestAnimationFrame(()=>{frame=0;refresh()});
+    if(!frame)frame=requestAnimationFrame(()=>{frame=0;refresh(false)});
   }
-  function refresh(){
+  function refresh(checkJump=true){
     const changes=[];
     const animate=!document.hidden&&!preference.matches;
     for(const [img,item] of previews){
       let visible=item.visible;
       // A fast jump can advance the stack before the observer delivers its
       // first intersection. Check only the active card, never the whole list.
-      if(animate&&!visible&&item.card.hasAttribute('data-current-stack')){
+      if(checkJump&&animate&&!visible&&item.card.hasAttribute('data-current-stack')){
         const rect=img.getBoundingClientRect();
         visible=rect.height>0&&Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top)>=rect.height*.12;
       }
@@ -3098,20 +3102,35 @@ function attachPortfolioMotion(main){
   }
   return ()=>{events.abort();observer?.disconnect();arrivals.forEach(tween=>tween.revert());arrivals.clear();};
 }
-// In WebKit the continuous edge and the stack cut share the same CSS path.
-const shapedClips=!CSS.supports('corner-shape','superellipse(1.55)') &&
+// Keep the exposed part of the previous pane under the incoming top corners.
+// The subpixel overlap seals fractional scroll positions without showing type
+// through the middle of the next card. The side allowance keeps the timeline.
+const continuousStack=CSS.supports('corner-shape','superellipse(1.55)');
+const shapedClips=!continuousStack &&
   CSS.supports('clip-path','shape(from 0 0,line to 1px 1px,close)');
-// A text-free lip may extend under the next curved corner. Clip all
-// partially readable cards at the seam so letters cannot bleed through.
-function clipStackCard(card,overlap,covered){
-  const inset=Math.ceil(overlap)-(covered?12:0);
+const pathClips=CSS.supports('clip-path','path("M0 0H1V1Z")');
+function clipStackCard(card,row,j,distance){
+  const cut=distance<row.heights[j] ? Math.max(0,distance)+.85 : 0;
+  if(row.cuts[j]===cut)return;
+  row.cuts[j]=cut;
   if(shapedClips){
-    const cut=inset>0?inset+'px':'';
-    if(card.style.getPropertyValue('--stack-cut')!==cut)card.style.setProperty('--stack-cut',cut);
+    if(cut)card.style.setProperty('--stack-cut',(row.heights[j]-cut)+'px');
+    else card.style.removeProperty('--stack-cut');
     return;
   }
-  const clip=inset>0 ? 'inset(-14px -35px '+inset+'px -65px)' : '';
-  if(card.style.clipPath!==clip)card.style.clipPath=clip;
+  if(!cut){card.style.removeProperty('clip-path');return}
+  if(!pathClips){
+    card.style.clipPath='inset(-14px -35px '+(row.heights[j]-cut)+'px -65px)';
+    return;
+  }
+  const w=row.widths[j],r=row.radius;
+  // One cubic per side follows the superellipse and joins the straight edge
+  // tangentially. Older circular-corner engines use a circular cubic instead.
+  const k=r*(continuousStack ? .22 : .448);
+  const d=+cut.toFixed(2);
+  card.style.clipPath='path("M-65 -14 H'+(w+35)+' V'+(d+r)+' H'+w+
+    ' C'+w+' '+(d+k)+' '+(w-k)+' '+d+' '+(w-r)+' '+d+' H'+r+
+    ' C'+k+' '+d+' 0 '+(d+k)+' 0 '+(d+r)+' H-65 Z")';
 }
 // Preserve each natural row height, but give every sticky margin box the
 // same release point. The browser can now pin and release the whole stack
@@ -3127,14 +3146,17 @@ function sizeStack(grid,cards,variableRows){
       const box=art.getBoundingClientRect();
       artwork.push([art,Math.abs((box.top-top)-(right-box.right))<.5]);
     }
-    if(left<=previousLeft)rows.push({items:[],heights:[],height:0});
+    if(left<=previousLeft)rows.push({items:[],heights:[],widths:[],cuts:[],height:0});
     const row=rows.at(-1);
     row.items.push(card);
     row.heights.push(height);
+    row.widths.push(right-left);
     row.height=Math.max(row.height,height);
     previousLeft=left;
   }
-  if(!rows.length||!rows[0].height||getComputedStyle(cards[0]).position!=='sticky')return rows;
+  rows.sticky=!!rows[0]?.height&&getComputedStyle(cards[0]).position==='sticky';
+  if(!rows.sticky)return rows;
+  for(let i=0;i+1<rows.length;i++)rows[i].radius=parseFloat(getComputedStyle(rows[i+1].items[0]).borderTopLeftRadius)||0;
   for(const [art,flush] of artwork)art.toggleAttribute('data-even-inset',flush);
   if(variableRows)grid.style.setProperty('--timeline-rows',rows.map(row=>row.height+'px').join(' '));
   rows.forEach((row,i)=>{
@@ -3166,20 +3188,20 @@ function attachChapterCovers(main){
   const events=new AbortController();
   const options={passive:true,signal:events.signal};
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const nativeFold=typeof ViewTimeline==='function'&&CSS.supports('timeline-scope:--chapter-fold')&&
+    CSS.supports('animation-range:exit 0% exit 100%')&&CSS.supports('view-timeline-inset:20px 0px');
+  if(nativeFold)flow.setAttribute('data-timeline-fold','');
   let frame=0;
   function draw(){
     frame=0;
-    const amounts=covers.map(({space,pin})=>{
-      if(reduced.matches)return 1;
-      const {height,bottom}=space.getBoundingClientRect();
-      return height?Math.max(0,Math.min(1,(bottom-pin)/height)):1;
-    });
-    covers.forEach((entry,i)=>{
-      if(entry.open===amounts[i])return;
-      entry.open=amounts[i];
-      entry.cover.toggleAttribute('data-folded',entry.open<1);
-      entry.cover.style.setProperty('--open',entry.open.toFixed(4));
-    });
+    const y=window.scrollY;
+    for(const entry of covers){
+      const open=reduced.matches||!entry.travel?1:Math.max(0,Math.min(1,(entry.end-y)/entry.travel));
+      if(entry.open===open)continue;
+      if((entry.open<1)!==(open<1))entry.cover.toggleAttribute('data-folded',open<1);
+      entry.open=open;
+      if(!nativeFold)entry.cover.style.setProperty('--open',open.toFixed(4));
+    }
   }
   function measure(){
     const style=nav&&getComputedStyle(nav);
@@ -3188,8 +3210,10 @@ function attachChapterCovers(main){
     // Read the entire chapter geometry before writing any transform ratios.
     for(const item of covers){
       item.height=item.cover.getBoundingClientRect().height;
-      item.travel=item.space.getBoundingClientRect().height;
-      item.pin=parseFloat(getComputedStyle(item.cover).top)+item.height;
+      const space=item.space.getBoundingClientRect();
+      item.travel=space.height;
+      const pin=(parseFloat(getComputedStyle(item.cover).top)||0)+item.height;
+      item.end=window.scrollY+space.bottom-pin;
     }
     for(const {cover,height,travel} of covers){
       if(!height)continue;
@@ -3253,15 +3277,16 @@ function attachCardStacks(main){
     function refresh(){
       if(!rows.length||!rows[0].height)return;
       const tops=rows.map(row=>row.items[0].getBoundingClientRect().top);
-      const sticky=getComputedStyle(cards[0]).position==='sticky';
+      const sticky=rows.sticky;
       let current=cards[0];
       for(let i=0;i<rows.length;i++){
         const row=rows[i],distance=(tops[i+1]??Infinity)-tops[i];
         const covered=sticky&&distance<(variableRows?60:54);
         row.items.forEach((card,j)=>{
-          clipStackCard(card,sticky ? row.heights[j]-distance : 0,covered);
-          card.toggleAttribute(rim,covered);
+          clipStackCard(card,row,j,sticky?distance:Infinity);
+          if(row.covered!==covered)card.toggleAttribute(rim,covered);
         });
+        row.covered=covered;
         if(i+1<rows.length&&(sticky ? distance<row.height : tops[i+1]<=innerHeight*.35))current=rows[i+1].items[0];
       }
       if(current!==activeCard){
@@ -3294,14 +3319,21 @@ function attachCardStacks(main){
   });
 
   let frame=0;
+  const active=new Set(),byGrid=new Map(stacks.map(s=>[s.grid,s]));
   function update(){
     frame=0;
-    for(const {grid,refresh} of stacks){
-      const bounds=grid.getBoundingClientRect();
-      if(bounds.bottom>=0 && bounds.top<=innerHeight)refresh();
-    }
+    for(const stack of active)stack.refresh();
   }
-  function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+  function schedule(){if(active.size&&!frame)frame=requestAnimationFrame(update);}
+  // Only read row positions near the screen. Entering via a deep link or
+  // keyboard focus also refreshes the stack even if scrolling has stopped.
+  const nearby=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const stack=byGrid.get(entry.target);
+      if(entry.isIntersecting){active.add(stack);stack.refresh()}
+      else active.delete(stack);
+    }
+  },{rootMargin:'150px 0px'});
   const lastTool=main.querySelector('#tools .coding-card:last-child');
   const end=main.querySelector('.resume-end');
   // Animate only the moving parts, leaving the tactile button and its label in place.
@@ -3347,6 +3379,7 @@ function attachCardStacks(main){
     cards.forEach(card=>observer.observe(card));
     grid.addEventListener('toggle',resizeStacks,{capture:true,signal:events.signal});
     refresh();
+    nearby.observe(grid);
     observer.observe(grid);
   }
   reduce.addEventListener('change',resizeStacks,options);
@@ -3354,6 +3387,7 @@ function attachCardStacks(main){
   window.addEventListener('resize',resizeStacks,options);
   return ()=>{
     footerMotion.disconnect();
+    nearby.disconnect();
     main.removeAttribute('data-stacks');
     cancelAnimationFrame(resizeFrame);
     stopRewind();
