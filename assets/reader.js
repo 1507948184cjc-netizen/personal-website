@@ -2397,16 +2397,16 @@ function attachWorkMotion(main){
   }
   let frame=0;
   function schedule(){
-    if(!frame)frame=requestAnimationFrame(()=>{frame=0;refresh(false)});
+    if(!frame)frame=requestAnimationFrame(()=>{frame=0;refresh()});
   }
-  function refresh(checkJump=true){
+  function refresh(){
     const changes=[];
     const animate=!document.hidden&&!preference.matches;
     for(const [img,item] of previews){
       let visible=item.visible;
       // A fast jump can advance the stack before the observer delivers its
       // first intersection. Check only the active card, never the whole list.
-      if(checkJump&&animate&&!visible&&item.card.hasAttribute('data-current-stack')){
+      if(animate&&!visible&&item.card.hasAttribute('data-current-stack')){
         const rect=img.getBoundingClientRect();
         visible=rect.height>0&&Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top)>=rect.height*.12;
       }
@@ -3240,7 +3240,7 @@ function attachChapterCovers(main){
   // Keep off-screen chapters out of pre-paint without guessing their
   // heights. Intrinsic block size is the content box, excluding borders and
   // padding. Re-measure at breakpoints before the browser can skip a subtree.
-  const sections=flow.querySelectorAll(':scope > [data-chapter],#projects .packaging-cases,#tools .coding-grid');
+  const sections=flow.querySelectorAll(':scope > [data-chapter]');
   const reserves=CSS.supports('content-visibility:auto')&&CSS.supports('contain-intrinsic-block-size: auto 1px')
     ? new ResizeObserver(entries=>{
       for(const {target,contentRect} of entries){
@@ -3292,9 +3292,16 @@ function attachCardStacks(main){
       return;
     }
     const position={y:start};
+    let lastY=start;
     rewind=ResumeSketch.gsap.to(position,{
       y:top,duration:Math.min(.82,.32+Math.abs(distance)*.00018),ease:'power2.inOut',
-      onUpdate:()=>window.scrollTo({top:position.y,behavior:'instant'}),
+      onUpdate:()=>{
+        // A focus jump, scrollbar drag or a second navigation can move the
+        // page between GSAP ticks without a wheel or pointerdown event.
+        if(Math.abs(window.scrollY-lastY)>1.5){stopRewind();return;}
+        window.scrollTo({top:position.y,behavior:'instant'});
+        lastY=window.scrollY;
+      },
       onComplete:()=>{rewind=null;}
     });
   }
@@ -3348,25 +3355,23 @@ function attachCardStacks(main){
     }
     grid.addEventListener('click',reveal,{capture:true,signal:events.signal});
     grid.addEventListener('focusin',reveal,{signal:events.signal});
-    return {grid,refresh,measure,cards};
+    return {grid,section:grid.closest('[data-chapter]')||grid,refresh,measure,cards};
   });
 
   let frame=0;
-  const active=new Set(),byGrid=new Map(stacks.map(s=>[s.grid,s]));
+  // Check the outer boxes before reading sticky rows. A jump across several
+  // chapters can finish before a skipped subtree reports intersections.
+  // Read all chapter bounds first so clipping one pane doesn't force layout
+  // for each subsequent chapter.
   function update(){
     frame=0;
-    for(const stack of active)stack.refresh();
+    const near=stacks.filter(({section})=>{
+      const bounds=section.getBoundingClientRect();
+      return bounds.bottom>=0&&bounds.top<=innerHeight;
+    });
+    for(const stack of near)stack.refresh();
   }
-  function schedule(){if(active.size&&!frame)frame=requestAnimationFrame(update);}
-  // Only read row positions near the screen. Entering via a deep link or
-  // keyboard focus also refreshes the stack even if scrolling has stopped.
-  const nearby=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-      const stack=byGrid.get(entry.target);
-      if(entry.isIntersecting){active.add(stack);stack.refresh()}
-      else active.delete(stack);
-    }
-  },{rootMargin:'150px 0px'});
+  function schedule(){if(!frame)frame=requestAnimationFrame(update);}
   const lastTool=main.querySelector('#tools .coding-card:last-child');
   const end=main.querySelector('.resume-end');
   // Animate only the moving parts, leaving the tactile button and its label in place.
@@ -3412,7 +3417,6 @@ function attachCardStacks(main){
     cards.forEach(card=>observer.observe(card));
     grid.addEventListener('toggle',resizeStacks,{capture:true,signal:events.signal});
     refresh();
-    nearby.observe(grid);
     observer.observe(grid);
   }
   reduce.addEventListener('change',resizeStacks,options);
@@ -3420,7 +3424,6 @@ function attachCardStacks(main){
   window.addEventListener('resize',resizeStacks,options);
   return ()=>{
     footerMotion.disconnect();
-    nearby.disconnect();
     main.removeAttribute('data-stacks');
     cancelAnimationFrame(resizeFrame);
     stopRewind();
