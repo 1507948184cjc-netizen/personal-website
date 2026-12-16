@@ -2262,6 +2262,8 @@ function attachWorkWall(main){
   const wall=main.querySelector('.work-wall');
   if(!wall)return;
   const rows=Array.from(wall.querySelectorAll('.work-strip'));
+  if(rows.length<2)return;
+  const native=CSS.supports('animation-timeline:view()')&&CSS.supports('view-timeline-name:--wall');
   const motion=matchMedia('(prefers-reduced-motion:reduce)');
   let frame=0,near=false,distances,manual=false,last,probe;
   function draw(){
@@ -2306,6 +2308,11 @@ function attachWorkWall(main){
   }
   function listen(){
     window.removeEventListener('scroll',schedule);
+    // Reserve the two strip heights before an older tablet scrolls here.
+    if(!native&&!motion.matches){
+      manual=true;
+      wall.setAttribute('data-scroll-wall','');
+    }
     if(near&&!motion.matches){
       window.addEventListener('scroll',schedule,{passive:true});
       resize();
@@ -2317,6 +2324,7 @@ function attachWorkWall(main){
   }
   const visibility=new IntersectionObserver(([entry])=>{near=entry.isIntersecting;listen()},{rootMargin:'160px 0px'});
   const sizes=new ResizeObserver(resize);
+  listen();
   visibility.observe(wall);
   for(const el of [wall,...rows])sizes.observe(el);
   motion.addEventListener('change',listen);
@@ -3226,17 +3234,39 @@ function attachChapterCovers(main){
     if(!frame&&!reduced.matches)frame=requestAnimationFrame(draw);
   }
   flow.setAttribute('data-chapters','');
+  // Keep off-screen chapters out of pre-paint without guessing their
+  // heights. Intrinsic block size is the content box, excluding borders and
+  // padding. Re-measure at breakpoints before the browser can skip a subtree.
+  const sections=flow.querySelectorAll(':scope > [data-chapter]');
+  const reserves=CSS.supports('content-visibility:auto')&&CSS.supports('contain-intrinsic-block-size: auto 1px')
+    ? new ResizeObserver(entries=>{
+      for(const {target,contentRect} of entries){
+        if(!contentRect.height)continue;
+        target.style.containIntrinsicBlockSize='auto '+contentRect.height+'px';
+        target.setAttribute('data-measured','');
+      }
+    }):null;
+  function reset(){
+    if(reserves){
+      reserves.disconnect();
+      for(const section of sections){
+        section.removeAttribute('data-measured');
+        reserves.observe(section);
+      }
+    }
+    measure();
+  }
   const observer=new ResizeObserver(measure);
   // A notch or rotating the phone may only change the bar's padding.
   if(nav)observer.observe(nav,{box:'border-box'});
   observer.observe(flow);
   for(const {cover} of covers)observer.observe(cover);
-  reduced.addEventListener('change',measure,options);
-  window.addEventListener('resize',measure,options);
+  reduced.addEventListener('change',reset,options);
+  window.addEventListener('resize',reset,options);
   window.addEventListener('scroll',schedule,options);
   window.addEventListener('pageshow',measure,options);
-  measure();
-  return ()=>{events.abort();observer.disconnect();cancelAnimationFrame(frame);};
+  reset();
+  return ()=>{events.abort();reserves?.disconnect();observer.disconnect();cancelAnimationFrame(frame);};
 }
 
 function attachCardStacks(main){

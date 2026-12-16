@@ -1871,13 +1871,14 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 }
 
 @media screen {
-  #planet-dialog .tour-entry{display:flex;width:max-content;align-items:center;gap:clamp(11px,1.4vw,24px);pointer-events:none}
+  #planet-dialog .tour-entry{display:flex;width:max-content;align-items:stretch;gap:clamp(11px,1.4vw,24px);pointer-events:none}
+  #planet-dialog .planet-intro .tour-entry > button{border-radius:12px;corner-shape:superellipse(1.55)}
   #planet-dialog .tour-entry .tour-toggle{
     display:inline-flex;align-items:center;justify-content:center;gap:10px;pointer-events:auto;white-space:nowrap;
-    min-height:52px;padding:0 20px;color:#3c2c28;background:#f8c364;border:1px solid #563b2d;border-radius:13px 10px 14px 9px;corner-shape:superellipse(1.55);
+    min-height:52px;padding:0 20px;color:#3c2c28;background:#f8c364;border:1px solid #563b2d;
     box-shadow:inset 1px 2px 0 #fff2c09c,0 3px #c76c3e,0 4px #412b2e,3px 7px 9px #081a3194;font-size:17px;font-weight:700
   }
-  #planet-dialog .planet-intro .tour-entry [data-explore]{margin:0;padding:0 16px;white-space:nowrap;min-height:44px;color:var(--paper);border:0;background:transparent;box-shadow:none;gap:8px;font-size:15px;font-weight:550}
+  #planet-dialog .planet-intro .tour-entry [data-explore]{margin:0;padding:0 16px;white-space:nowrap;min-height:44px;color:var(--paper);background:transparent;box-shadow:none;gap:8px;font-size:15px;font-weight:550}
   #planet-dialog .tour-entry [data-explore] svg{width:16px}
   @media(hover:hover){
     #planet-dialog .tour-entry .tour-toggle:hover{background:#ffda8f}
@@ -2356,10 +2357,10 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 /* Preserve the full 44px touch target around the compact header switch. */
 @media screen {
   .theme-switch-slot {display:contents}
-  /* Balance the switch on wide screens so the four links stay centred. */
+  /* Match the fixed switch width even when the five shortcuts must shrink. */
   @media(min-width:701px){
     .resume-bar:has(.theme-switch-slot)::before {
-      content:"";flex:0 1 clamp(66px,6.3vw,86px);
+      content:"";flex:0 0 clamp(66px,6.3vw,86px);
     }
   }
   .theme-switch-slot #appearance.theme-cycle {padding:0;background:none;--key-face:transparent}
@@ -4385,9 +4386,22 @@ html:has(#intro-film[open]) {overflow:hidden}
   #main .chapter-panel,#main .chapter-face {background:Canvas;outline:1px solid CanvasText}
   #main .chapter-face::before {content:none}
 }
+/* In engines using the clipped continuous contour, an external outline
+   can protrude beyond the rounded corners. Keep the glint inside the glass. */
+@supports (clip-path:shape(from 0 0,line to 1px 1px,close)) and (not (corner-shape:superellipse(1.55))) {
+  @media screen and (forced-colors:none) {
+    #main .chapter-cover .chapter-face,#main .chapter-cover[data-folded] .chapter-panel {
+      box-shadow:inset 0 0 0 1px var(--chapter-rim),inset 0 1px 0 var(--pane-bright);
+    }
+  }
+}
 /* The spacer crosses the pin line once per fold. Bind only composited
    transforms and opacity to its exit, keeping the scroll direction reversible. */
 @media screen and (prefers-reduced-motion:no-preference) {
+  #main .resume-flow > [data-chapter][data-measured] {
+    content-visibility:auto;
+    overflow-clip-margin:12px;
+  }
   #main .resume-flow[data-timeline-fold] [data-chapter] {
     timeline-scope:--chapter-fold;
     --closed-x:calc(22px - var(--chapter-pad));
@@ -4913,8 +4927,7 @@ html:has(#intro-film[open]) {overflow:hidden}
 }
 
 @media screen {
-  #planet-dialog .tour-entry .tour-toggle{--cr0:13px;--cr1:10px;--cr2:14px;--cr3:9px;clip-path:var(--continuous-edge)
-  }
+  #planet-dialog .planet-intro .tour-entry > button{--cr0:12px;--cr1:12px;--cr2:12px;--cr3:12px;clip-path:var(--continuous-edge)}
 }
 
 @media screen {
