@@ -3740,7 +3740,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   }
   #main .editorial-cover .intro-play {
     position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    height:50px;margin:0;padding:0 16px;white-space:nowrap;cursor:pointer;border:0;border-radius:999px;corner-shape:round;
+    height:50px;margin:0;padding:0 16px 0 9px;white-space:nowrap;cursor:pointer;border:0;border-radius:999px;corner-shape:round;
     font:inherit;font-size:clamp(16px,1.25vw,20px);font-weight:750;letter-spacing:.025em;
     -webkit-tap-highlight-color:transparent;touch-action:manipulation;
   }
@@ -3748,25 +3748,33 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   html[data-theme=dark] #main .editorial-cover .intro-play:not([data-intro-glow]) {background:#ededed;color:#0a0a0a}
   #main .editorial-cover .intro-play:focus-visible {outline:3px solid #87f5df;outline-offset:4px}
   #main .editorial-cover .intro-play[data-intro-glow] > span:last-child {display:inline-flex;align-items:center;gap:inherit}
+  #main .editorial-cover .intro-mark {
+    display:inline-grid;place-items:center;flex:none;width:32px;height:32px;overflow:visible;pointer-events:none;
+  }
+  /* A top-layer dialog still intersects the cover. Keep the mark's place,
+     but let the badge stop its WebGL loop until the viewer closes. */
+  #main .editorial-cover:has(#intro-film[open]) .intro-holo {display:none!important}
   #main .editorial-cover .intro-play svg {
     width:17px;height:17px;fill:currentColor;stroke-width:1;
   }
   #main .editorial-cover .intro-play small {
-    font:600 .78em/1 var(--sans);letter-spacing:.01em;color:inherit;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;gap:4px;font:600 .78em/1 var(--sans);letter-spacing:.01em;color:inherit;font-variant-numeric:tabular-nums;
   }
+  #main .editorial-cover .intro-play small svg {width:11px;height:11px}
+  #main .editorial-cover .intro-play:not([data-intro-glow]) small svg {visibility:hidden}
 }
 @media screen and (min-width:701px) and (max-width:989px) {
-  #main .editorial-cover .sky-header .intro-play {padding-inline:13px}
+  #main .editorial-cover .sky-header .intro-play {padding-inline:7px 13px}
   #main .editorial-cover .sky-header .intro-play small {display:none}
 }
 @media screen and (max-width:700px) and (orientation:portrait) {
   #main .editorial-cover {--intro-heading:max(calc(var(--sky-top) + 98px),15.5svh)}
   #main .editorial-cover .sky-header {height:var(--intro-heading)}
   #main .editorial-cover .sky-header .intro-play {
-    height:36px;font-size:13px;letter-spacing:.01em;padding-inline:7px;gap:4px;
+    height:36px;font-size:13px;letter-spacing:0;padding-inline:2px 5px;gap:2px;
     overflow:visible;
   }
-  #main .editorial-cover .sky-header .intro-play svg {width:14px;height:14px}
+  #main .editorial-cover .sky-header .intro-play small {font-size:.76em}
   /* Extend the tap area to 44px without moving the header. */
   #main .editorial-cover .sky-header .intro-play::before {
     content:"";position:absolute;inset:-4px -1px;
@@ -3778,10 +3786,11 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {margin-top:7px}
 }
 @media screen and (max-width:700px) {
+  #main .editorial-cover .intro-play small svg {display:none}
   #main .editorial-cover .cover-tools:has(.intro-play) {grid-template-columns:max-content 1fr;gap:9px 6px}
   #main .editorial-cover .cover-tools .intro-launch {grid-area:1/1}
   #main .editorial-cover .cover-tools .intro-play {
-    height:46px;gap:6px;padding:0 12px;font-size:15px;
+    height:46px;gap:5px;padding:0 10px 0 6px;font-size:15px;
   }
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {
     grid-area:1/2;justify-self:end;min-height:46px;gap:6px;padding-inline:10px;font-size:clamp(13px,3.7vw,16px);
@@ -3798,7 +3807,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .editorial-cover .cover-tools:has(.intro-play) {grid-template-columns:auto auto 1fr auto}
   #main .editorial-cover .cover-tools:has(.intro-play) .resume-scroll {grid-area:1/1}
   #main .editorial-cover .cover-tools .intro-launch {grid-area:1/2}
-  #main .editorial-cover .cover-tools .intro-play {padding-inline:9px;font-size:14px}
+  #main .editorial-cover .cover-tools .intro-play {padding-inline:4px 8px;font-size:14px}
   #main .editorial-cover .cover-tools .intro-play small {display:none}
   #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle {
     grid-area:1/3;justify-self:center;gap:4px;padding-inline:7px;font-size:13px;
