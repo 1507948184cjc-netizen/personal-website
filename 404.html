@@ -335,7 +335,7 @@
   document.addEventListener('DOMContentLoaded',ready,{once:true});
 })();
 </script>
-<link rel="preload" as="style" fetchpriority="high" href="assets/style.css?v=a515a03205ac"><a class="skip" href="#main">跳至正文</a><template id="theme-control"><span class="theme-switch-slot"></span></template><header class="hdr"><div class="wrap top"><a class="brand" href="./" aria-label="陈嘉琛交互式个人简历首页"><span class="orbital-emblem" aria-hidden="true"></span>陈嘉琛</a><button type="button" class="menu" aria-controls="nav" aria-expanded="false">菜单 <svg class="nav-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2.75 3.75h10.5M2.75 8h10.5M2.75 12.25h10.5"/></svg></button><nav id="nav" aria-label="主导航"><a href="./">首页</a><a href="works/">全部作品</a><a href="about/">个人履历</a></nav><button type="button" data-print class="pill">打印简历</button></div></header><main id="main" class="wrap" tabindex="-1"><section class="lost-orbit" aria-labelledby="lost-title">
+<link rel="preload" as="style" fetchpriority="high" href="assets/style.css?v=efea7359eaf1"><a class="skip" href="#main">跳至正文</a><template id="theme-control"><span class="theme-switch-slot"></span></template><header class="hdr"><div class="wrap top"><a class="brand" href="./" aria-label="陈嘉琛交互式个人简历首页"><span class="orbital-emblem" aria-hidden="true"></span>陈嘉琛</a><button type="button" class="menu" aria-controls="nav" aria-expanded="false">菜单 <svg class="nav-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2.75 3.75h10.5M2.75 8h10.5M2.75 12.25h10.5"/></svg></button><nav id="nav" aria-label="主导航"><a href="./">首页</a><a href="works/">全部作品</a><a href="about/">个人履历</a></nav><button type="button" data-print class="pill">打印简历</button></div></header><main id="main" class="wrap" tabindex="-1"><section class="lost-orbit" aria-labelledby="lost-title">
     <svg class="lost-parts" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="lost-shell" x2=".34" y2="1">
@@ -371,7 +371,11 @@
         <span class="lost-satellite" aria-hidden="true"><span class="lost-tumble"><span class="lost-die"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="9.4"/></svg><svg viewBox="0 0 100 100"><circle cx="21" cy="21" r="9.4"/><circle cx="79" cy="79" r="9.4"/></svg><svg viewBox="0 0 100 100"><circle cx="21" cy="21" r="9.4"/><circle cx="50" cy="50" r="9.4"/><circle cx="79" cy="79" r="9.4"/></svg><svg viewBox="0 0 100 100"><circle cx="21" cy="21" r="9.4"/><circle cx="79" cy="21" r="9.4"/><circle cx="21" cy="79" r="9.4"/><circle cx="79" cy="79" r="9.4"/></svg><svg viewBox="0 0 100 100"><circle cx="21" cy="21" r="9.4"/><circle cx="79" cy="21" r="9.4"/><circle cx="50" cy="50" r="9.4"/><circle cx="21" cy="79" r="9.4"/><circle cx="79" cy="79" r="9.4"/></svg><svg viewBox="0 0 100 100"><circle cx="21" cy="21" r="9.4"/><circle cx="79" cy="21" r="9.4"/><circle cx="21" cy="50" r="9.4"/><circle cx="79" cy="50" r="9.4"/><circle cx="21" cy="79" r="9.4"/><circle cx="79" cy="79" r="9.4"/></svg></span></span></span>
         <span class="lost-port">
           <span class="lost-dial"></span>
-          <span class="lost-glass"><img src="assets/orbit-explorer.webp" alt="宇航员陈嘉琛" width="960" height="1200" draggable="false" fetchpriority="high"></span>
+          <span class="lost-glass" aria-hidden="true">
+            <span class="resume-film-poster"><img src="assets/hero-rigid-tall-poster.webp?v=858434b69dd9" width="720" height="1280" alt="" draggable="false" fetchpriority="high"></span>
+            <span class="rig-plate"><img src="assets/hero-rigid-tall-plate.webp?v=04be15154f62" width="720" height="1280" alt="" draggable="false"></span>
+            <canvas class="resume-pose" width="720" height="1280"></canvas>
+          </span>
         </span>
         <span class="lost-call"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><g transform="rotate(-14 10 10)"><rect x="2.5" y="2.5" width="15" height="15" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 6.5h.01M10 10h.01M13.5 13.5h.01" stroke="currentColor" stroke-linecap="round" stroke-width="2.9"/></g></svg><span>点我掷骰子</span></span>
       </button>
@@ -504,7 +508,15 @@
     inset:10%;overflow:hidden;background:radial-gradient(ellipse at 52% 85%,#559ee4,#142b50 65%,#081426);
     box-shadow:0 0 0 .65cqw #1d2c42,0 0 0 .78cqw #fff6cc;
   }
-  .lost-glass img {position:absolute;width:132%;height:auto;max-width:none;left:-16%;top:-1.5%;user-select:none}
+  #main .lost-orbit #lost-roll {touch-action:pinch-zoom}
+  /* The three layers share an identical 600px square crop of the 720×1280 frame. */
+  .lost-glass :is(img,.resume-pose) {
+    position:absolute;width:120%;height:auto;max-width:none;left:-8.333%;top:-57%;
+    pointer-events:none;user-select:none;filter:saturate(1.27) contrast(1.035);
+  }
+  .lost-glass :is(.rig-plate,.resume-pose) {visibility:hidden}
+  .lost-orbit[data-rig-ready=true][data-still-ready=true] .lost-glass :is(.rig-plate,.resume-pose) {visibility:visible}
+  .lost-orbit[data-rig-ready=true][data-still-ready=true] .lost-glass .resume-film-poster {visibility:hidden}
   .lost-glass::after {
     content:"";box-shadow:inset 0 0 1.6cqw #02071ca6,inset 0 .25cqw .3cqw #9cdaff;
     background:linear-gradient(135deg,#c8f1ff59,transparent 26% 78%,#bbecff55);
@@ -597,7 +609,6 @@
   #lost-choice a:hover {text-decoration:underline;text-underline-offset:5px}
 }
 @media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .lost-roll:hover .lost-port {transform:translateY(-2%)}
   .lost-world:hover,.lost-actions a:hover {translate:0 -2px}
 }
 
@@ -675,7 +686,11 @@
         <span class="lost-satellite" aria-hidden="true"><span class="lost-tumble"><span class="lost-die">${die}</span></span></span>
         <span class="lost-port">
           <span class="lost-dial"></span>
-          <span class="lost-glass"><img src="${asset('orbit-explorer')}" alt="宇航员陈嘉琛" width="960" height="1200" draggable="false" fetchpriority="high"></span>
+          <span class="lost-glass" aria-hidden="true">
+            <span class="resume-film-poster"><img src="${asset('hero-rigid-tall-poster')}" width="720" height="1280" alt="" draggable="false" fetchpriority="high"></span>
+            <span class="rig-plate"><img src="${asset('hero-rigid-tall-plate')}" width="720" height="1280" alt="" draggable="false"></span>
+            <canvas class="resume-pose" width="720" height="1280"></canvas>
+          </span>
         </span>
         <span class="lost-call"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><g transform="rotate(-14 10 10)"><rect x="2.5" y="2.5" width="15" height="15" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 6.5h.01M10 10h.01M13.5 13.5h.01" stroke="currentColor" stroke-linecap="round" stroke-width="2.9"/></g></svg><span>点我掷骰子</span></span>
       </button>
@@ -721,6 +736,925 @@ function attachLostOrbit(scene){
     dial.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],
       {duration:670,easing:'cubic-bezier(.23,1,.32,1)'});
   };
-  return ()=>{button.onclick=null;};
+  const stopPortrait=attachCompanion(button,scene);
+  return ()=>{button.onclick=null;stopPortrait();};
 }
-</script><script>window.resumeStartupProgress?.(25)</script><script>const OFFLINE=false,PAGE_ROUTE="/404.html",ASSETS={"chapter-work":"assets/chapter-work.svg?v=6b5bf3b4ab16","chapter-education":"assets/chapter-education.svg?v=bca4ea3161d7","chapter-skills":"assets/chapter-skills.svg?v=d140a0f3d9a4","chapter-projects":"assets/chapter-projects.svg?v=9eb9f131fa10","chapter-tools":"assets/chapter-tools.svg?v=a7d053e28035","chapter-hobbies":"assets/chapter-hobbies.svg?v=93856cb0c720","trip-paris-arc":"assets/trip-paris-arc.jpg","trip-paris-arc-s":"assets/trip-paris-arc-s.jpg","trip-paris-2":"assets/trip-paris-2.jpg","trip-paris-2-s":"assets/trip-paris-2-s.jpg","trip-paris-3":"assets/trip-paris-3.jpg","trip-paris-3-s":"assets/trip-paris-3-s.jpg","trip-danube-1":"assets/trip-danube-1.jpg","trip-danube-1-s":"assets/trip-danube-1-s.jpg","trip-danube-2":"assets/trip-danube-2.jpg","trip-danube-2-s":"assets/trip-danube-2-s.jpg","trip-danube-3":"assets/trip-danube-3.jpg","trip-danube-3-s":"assets/trip-danube-3-s.jpg","trip-siguniang-1":"assets/trip-siguniang-1.jpg","trip-siguniang-1-s":"assets/trip-siguniang-1-s.jpg","trip-siguniang-2":"assets/trip-siguniang-2.jpg","trip-siguniang-2-s":"assets/trip-siguniang-2-s.jpg","trip-siguniang-3":"assets/trip-siguniang-3.jpg","trip-siguniang-3-s":"assets/trip-siguniang-3-s.jpg","hero-rigid-tall-poster":"assets/hero-rigid-tall-poster.webp?v=858434b69dd9","hero-rigid-wide-poster":"assets/hero-rigid-wide-poster.webp?v=ab6a3631a383","hero-rigid-tall-plate":"assets/hero-rigid-tall-plate.webp?v=04be15154f62","hero-rigid-wide-plate":"assets/hero-rigid-wide-plate.webp?v=cd0be061040e","hero-reference-head":"assets/hero-reference-head.webp?v=5e0b48e7086b","hero-expressions":"assets/hero-expressions.webp?v=6602bc0e0d4e","hero-ocular-detail-r00":"assets/hero-ocular-detail-r00.webp?v=7e0533ed8b06","hero-ocular-detail-r01":"assets/hero-ocular-detail-r01.webp?v=529cb6da91cf","hero-ocular-detail-r02":"assets/hero-ocular-detail-r02.webp?v=7aed058cadc0","hero-ocular-detail-r03":"assets/hero-ocular-detail-r03.webp?v=e6fe9ed1d43a","hero-ocular-detail-r04":"assets/hero-ocular-detail-r04.webp?v=02bdd9786afb","hero-ocular-detail-r05":"assets/hero-ocular-detail-r05.webp?v=89244c6de21f","hero-ocular-detail-r06":"assets/hero-ocular-detail-r06.webp?v=89703d3e4f15","hero-ocular-detail-r07":"assets/hero-ocular-detail-r07.webp?v=ee5b264b6918","hero-ocular-detail-r08":"assets/hero-ocular-detail-r08.webp?v=cccf7f801b6e","hero-ocular-detail-r09":"assets/hero-ocular-detail-r09.webp?v=ea6bcc15af19","hero-ocular-detail-r10":"assets/hero-ocular-detail-r10.webp?v=6f9346006ac2","hero-ocular-detail-r11":"assets/hero-ocular-detail-r11.webp?v=50488bdeec0e","hero-ocular-detail-r12":"assets/hero-ocular-detail-r12.webp?v=ac6b203cb505","hero-neck-r00":"assets/hero-neck-r00.webp?v=847f56771c81","hero-neck-r01":"assets/hero-neck-r01.webp?v=75072f5701bb","hero-neck-r02":"assets/hero-neck-r02.webp?v=807fbb21a450","hero-neck-r03":"assets/hero-neck-r03.webp?v=ff0fe57e90d8","hero-neck-r04":"assets/hero-neck-r04.webp?v=642813b94984","hero-neck-r05":"assets/hero-neck-r05.webp?v=18f3be0d4463","hero-neck-r06":"assets/hero-neck-r06.webp?v=24f0b4c40d8a","hero-neck-r07":"assets/hero-neck-r07.webp?v=7d3ee611e1bc","hero-neck-r08":"assets/hero-neck-r08.webp?v=4ae7978a7a3d","hero-neck-r09":"assets/hero-neck-r09.webp?v=9f2388f3d242","hero-neck-r10":"assets/hero-neck-r10.webp?v=11a868912124","hero-neck-r11":"assets/hero-neck-r11.webp?v=de2803db6c98","hero-neck-r12":"assets/hero-neck-r12.webp?v=336abd93edd7","hero-neck-clean-wide":"assets/hero-neck-clean-wide.webp?v=8fdb4ac2ea48","hero-neck-clean-tall":"assets/hero-neck-clean-tall.webp?v=2a47db4acc53","hero-identity-r0-s0":"assets/hero-identity-r0-s0.webp?v=cecc01621866","hero-identity-r0-s1":"assets/hero-identity-r0-s1.webp?v=8622c20e224a","hero-identity-r0-s2":"assets/hero-identity-r0-s2.webp?v=450018a858b4","hero-identity-r0-s3":"assets/hero-identity-r0-s3.webp?v=db92574c6916","hero-identity-r1-s0":"assets/hero-identity-r1-s0.webp?v=2b7ee65e3b5f","hero-identity-r1-s1":"assets/hero-identity-r1-s1.webp?v=08b9b2788c52","hero-identity-r1-s2":"assets/hero-identity-r1-s2.webp?v=01a507e68d5a","hero-identity-r1-s3":"assets/hero-identity-r1-s3.webp?v=fc4a74ca3ea0","hero-identity-r2-s0":"assets/hero-identity-r2-s0.webp?v=b92260cca064","hero-identity-r2-s1":"assets/hero-identity-r2-s1.webp?v=75d3554a60ea","hero-identity-r2-s2":"assets/hero-identity-r2-s2.webp?v=443a50b39180","hero-identity-r2-s3":"assets/hero-identity-r2-s3.webp?v=b04051904705","hero-identity-r3-s0":"assets/hero-identity-r3-s0.webp?v=fdd37139b00b","hero-identity-r3-s1":"assets/hero-identity-r3-s1.webp?v=c22dc014631b","hero-identity-r3-s2":"assets/hero-identity-r3-s2.webp?v=a1a4e1a7d3a7","hero-identity-r3-s3":"assets/hero-identity-r3-s3.webp?v=31966c8d3121","hero-identity-r4-s0":"assets/hero-identity-r4-s0.webp?v=3bf8da1e1fa0","hero-identity-r4-s1":"assets/hero-identity-r4-s1.webp?v=470d6b21aed6","hero-identity-r4-s2":"assets/hero-identity-r4-s2.webp?v=dcfad9cf7f18","hero-identity-r4-s3":"assets/hero-identity-r4-s3.webp?v=f3b277363c46","hero-identity-r5-s0":"assets/hero-identity-r5-s0.webp?v=e96202e70a42","hero-identity-r5-s1":"assets/hero-identity-r5-s1.webp?v=5dca6c6d1dd2","hero-identity-r5-s2":"assets/hero-identity-r5-s2.webp?v=2555397b1c31","hero-identity-r5-s3":"assets/hero-identity-r5-s3.webp?v=3727018a8c02","hero-identity-r6-s0":"assets/hero-identity-r6-s0.webp?v=06c18aa61c98","hero-identity-r6-s1":"assets/hero-identity-r6-s1.webp?v=becb16ffd0d6","hero-identity-r6-s2":"assets/hero-identity-r6-s2.webp?v=ef772a2b2eef","hero-identity-r6-s3":"assets/hero-identity-r6-s3.webp?v=83bdc2de4890","hero-identity-r7-s0":"assets/hero-identity-r7-s0.webp?v=f9d319c104a8","hero-identity-r7-s1":"assets/hero-identity-r7-s1.webp?v=6fc4826b3e6e","hero-identity-r7-s2":"assets/hero-identity-r7-s2.webp?v=8d96c755ac86","hero-identity-r7-s3":"assets/hero-identity-r7-s3.webp?v=9915d51e72f0","hero-identity-r8-s0":"assets/hero-identity-r8-s0.webp?v=408819916e79","hero-identity-r8-s1":"assets/hero-identity-r8-s1.webp?v=547614392573","hero-identity-r8-s2":"assets/hero-identity-r8-s2.webp?v=024627ce24c3","hero-identity-r8-s3":"assets/hero-identity-r8-s3.webp?v=425e1e41b68a","hero-identity-r9-s0":"assets/hero-identity-r9-s0.webp?v=1b35c0e00aab","hero-identity-r9-s1":"assets/hero-identity-r9-s1.webp?v=a497b55b62d3","hero-identity-r9-s2":"assets/hero-identity-r9-s2.webp?v=10155186dd2a","hero-identity-r9-s3":"assets/hero-identity-r9-s3.webp?v=652b9230c99f","hero-identity-r10-s0":"assets/hero-identity-r10-s0.webp?v=65de7061bd7f","hero-identity-r10-s1":"assets/hero-identity-r10-s1.webp?v=13cbb135d33f","hero-identity-r10-s2":"assets/hero-identity-r10-s2.webp?v=7e08c4429ff9","hero-identity-r10-s3":"assets/hero-identity-r10-s3.webp?v=35939af36d1f","hero-identity-r11-s0":"assets/hero-identity-r11-s0.webp?v=4471398a7803","hero-identity-r11-s1":"assets/hero-identity-r11-s1.webp?v=14b3d3f7e0a1","hero-identity-r11-s2":"assets/hero-identity-r11-s2.webp?v=bb4c7a4bee88","hero-identity-r11-s3":"assets/hero-identity-r11-s3.webp?v=df9cfd2b179f","hero-identity-r12-s0":"assets/hero-identity-r12-s0.webp?v=034e3bf5d585","hero-identity-r12-s1":"assets/hero-identity-r12-s1.webp?v=8794bdfc8988","hero-identity-r12-s2":"assets/hero-identity-r12-s2.webp?v=51add56dac67","hero-identity-r12-s3":"assets/hero-identity-r12-s3.webp?v=d35c37d46b91","planet-landing":"assets/planet-landing.webp","planet-relief":"assets/planet-relief.webp","orbit-sky":"assets/orbit-sky.webp","orbit-explorer":"assets/orbit-explorer.webp","planet-station-fold":"assets/planet-station-fold.webp","planet-station-form":"assets/planet-station-form.webp","planet-station-load":"assets/planet-station-load.webp","planet-station-code":"assets/planet-station-code.webp","planet-station-grove":"assets/planet-station-grove.webp","planet-station-ridge":"assets/planet-station-ridge.webp","planet-station-camera":"assets/planet-station-camera.webp","planet-station-beacon":"assets/planet-station-beacon.webp","orbit-explorer-rest":"assets/orbit-explorer-rest.webp","hobby-ride":"assets/hobby-ride.webp","hobby-film":"assets/hobby-film.webp","studio-ground":"assets/studio-ground.webp","portrait":"assets/portrait.webp","avatar-art":"assets/avatar-art.webp","pack":"assets/pack.webp","packed":"assets/packed.webp","sea":"assets/sea.webp","longpack-anniversary-10":"assets/longpack-anniversary-10.webp","chess":"assets/chess.webp","mecha":"assets/mecha.webp","foam":"assets/foam.webp","zombie":"assets/zombie.webp","suriya-art":"assets/suriya-art.webp","besties":"assets/besties.webp","gayme":"assets/gayme.webp","soul":"assets/soul.webp","lfg-ref":"assets/lfg-ref.webp","archaeology-ref":"assets/archaeology-ref.webp","crinos":"assets/crinos.webp","detective-files-art":"assets/detective-files-art.webp","finalgirl":"assets/finalgirl.webp","illusion-art":"assets/illusion-art.webp","iron-heart-art":"assets/iron-heart-art.webp","azura":"assets/azura.webp","orient-express-art":"assets/orient-express-art.webp","shadow":"assets/shadow.webp","phantom-era-art":"assets/phantom-era-art.webp","phantom-epoch-art":"assets/phantom-epoch-art.webp","dungeon-dice-art":"assets/dungeon-dice-art.webp","bluff-master-art":"assets/bluff-master-art.webp","rock":"assets/rock.webp","rpg-set-ref":"assets/rpg-set-ref.webp","boxforms":"assets/boxforms.webp","dieline-draw":"assets/dieline-draw.webp","packing-plan-a":"assets/packing-plan-a.webp?v=2a6b6ccc5c71","cutt-default-cover":"assets/cutt-default-cover.webp","prepack-packed":"assets/prepack-packed.webp","annotation-vrg-factory":"assets/annotation-vrg-factory.webp","workflow":"assets/workflow.webp","tray-weight-heat":"assets/tray-weight-heat.webp","supply":"assets/supply.webp","boardgame-icon-sheet":"assets/boardgame-icon-sheet.webp","dungeon-7":"assets/dungeon-7.webp","dungeon-9":"assets/dungeon-9.webp","dungeon-10":"assets/dungeon-10.webp","dungeon-11":"assets/dungeon-11.webp","dungeon-12":"assets/dungeon-12.webp","dungeon-14":"assets/dungeon-14.webp","dungeon-13":"assets/dungeon-13.webp","dungeon-15":"assets/dungeon-15.webp","dungeon-16":"assets/dungeon-16.webp","lid-open":"assets/lid-open.webp","hinge-open":"assets/hinge-open.webp","lid-closed":"assets/lid-closed.webp","hinge-closed":"assets/hinge-closed.webp","dieline-sheet-1":"assets/dieline-sheet-1.webp","dieline-sheet-2":"assets/dieline-sheet-2.webp","cutt-default-skirt":"assets/cutt-default-skirt.webp","cutt-default-base":"assets/cutt-default-base.webp","annotation-vrg-engineering":"assets/annotation-vrg-engineering.webp","dieline-open":"assets/dieline-open.webp","dieline-result":"assets/dieline-result.webp","tray-weight-start":"assets/tray-weight-start.webp","tray-weight-result":"assets/tray-weight-result.webp","packing-plan-b":"assets/packing-plan-b.webp?v=2b9de522c7a3","packing-stp":"assets/packing-stp.webp?v=a1ff8fa012ab","cutt-default-solid":"assets/cutt-default-solid.webp","cutt-default-figure":"assets/cutt-default-figure.webp","prepack-exploded":"assets/prepack-exploded.webp","prepack-sequence":"assets/prepack-sequence.webp","longpack-anniversary-1":"assets/longpack-anniversary-1.webp","longpack-anniversary-3":"assets/longpack-anniversary-3.webp","longpack-anniversary-5":"assets/longpack-anniversary-5.webp","dieline-screen":"assets/dieline-screen.webp?v=29d81b89a434","motion-dieline":"assets/motion-dieline.webp","packing-screen":"assets/packing-screen.webp?v=ef70907ef24c","cutt-run-workbench":"assets/cutt-run-workbench.webp","annotation-vrg-ui":"assets/annotation-vrg-ui.webp","tray-weight-screen":"assets/tray-weight-screen.webp","motion-all-star-play":"assets/motion-all-star-play.webp","motion-archaeology-play":"assets/motion-archaeology-play.webp","motion-archaeology":"assets/motion-archaeology.webp","motion-auto-dimension-play":"assets/motion-auto-dimension-play.webp","motion-avatar-play":"assets/motion-avatar-play.webp","motion-box-opening-play":"assets/motion-box-opening-play.webp","motion-cutt-play":"assets/motion-cutt-play.webp?v=9479f4a6e363","motion-dieline-play":"assets/motion-dieline-play.webp?v=e3afbd0b60d3","motion-dungeon-dice-play":"assets/motion-dungeon-dice-play.webp","motion-longpack-anniversary-badges-play":"assets/motion-longpack-anniversary-badges-play.webp","motion-marine-dice-play":"assets/motion-marine-dice-play.webp","motion-packing-planner-play":"assets/motion-packing-planner-play.webp?v=9a21b13e8bda","motion-prepack-ppt-play":"assets/motion-prepack-ppt-play.webp?v=324afd22f006","motion-soul-song-play":"assets/motion-soul-song-play.webp","motion-soul-song":"assets/motion-soul-song.webp","motion-sovereign-chess-play":"assets/motion-sovereign-chess-play.webp","motion-stone-legend-play":"assets/motion-stone-legend-play.webp","motion-tray-weight-play":"assets/motion-tray-weight-play.webp?v=2f20b57990ea","motion-zombie-horde-play":"assets/motion-zombie-horde-play.webp","jiachen-orbit":"assets/jiachen-orbit.glb?v=31d68c0ffabf","hero-rigid-wide":"assets/hero-rigid-wide.mp4?v=115b4bfb4bab","hero-rigid-tall":"assets/hero-rigid-tall.mp4?v=45d741560786","jiachen-intro-wide":"assets/jiachen-intro-wide.mp4?v=08ce070b4469","jiachen-intro-tall":"assets/jiachen-intro-tall.mp4?v=4b91412589b0","dieline-inspection":"assets/dieline-inspection.mp4?v=81faff52fabe","packing-inspection":"assets/packing-inspection.mp4?v=623c528987bf","cutt-default-inspection":"assets/cutt-default-inspection.mp4","tray-weight-inspection":"assets/tray-weight-inspection.mp4?v=d599a915e5c4","lp-001":"assets/boardgame-icons/lp-001.svg","lp-002":"assets/boardgame-icons/lp-002.svg","lp-003":"assets/boardgame-icons/lp-003.svg","lp-004":"assets/boardgame-icons/lp-004.svg","lp-005":"assets/boardgame-icons/lp-005.svg","lp-006":"assets/boardgame-icons/lp-006.svg","lp-007":"assets/boardgame-icons/lp-007.svg","lp-008":"assets/boardgame-icons/lp-008.svg","lp-009":"assets/boardgame-icons/lp-009.svg","lp-010":"assets/boardgame-icons/lp-010.svg","lp-011":"assets/boardgame-icons/lp-011.svg","lp-012":"assets/boardgame-icons/lp-012.svg","lp-013":"assets/boardgame-icons/lp-013.svg","lp-014":"assets/boardgame-icons/lp-014.svg","lp-015":"assets/boardgame-icons/lp-015.svg","lp-016":"assets/boardgame-icons/lp-016.svg","lp-017":"assets/boardgame-icons/lp-017.svg","lp-018":"assets/boardgame-icons/lp-018.svg","lp-019":"assets/boardgame-icons/lp-019.svg","lp-020":"assets/boardgame-icons/lp-020.svg","lp-021":"assets/boardgame-icons/lp-021.svg","lp-022":"assets/boardgame-icons/lp-022.svg","lp-023":"assets/boardgame-icons/lp-023.svg","lp-024":"assets/boardgame-icons/lp-024.svg","lp-025":"assets/boardgame-icons/lp-025.svg","lp-026":"assets/boardgame-icons/lp-026.svg","lp-027":"assets/boardgame-icons/lp-027.svg","lp-028":"assets/boardgame-icons/lp-028.svg","lp-029":"assets/boardgame-icons/lp-029.svg","lp-030":"assets/boardgame-icons/lp-030.svg","lp-031":"assets/boardgame-icons/lp-031.svg","lp-032":"assets/boardgame-icons/lp-032.svg","lp-033":"assets/boardgame-icons/lp-033.svg","lp-034":"assets/boardgame-icons/lp-034.svg","lp-035":"assets/boardgame-icons/lp-035.svg","lp-036":"assets/boardgame-icons/lp-036.svg","lp-037":"assets/boardgame-icons/lp-037.svg","lp-038":"assets/boardgame-icons/lp-038.svg","lp-039":"assets/boardgame-icons/lp-039.svg","lp-040":"assets/boardgame-icons/lp-040.svg","lp-041":"assets/boardgame-icons/lp-041.svg","lp-042":"assets/boardgame-icons/lp-042.svg","lp-043":"assets/boardgame-icons/lp-043.svg","lp-044":"assets/boardgame-icons/lp-044.svg","lp-045":"assets/boardgame-icons/lp-045.svg","lp-046":"assets/boardgame-icons/lp-046.svg","lp-047":"assets/boardgame-icons/lp-047.svg","lp-048":"assets/boardgame-icons/lp-048.svg","lp-049":"assets/boardgame-icons/lp-049.svg","lp-050":"assets/boardgame-icons/lp-050.svg","lp-051":"assets/boardgame-icons/lp-051.svg","lp-052":"assets/boardgame-icons/lp-052.svg","lp-053":"assets/boardgame-icons/lp-053.svg","lp-054":"assets/boardgame-icons/lp-054.svg","lp-055":"assets/boardgame-icons/lp-055.svg","lp-056":"assets/boardgame-icons/lp-056.svg","lp-057":"assets/boardgame-icons/lp-057.svg","lp-058":"assets/boardgame-icons/lp-058.svg","lp-059":"assets/boardgame-icons/lp-059.svg","lp-060":"assets/boardgame-icons/lp-060.svg","lp-061":"assets/boardgame-icons/lp-061.svg","lp-062":"assets/boardgame-icons/lp-062.svg","lp-063":"assets/boardgame-icons/lp-063.svg","lp-064":"assets/boardgame-icons/lp-064.svg","lp-065":"assets/boardgame-icons/lp-065.svg","lp-066":"assets/boardgame-icons/lp-066.svg","lp-067":"assets/boardgame-icons/lp-067.svg","lp-068":"assets/boardgame-icons/lp-068.svg","lp-069":"assets/boardgame-icons/lp-069.svg","lp-070":"assets/boardgame-icons/lp-070.svg","lp-071":"assets/boardgame-icons/lp-071.svg","lp-072":"assets/boardgame-icons/lp-072.svg","lp-073":"assets/boardgame-icons/lp-073.svg","lp-074":"assets/boardgame-icons/lp-074.svg","lp-075":"assets/boardgame-icons/lp-075.svg","lp-076":"assets/boardgame-icons/lp-076.svg","lp-077":"assets/boardgame-icons/lp-077.svg","lp-078":"assets/boardgame-icons/lp-078.svg","lp-079":"assets/boardgame-icons/lp-079.svg","lp-080":"assets/boardgame-icons/lp-080.svg","lp-081":"assets/boardgame-icons/lp-081.svg","lp-082":"assets/boardgame-icons/lp-082.svg","lp-083":"assets/boardgame-icons/lp-083.svg","lp-084":"assets/boardgame-icons/lp-084.svg","lp-085":"assets/boardgame-icons/lp-085.svg","lp-086":"assets/boardgame-icons/lp-086.svg","lp-087":"assets/boardgame-icons/lp-087.svg","lp-088":"assets/boardgame-icons/lp-088.svg","lp-089":"assets/boardgame-icons/lp-089.svg","lp-090":"assets/boardgame-icons/lp-090.svg","lp-091":"assets/boardgame-icons/lp-091.svg","lp-092":"assets/boardgame-icons/lp-092.svg","lp-093":"assets/boardgame-icons/lp-093.svg","lp-094":"assets/boardgame-icons/lp-094.svg","lp-095":"assets/boardgame-icons/lp-095.svg","lp-096":"assets/boardgame-icons/lp-096.svg","lp-097":"assets/boardgame-icons/lp-097.svg","lp-098":"assets/boardgame-icons/lp-098.svg","lp-099":"assets/boardgame-icons/lp-099.svg","lp-100":"assets/boardgame-icons/lp-100.svg","lp-101":"assets/boardgame-icons/lp-101.svg","lp-102":"assets/boardgame-icons/lp-102.svg","lp-103":"assets/boardgame-icons/lp-103.svg","lp-104":"assets/boardgame-icons/lp-104.svg","lp-105":"assets/boardgame-icons/lp-105.svg","lp-106":"assets/boardgame-icons/lp-106.svg","lp-107":"assets/boardgame-icons/lp-107.svg","lp-108":"assets/boardgame-icons/lp-108.svg","lp-109":"assets/boardgame-icons/lp-109.svg","lp-110":"assets/boardgame-icons/lp-110.svg","lp-111":"assets/boardgame-icons/lp-111.svg","lp-112":"assets/boardgame-icons/lp-112.svg","lp-113":"assets/boardgame-icons/lp-113.svg","lp-114":"assets/boardgame-icons/lp-114.svg","lp-115":"assets/boardgame-icons/lp-115.svg","lp-116":"assets/boardgame-icons/lp-116.svg","lp-117":"assets/boardgame-icons/lp-117.svg","lp-118":"assets/boardgame-icons/lp-118.svg","lp-119":"assets/boardgame-icons/lp-119.svg","lp-120":"assets/boardgame-icons/lp-120.svg","lp-121":"assets/boardgame-icons/lp-121.svg","lp-122":"assets/boardgame-icons/lp-122.svg","lp-123":"assets/boardgame-icons/lp-123.svg","lp-124":"assets/boardgame-icons/lp-124.svg","lp-125":"assets/boardgame-icons/lp-125.svg","lp-126":"assets/boardgame-icons/lp-126.svg","lp-127":"assets/boardgame-icons/lp-127.svg","lp-128":"assets/boardgame-icons/lp-128.svg","lp-129":"assets/boardgame-icons/lp-129.svg","lp-130":"assets/boardgame-icons/lp-130.svg","lp-131":"assets/boardgame-icons/lp-131.svg","lp-132":"assets/boardgame-icons/lp-132.svg","lp-133":"assets/boardgame-icons/lp-133.svg","lp-134":"assets/boardgame-icons/lp-134.svg","lp-135":"assets/boardgame-icons/lp-135.svg","lp-136":"assets/boardgame-icons/lp-136.svg","lp-137":"assets/boardgame-icons/lp-137.svg","lp-138":"assets/boardgame-icons/lp-138.svg","lp-139":"assets/boardgame-icons/lp-139.svg","lp-140":"assets/boardgame-icons/lp-140.svg","lp-141":"assets/boardgame-icons/lp-141.svg","lp-142":"assets/boardgame-icons/lp-142.svg","lp-143":"assets/boardgame-icons/lp-143.svg","lp-144":"assets/boardgame-icons/lp-144.svg","lp-145":"assets/boardgame-icons/lp-145.svg","lp-146":"assets/boardgame-icons/lp-146.svg","lp-147":"assets/boardgame-icons/lp-147.svg","lp-148":"assets/boardgame-icons/lp-148.svg","lp-149":"assets/boardgame-icons/lp-149.svg","lp-150":"assets/boardgame-icons/lp-150.svg","lp-151":"assets/boardgame-icons/lp-151.svg","lp-152":"assets/boardgame-icons/lp-152.svg","lp-153":"assets/boardgame-icons/lp-153.svg","lp-154":"assets/boardgame-icons/lp-154.svg","lp-155":"assets/boardgame-icons/lp-155.svg","lp-156":"assets/boardgame-icons/lp-156.svg","lp-157":"assets/boardgame-icons/lp-157.svg","lp-158":"assets/boardgame-icons/lp-158.svg","lp-159":"assets/boardgame-icons/lp-159.svg","lp-160":"assets/boardgame-icons/lp-160.svg","lp-161":"assets/boardgame-icons/lp-161.svg","lp-162":"assets/boardgame-icons/lp-162.svg","lp-163":"assets/boardgame-icons/lp-163.svg","lp-164":"assets/boardgame-icons/lp-164.svg","lp-165":"assets/boardgame-icons/lp-165.svg","lp-166":"assets/boardgame-icons/lp-166.svg","lp-167":"assets/boardgame-icons/lp-167.svg","lp-168":"assets/boardgame-icons/lp-168.svg","lp-169":"assets/boardgame-icons/lp-169.svg","lp-170":"assets/boardgame-icons/lp-170.svg","lp-171":"assets/boardgame-icons/lp-171.svg","lp-172":"assets/boardgame-icons/lp-172.svg","lp-173":"assets/boardgame-icons/lp-173.svg","lp-174":"assets/boardgame-icons/lp-174.svg","lp-175":"assets/boardgame-icons/lp-175.svg","lp-176":"assets/boardgame-icons/lp-176.svg","lp-177":"assets/boardgame-icons/lp-177.svg","lp-178":"assets/boardgame-icons/lp-178.svg","lp-179":"assets/boardgame-icons/lp-179.svg","lp-180":"assets/boardgame-icons/lp-180.svg","boardgame-master":"assets/boardgame-icons/master.pdf","evidence-all-star.pptx":"assets/evidence-all-star.pptx","case-avatar.pdf":"assets/case-avatar.pdf","evidence-marine-dice.pptx":"assets/evidence-marine-dice.pptx","evidence-zombie-horde.step":"assets/evidence-zombie-horde.step","evidence-archaeology.gif":"assets/evidence-archaeology.gif","evidence-soul-song.gif":"assets/evidence-soul-song.gif","evidence-dungeon-dice.pptx":"assets/evidence-dungeon-dice.pptx","evidence-lfg.step":"assets/evidence-lfg.step","mailer.dxf":"assets/mailer.dxf?v=6aa1b87b21ff","mailer.pdf":"assets/mailer.pdf?v=88a11fa05ebb","evidence-tray-weight.step":"assets/evidence-tray-weight.step?v=bcc9537c458e","evidence-auto-dimension.pdf":"assets/evidence-auto-dimension.pdf","evidence-prepack-ppt.pptx":"assets/evidence-prepack-ppt.pptx","evidence-packing-planner.stp":"assets/evidence-packing-planner.stp?v=edca7f101658","evidence-cutt.step":"assets/evidence-cutt.step","evidence-bom-workbench.step":"assets/evidence-bom-workbench.step","hyde-forest-brief.svg":"assets/hyde-forest-brief.svg","witcher-legacy-brief.svg":"assets/witcher-legacy-brief.svg","crazy-drive-brief.svg":"assets/crazy-drive-brief.svg","mecha-godzilla-brief.svg":"assets/mecha-godzilla-brief.svg","dice-set-brief.svg":"assets/dice-set-brief.svg","suriya-brief.svg":"assets/suriya-brief.svg","the-gayme-brief.svg":"assets/the-gayme-brief.svg","family-photos-brief.svg":"assets/family-photos-brief.svg","monster-duel-brief.svg":"assets/monster-duel-brief.svg","wheel-of-time-brief.svg":"assets/wheel-of-time-brief.svg","shiroda-brief.svg":"assets/shiroda-brief.svg","shark-robot-brief.svg":"assets/shark-robot-brief.svg","crinos-brief.svg":"assets/crinos-brief.svg","temple-brawl-brief.svg":"assets/temple-brawl-brief.svg","party-people-brief.svg":"assets/party-people-brief.svg","detective-files-brief.svg":"assets/detective-files-brief.svg","final-girl-brief.svg":"assets/final-girl-brief.svg","divine-comedy-brief.svg":"assets/divine-comedy-brief.svg","sigmar-brief.svg":"assets/sigmar-brief.svg","dinosaur-digs-brief.svg":"assets/dinosaur-digs-brief.svg","illusion-brief.svg":"assets/illusion-brief.svg","iron-heart-brief.svg":"assets/iron-heart-brief.svg","galactic-cruise-brief.svg":"assets/galactic-cruise-brief.svg","legendary-heroes-brief.svg":"assets/legendary-heroes-brief.svg","thermal-creations-brief.svg":"assets/thermal-creations-brief.svg","azura-mist-brief.svg":"assets/azura-mist-brief.svg","humblewood-brief.svg":"assets/humblewood-brief.svg","orient-express-brief.svg":"assets/orient-express-brief.svg","shadow-sea-brief.svg":"assets/shadow-sea-brief.svg","dragon-odyssey-brief.svg":"assets/dragon-odyssey-brief.svg","phantom-era-brief.svg":"assets/phantom-era-brief.svg","phantom-epoch-brief.svg":"assets/phantom-epoch-brief.svg","bluff-master-brief.svg":"assets/bluff-master-brief.svg","rpg-set-brief.svg":"assets/rpg-set-brief.svg","dino-dragons-brief.svg":"assets/dino-dragons-brief.svg","human-beans-brief.svg":"assets/human-beans-brief.svg","three-realms-brief.svg":"assets/three-realms-brief.svg","stepped-dice-brief.svg":"assets/stepped-dice-brief.svg","kugo-brief.svg":"assets/kugo-brief.svg","workflow-brief.svg":"assets/workflow-brief.svg","lp-report-brief.svg":"assets/lp-report-brief.svg","drop-list-brief.svg":"assets/drop-list-brief.svg","project-board-brief.svg":"assets/project-board-brief.svg","watermark-brief.svg":"assets/watermark-brief.svg","supply-journey-brief.svg":"assets/supply-journey-brief.svg","company-showcase-brief.svg":"assets/company-showcase-brief.svg","name-picker-brief.svg":"assets/name-picker-brief.svg","paperang-brief.svg":"assets/paperang-brief.svg","local-ledger-brief.svg":"assets/local-ledger-brief.svg","qing-tiao-brief.svg":"assets/qing-tiao-brief.svg","link-shelf-brief.svg":"assets/link-shelf-brief.svg","values-local-brief.svg":"assets/values-local-brief.svg","baikonur-brief.svg":"assets/baikonur-brief.svg","pelican-brief.svg":"assets/pelican-brief.svg","chen-jiachen-resume.pdf":"assets/chen-jiachen-resume.pdf?v=061a7e4c9700"};</script><link rel="stylesheet" href="assets/style.css?v=a515a03205ac" onload="this.media='all';document.documentElement.removeAttribute('data-plain');document.documentElement.removeAttribute('data-fast-cover');document.querySelector('[data-phone-style]')?.remove()"><script src="assets/icons.js?v=a515a03205ac" defer></script><script src="assets/reader.js?v=a515a03205ac" defer data-resume-runtime data-controls="assets/icons.js?v=a515a03205ac"></script></body></html>
+
+const HERO_POSE={
+  "fps": 30,
+  "frames": 151,
+  "centerFrame": 75,
+  "centerPitchIndex": 4,
+  "wide": {
+    "width": 1600,
+    "height": 900
+  },
+  "tall": {
+    "width": 720,
+    "height": 1280
+  }
+}
+;
+const HERO_IDENTITY={"yawMin":-26,"yawMax":26,"pitchMin":-11,"pitchMax":11,"yawAtFirstColumn":-26,"pitchAtFirstRow":-11,"columns":49,"rows":13,"tileWidth":352,"tileHeight":352,"tilesPerSheet":13,"sheetColumns":7,"sourceRect":[233,251,384,384],"sourceScreenshotSize":[867,841],"sheetKeys":[["hero-identity-r0-s0","hero-identity-r0-s1","hero-identity-r0-s2","hero-identity-r0-s3"],["hero-identity-r1-s0","hero-identity-r1-s1","hero-identity-r1-s2","hero-identity-r1-s3"],["hero-identity-r2-s0","hero-identity-r2-s1","hero-identity-r2-s2","hero-identity-r2-s3"],["hero-identity-r3-s0","hero-identity-r3-s1","hero-identity-r3-s2","hero-identity-r3-s3"],["hero-identity-r4-s0","hero-identity-r4-s1","hero-identity-r4-s2","hero-identity-r4-s3"],["hero-identity-r5-s0","hero-identity-r5-s1","hero-identity-r5-s2","hero-identity-r5-s3"],["hero-identity-r6-s0","hero-identity-r6-s1","hero-identity-r6-s2","hero-identity-r6-s3"],["hero-identity-r7-s0","hero-identity-r7-s1","hero-identity-r7-s2","hero-identity-r7-s3"],["hero-identity-r8-s0","hero-identity-r8-s1","hero-identity-r8-s2","hero-identity-r8-s3"],["hero-identity-r9-s0","hero-identity-r9-s1","hero-identity-r9-s2","hero-identity-r9-s3"],["hero-identity-r10-s0","hero-identity-r10-s1","hero-identity-r10-s2","hero-identity-r10-s3"],["hero-identity-r11-s0","hero-identity-r11-s1","hero-identity-r11-s2","hero-identity-r11-s3"],["hero-identity-r12-s0","hero-identity-r12-s1","hero-identity-r12-s2","hero-identity-r12-s3"]],"neutralColumn":24,"neutralRow":6,"bytes":12110586,"anchors":[[[139.254,199.742],[141.292,199.864],[143.428,199.931],[145.626,199.964],[147.78,200.11],[150.125,200.181],[152.342,200.173],[154.697,200.328],[157.034,200.381],[159.306,200.52],[161.653,200.713],[163.891,200.781],[166.315,200.947],[168.687,201.049],[171.015,201.115],[173.514,201.278],[175.737,201.383],[178.211,201.5],[180.608,201.672],[182.924,201.777],[185.32,201.958],[187.703,202.089],[190.071,202.198],[192.422,202.363],[194.834,202.474],[197.114,202.63],[199.562,202.793],[201.942,202.945],[204.183,203.084],[206.581,203.21],[208.926,203.37],[211.201,203.508],[213.58,203.654],[215.795,203.767],[218.008,203.895],[220.298,203.993],[222.57,204.203],[224.889,204.433],[227.235,204.658],[229.411,204.849],[231.729,205.034],[234.109,205.246],[236.214,205.416],[238.473,205.587],[240.754,205.738],[242.792,205.909],[244.998,206.054],[247.262,206.203],[249.165,206.356]],[[140.191,195.82],[142.165,195.887],[144.361,195.892],[146.53,195.988],[148.732,196.08],[150.984,196.088],[153.136,196.234],[155.392,196.343],[157.586,196.411],[159.905,196.558],[162.273,196.707],[164.466,196.744],[166.83,196.966],[169.194,197.04],[171.479,197.139],[173.934,197.313],[176.16,197.411],[178.583,197.554],[180.967,197.689],[183.298,197.837],[185.634,197.988],[187.957,198.164],[190.309,198.306],[192.674,198.485],[194.999,198.61],[197.269,198.734],[199.664,198.899],[202.006,199.03],[204.261,199.171],[206.564,199.299],[208.852,199.397],[211.133,199.582],[213.434,199.68],[215.616,199.813],[217.836,199.934],[220.11,199.982],[222.237,200.137],[224.399,200.264],[226.696,200.431],[228.946,200.647],[231.199,200.835],[233.428,201.024],[235.657,201.228],[237.804,201.381],[240.123,201.615],[242.172,201.775],[244.2,201.96],[246.494,202.142],[248.49,202.346]],[[141.505,191.84],[143.417,191.915],[145.627,191.941],[147.72,192.05],[149.777,192.232],[151.93,192.271],[154.131,192.378],[156.332,192.518],[158.509,192.528],[160.803,192.725],[163.021,192.834],[165.197,192.907],[167.588,193.101],[169.82,193.218],[172.092,193.309],[174.464,193.461],[176.702,193.566],[179.041,193.734],[181.339,193.88],[183.602,194.012],[185.97,194.17],[188.214,194.34],[190.504,194.448],[192.86,194.599],[195.092,194.745],[197.389,194.815],[199.71,194.998],[201.974,195.08],[204.178,195.214],[206.448,195.317],[208.675,195.371],[210.878,195.566],[213.162,195.637],[215.367,195.738],[217.549,195.929],[219.756,196.018],[222.001,196.167],[224.13,196.304],[226.319,196.419],[228.505,196.654],[230.668,196.865],[232.888,197.076],[235.067,197.31],[237.293,197.542],[239.542,197.656],[241.491,197.882],[243.554,198.081],[245.646,198.187],[247.69,198.412]],[[142.554,187.832],[144.584,187.928],[146.716,188.047],[148.607,188.227],[150.76,188.243],[152.854,188.349],[154.991,188.508],[157.119,188.576],[159.284,188.621],[161.442,188.823],[163.607,188.896],[165.848,188.996],[168.123,189.181],[170.278,189.233],[172.615,189.383],[174.865,189.519],[177.079,189.647],[179.433,189.844],[181.681,190.011],[183.92,190.223],[186.264,190.417],[188.455,190.622],[190.68,190.808],[192.998,191.014],[195.276,191.168],[197.437,191.274],[199.748,191.424],[201.953,191.502],[204.095,191.57],[206.402,191.628],[208.56,191.702],[210.747,191.788],[212.939,191.938],[215.162,192.021],[217.266,192.155],[219.56,192.299],[221.66,192.397],[223.794,192.539],[225.98,192.696],[228.037,192.772],[230.075,192.92],[232.305,193.102],[234.471,193.287],[236.515,193.514],[238.59,193.646],[240.751,193.798],[242.793,193.953],[244.633,194.138],[246.76,194.346]],[[143.763,184.095],[145.808,184.188],[147.829,184.347],[149.709,184.421],[151.771,184.5],[153.852,184.597],[155.948,184.737],[157.986,184.821],[160.142,184.923],[162.297,185.071],[164.406,185.17],[166.595,185.318],[168.822,185.457],[170.951,185.538],[173.239,185.722],[175.416,185.891],[177.57,186.07],[179.937,186.315],[182.046,186.515],[184.347,186.8],[186.619,187.08],[188.744,187.366],[191.035,187.588],[193.3,187.825],[195.456,187.968],[197.62,188.052],[199.825,188.094],[202,188.09],[204.109,188.093],[206.281,188.019],[208.417,188.025],[210.573,188.081],[212.701,188.092],[214.838,188.128],[216.945,188.281],[219.011,188.368],[221.172,188.451],[223.344,188.614],[225.43,188.744],[227.434,188.874],[229.541,189.023],[231.574,189.126],[233.589,189.309],[235.729,189.498],[237.752,189.717],[239.863,189.89],[241.845,190.105],[243.643,190.279],[245.84,190.449]],[[145.003,180.554],[147.111,180.629],[148.893,180.76],[150.797,180.818],[152.933,180.931],[154.862,181.033],[156.922,181.091],[158.996,181.179],[161.063,181.304],[163.152,181.397],[165.269,181.462],[167.317,181.615],[169.481,181.729],[171.598,181.825],[173.807,182.006],[175.949,182.16],[178.049,182.377],[180.329,182.647],[182.444,182.906],[184.641,183.205],[186.929,183.549],[189.047,183.86],[191.233,184.115],[193.447,184.279],[195.58,184.432],[197.685,184.608],[199.824,184.64],[201.91,184.603],[204.008,184.575],[206.123,184.509],[208.214,184.471],[210.299,184.484],[212.384,184.464],[214.473,184.507],[216.523,184.603],[218.59,184.702],[220.716,184.785],[222.733,184.907],[224.865,185.051],[226.869,185.172],[228.931,185.307],[230.881,185.446],[232.924,185.591],[234.963,185.742],[237.056,185.937],[238.931,186.084],[240.979,186.278],[242.905,186.46],[244.914,186.642]],[[146.326,176.887],[148.178,176.946],[150.021,177.018],[152.019,177.089],[153.998,177.175],[155.921,177.267],[157.827,177.374],[159.897,177.475],[161.939,177.59],[163.968,177.694],[165.983,177.802],[168.017,177.916],[170.041,178.042],[172.196,178.196],[174.352,178.356],[176.373,178.553],[178.497,178.777],[180.69,179.035],[182.77,179.359],[184.953,179.705],[187.146,180.031],[189.228,180.384],[191.378,180.667],[193.556,180.838],[195.545,181.091],[197.717,181.15],[199.807,181.189],[201.806,181.123],[203.887,181.066],[205.963,181.013],[208.018,180.945],[210.024,180.898],[212.076,180.865],[214.119,180.911],[216.119,180.95],[218.184,181.045],[220.252,181.152],[222.276,181.276],[224.301,181.407],[226.31,181.527],[228.325,181.651],[230.281,181.783],[232.241,181.915],[234.28,182.053],[236.32,182.203],[238.225,182.353],[240.124,182.508],[242.061,182.675],[243.999,182.851]],[[147.731,173.431],[149.578,173.497],[151.314,173.565],[153.28,173.64],[155.085,173.737],[157.001,173.829],[158.925,173.907],[160.981,174.002],[162.834,174.09],[164.787,174.211],[166.814,174.316],[168.84,174.435],[170.774,174.526],[172.779,174.674],[174.935,174.828],[176.947,174.973],[179.032,175.179],[181.027,175.386],[183.158,175.661],[185.188,175.933],[187.374,176.264],[189.383,176.474],[191.495,176.801],[193.516,176.981],[195.709,177.208],[197.697,177.332],[199.741,177.402],[201.773,177.335],[203.68,177.287],[205.687,177.242],[207.745,177.132],[209.653,177.117],[211.691,177.115],[213.691,177.171],[215.63,177.228],[217.622,177.328],[219.605,177.508],[221.542,177.626],[223.56,177.772],[225.464,178.004],[227.469,178.136],[229.381,178.328],[231.33,178.458],[233.219,178.587],[235.256,178.733],[237.044,178.857],[238.907,179.007],[240.874,179.158],[242.79,179.343]],[[149.027,170.055],[150.791,170.112],[152.509,170.187],[154.335,170.267],[156.151,170.358],[158.091,170.421],[160.009,170.495],[161.878,170.569],[163.726,170.662],[165.703,170.762],[167.633,170.882],[169.578,170.968],[171.508,171.058],[173.522,171.189],[175.522,171.34],[177.537,171.467],[179.536,171.612],[181.525,171.807],[183.505,172.015],[185.546,172.259],[187.584,172.535],[189.593,172.74],[191.599,172.951],[193.631,173.119],[195.652,173.295],[197.664,173.37],[199.67,173.463],[201.592,173.482],[203.51,173.504],[205.477,173.495],[207.449,173.491],[209.398,173.541],[211.35,173.591],[213.273,173.69],[215.2,173.793],[217.167,173.948],[219.137,174.11],[221.043,174.221],[222.959,174.345],[224.864,174.512],[226.77,174.589],[228.704,174.797],[230.547,174.977],[232.279,175.085],[234.298,175.247],[236.202,175.358],[237.839,175.497],[239.669,175.638],[241.699,175.777]],[[150.42,166.742],[152.147,166.806],[153.873,166.883],[155.695,166.97],[157.393,167.043],[159.311,167.109],[161.037,167.189],[162.89,167.269],[164.66,167.363],[166.525,167.47],[168.478,167.578],[170.321,167.64],[172.258,167.729],[174.145,167.829],[176.154,167.966],[178.057,168.08],[180.076,168.211],[181.904,168.31],[183.897,168.493],[185.79,168.658],[187.854,168.895],[189.718,169.013],[191.73,169.23],[193.64,169.36],[195.656,169.525],[197.671,169.605],[199.536,169.74],[201.383,169.831],[203.305,169.841],[205.146,169.969],[207.107,169.957],[209.062,170.016],[210.862,170.11],[212.734,170.253],[214.653,170.355],[216.459,170.521],[218.42,170.68],[220.193,170.809],[222.095,170.922],[223.921,171.112],[225.828,171.234],[227.676,171.36],[229.575,171.55],[231.284,171.73],[233.175,171.857],[235.07,172.02],[236.863,172.138],[238.492,172.242],[240.457,172.381]],[[151.726,163.442],[153.47,163.519],[155.187,163.606],[156.921,163.663],[158.62,163.74],[160.356,163.812],[162.086,163.891],[163.884,163.971],[165.632,164.075],[167.511,164.168],[169.368,164.277],[171.214,164.336],[173.019,164.404],[174.915,164.497],[176.794,164.6],[178.698,164.702],[180.584,164.82],[182.423,164.905],[184.256,165.002],[186.18,165.147],[188.09,165.307],[189.974,165.407],[191.85,165.521],[193.762,165.642],[195.66,165.789],[197.539,165.912],[199.406,166.05],[201.258,166.136],[203.112,166.23],[204.95,166.344],[206.782,166.472],[208.588,166.568],[210.396,166.67],[212.272,166.797],[214.163,166.94],[215.979,167.091],[217.794,167.257],[219.569,167.382],[221.345,167.504],[223.182,167.677],[225.007,167.866],[226.845,167.976],[228.691,168.101],[230.415,168.276],[232.139,168.455],[234.034,168.611],[235.934,168.771],[237.573,168.863],[239.207,168.966]],[[153.367,160.397],[155.088,160.474],[156.598,160.495],[158.215,160.586],[159.952,160.657],[161.662,160.739],[163.248,160.78],[165.022,160.884],[166.691,160.946],[168.408,161.035],[170.272,161.143],[172.055,161.239],[173.872,161.307],[175.56,161.338],[177.448,161.447],[179.344,161.556],[181.134,161.653],[182.958,161.737],[184.673,161.818],[186.585,161.968],[188.354,162.071],[190.231,162.169],[191.986,162.255],[193.772,162.374],[195.676,162.513],[197.549,162.641],[199.298,162.789],[201.045,162.902],[202.89,163.002],[204.569,163.151],[206.402,163.286],[208.128,163.404],[209.929,163.503],[211.644,163.677],[213.52,163.831],[215.191,163.941],[216.997,164.113],[218.677,164.273],[220.445,164.394],[222.283,164.582],[223.981,164.699],[225.577,164.856],[227.405,164.991],[229.161,165.133],[230.851,165.321],[232.42,165.437],[234.301,165.602],[236.021,165.728],[237.65,165.835]],[[154.912,157.389],[156.427,157.415],[157.91,157.444],[159.559,157.53],[161.175,157.62],[162.776,157.662],[164.337,157.721],[166.057,157.779],[167.727,157.839],[169.451,157.924],[171.126,158.021],[172.913,158.118],[174.676,158.229],[176.364,158.267],[178.014,158.313],[179.824,158.404],[181.61,158.505],[183.35,158.565],[185.055,158.644],[186.83,158.74],[188.597,158.844],[190.354,158.916],[192.106,158.998],[193.899,159.111],[195.685,159.243],[197.432,159.379],[199.18,159.527],[200.934,159.642],[202.668,159.765],[204.366,159.915],[206.048,160.091],[207.766,160.206],[209.493,160.327],[211.23,160.503],[212.952,160.695],[214.631,160.807],[216.306,160.937],[217.999,161.082],[219.696,161.238],[221.395,161.354],[223.091,161.489],[224.694,161.637],[226.297,161.803],[228.047,161.947],[229.805,162.106],[231.373,162.219],[232.951,162.346],[234.666,162.469],[236.378,162.605]]]};
+const HERO_EYES={"patchWidth":56,"patchHeight":34,"cellsPerRow":24,"origins":[[[82,178,151,180],[84,178,153,180],[85,178,156,181],[87,178,158,181],[89,178,160,181],[91,178,163,181],[93,178,166,181],[95,178,168,181],[97,178,170,181],[99,178,173,181],[101,178,175,181],[103,178,177,182],[105,178,180,182],[107,178,182,182],[110,178,185,182],[112,179,187,182],[114,179,189,182],[116,179,192,182],[118,179,194,182],[121,179,196,183],[123,179,198,183],[125,179,201,183],[127,179,203,183],[130,180,205,183],[132,180,207,183],[134,180,209,183],[137,180,212,184],[139,180,214,184],[141,180,216,184],[144,180,218,184],[146,180,220,184],[148,181,222,184],[151,181,224,185],[153,181,226,185],[155,181,228,185],[157,181,230,185],[160,181,232,185],[162,181,234,185],[165,182,236,186],[167,182,238,186],[170,182,239,186],[172,182,241,186],[174,182,243,186],[177,183,245,187],[179,183,247,187],[181,183,248,187],[184,183,250,187],[186,183,252,187],[188,184,253,187]],[[83,174,152,176],[85,174,154,177],[86,174,157,177],[88,174,159,177],[90,174,162,177],[92,174,164,177],[94,174,166,177],[96,174,169,177],[98,174,171,177],[100,174,173,177],[102,174,176,177],[104,174,178,178],[106,175,180,178],[108,175,183,178],[110,175,185,178],[112,175,187,178],[114,175,190,178],[117,175,192,178],[119,175,194,179],[121,175,197,179],[123,175,199,179],[125,176,201,179],[128,176,203,179],[130,176,205,180],[132,176,208,180],[134,176,210,180],[137,176,212,180],[139,176,214,180],[141,177,216,180],[144,177,218,181],[146,177,220,181],[148,177,222,181],[150,177,224,181],[153,177,226,181],[155,177,228,181],[157,177,230,181],[160,177,232,181],[162,177,233,182],[164,178,235,182],[167,178,237,182],[169,178,239,182],[171,178,241,182],[174,179,243,182],[176,179,244,183],[178,179,246,183],[181,179,248,183],[183,179,249,183],[185,180,251,183],[188,180,252,183]],[[84,170,153,173],[86,170,156,173],[88,170,158,173],[89,170,160,173],[91,170,163,173],[93,170,165,173],[95,170,167,174],[97,171,170,174],[98,171,172,174],[101,171,174,174],[102,171,176,174],[104,171,179,174],[107,171,181,174],[109,171,183,175],[111,171,186,175],[113,171,188,175],[115,171,190,175],[117,171,192,175],[119,172,195,175],[121,172,197,175],[123,172,199,175],[126,172,201,176],[128,172,203,176],[130,172,206,176],[132,172,208,176],[134,172,210,176],[137,173,212,176],[139,173,214,176],[141,173,216,177],[143,173,218,177],[145,173,220,177],[148,173,222,177],[150,173,224,177],[152,173,226,177],[155,173,228,177],[157,173,229,177],[159,174,231,177],[161,174,233,178],[164,174,235,178],[166,174,237,178],[168,174,238,178],[171,174,240,178],[173,175,242,179],[175,175,244,179],[178,175,245,179],[180,175,247,179],[182,176,248,179],[185,176,250,179],[187,176,251,180]],[[85,166,155,169],[87,166,157,169],[89,166,159,170],[90,167,161,170],[92,167,164,170],[94,167,166,170],[96,167,168,170],[97,167,171,170],[99,167,173,170],[101,167,175,170],[103,167,177,170],[105,167,179,170],[107,167,182,171],[109,167,184,171],[111,167,186,171],[113,168,188,171],[115,168,191,171],[117,168,193,171],[119,168,195,172],[121,168,197,172],[124,168,199,172],[126,168,201,172],[128,169,203,172],[130,169,206,173],[132,169,208,173],[134,169,210,173],[137,169,212,173],[139,169,214,173],[141,169,216,173],[143,169,218,173],[145,169,220,173],[148,170,222,173],[150,170,224,174],[152,170,225,174],[154,170,227,174],[157,170,229,174],[159,170,231,174],[161,170,233,174],[163,170,234,174],[165,170,236,175],[168,171,238,175],[170,171,239,175],[172,171,241,175],[174,171,243,175],[177,171,244,175],[179,171,246,175],[181,172,247,175],[183,172,249,176],[186,172,250,176]],[[86,163,156,166],[88,163,158,166],[90,163,160,166],[91,163,163,166],[93,163,165,166],[95,163,167,166],[97,163,169,166],[98,163,171,167],[100,163,174,167],[102,163,176,167],[104,163,178,167],[106,164,180,167],[108,164,182,167],[110,164,184,167],[112,164,187,167],[114,164,189,168],[116,164,191,168],[118,164,193,168],[120,165,195,168],[122,165,198,169],[124,165,200,169],[126,165,202,169],[128,166,204,169],[130,166,206,170],[132,166,208,170],[134,166,210,170],[137,166,212,170],[139,166,214,170],[141,166,216,170],[143,166,218,170],[145,166,220,170],[147,166,221,170],[150,166,223,170],[152,166,225,170],[154,166,227,170],[156,166,229,170],[158,166,231,170],[161,167,232,170],[163,167,234,171],[165,167,236,171],[167,167,237,171],[169,167,239,171],[171,167,240,171],[174,167,242,171],[176,168,244,171],[178,168,245,172],[180,168,246,172],[182,168,248,172],[185,168,249,172]],[[88,159,157,162],[89,160,159,163],[91,160,161,163],[92,160,164,163],[94,160,166,163],[96,160,168,163],[97,160,170,163],[99,160,172,163],[101,160,174,163],[103,160,177,163],[104,160,179,164],[106,160,181,164],[108,160,183,164],[110,160,185,164],[112,160,187,164],[114,161,189,164],[116,161,192,164],[118,161,194,165],[120,161,196,165],[122,162,198,165],[124,162,200,166],[126,162,202,166],[128,162,204,166],[130,163,206,166],[132,163,208,166],[134,163,210,167],[137,163,212,167],[139,163,214,167],[141,163,216,167],[143,163,217,167],[145,163,219,167],[147,163,221,167],[149,163,223,167],[151,163,225,167],[153,163,226,167],[155,163,228,167],[158,163,230,167],[160,163,231,167],[162,163,233,167],[164,163,235,167],[166,163,236,167],[168,164,238,167],[170,164,240,168],[173,164,241,168],[175,164,243,168],[177,164,244,168],[179,164,245,168],[181,165,247,168],[184,165,248,168]],[[89,156,158,159],[90,156,161,159],[92,156,163,159],[94,156,165,159],[95,156,167,159],[97,156,169,159],[98,156,171,160],[100,157,173,160],[102,157,175,160],[104,157,177,160],[105,157,180,160],[107,157,182,160],[109,157,184,160],[111,157,186,160],[113,157,188,161],[115,157,190,161],[117,158,192,161],[119,158,194,161],[121,158,196,162],[122,158,198,162],[125,159,200,162],[127,159,202,163],[129,159,204,163],[131,159,206,163],[132,160,208,163],[134,160,210,163],[137,160,212,164],[139,160,214,164],[141,160,215,163],[143,159,217,163],[145,159,219,163],[147,159,221,163],[149,159,222,163],[151,159,224,163],[153,159,226,163],[155,159,228,163],[157,159,229,164],[159,160,231,164],[161,160,232,164],[163,160,234,164],[166,160,236,164],[168,160,237,164],[170,160,239,164],[172,160,240,164],[174,161,242,164],[176,161,243,164],[178,161,244,164],[180,161,246,165],[182,161,247,165]],[[90,153,160,156],[92,153,162,156],[93,153,164,156],[95,153,166,156],[96,153,168,156],[98,153,170,156],[99,153,172,156],[101,153,174,156],[103,153,176,157],[104,153,178,157],[106,154,180,157],[108,154,182,157],[110,154,184,157],[111,154,186,157],[113,154,188,157],[115,154,190,157],[117,154,192,158],[119,154,194,158],[121,155,196,158],[123,155,198,159],[125,155,200,159],[127,155,202,159],[129,156,204,159],[131,156,206,160],[133,156,208,160],[134,156,210,160],[136,156,212,160],[138,156,214,160],[140,156,215,160],[142,156,217,160],[144,156,219,160],[146,156,220,160],[148,156,222,160],[150,156,224,160],[152,156,225,160],[155,156,227,160],[157,156,229,160],[158,156,230,160],[161,156,232,160],[163,157,233,161],[165,157,235,161],[167,157,236,161],[169,157,238,161],[171,157,239,161],[173,157,241,161],[175,157,242,161],[177,158,243,161],[179,158,245,161],[181,158,246,162]],[[91,150,161,153],[93,150,163,153],[94,150,165,153],[96,150,167,153],[97,150,169,153],[99,150,171,153],[100,150,173,153],[102,150,175,153],[104,150,177,153],[105,150,179,153],[107,150,181,154],[109,150,183,154],[110,150,185,154],[112,151,187,154],[114,151,189,154],[116,151,191,154],[118,151,193,154],[119,151,195,155],[121,151,197,155],[123,151,199,155],[125,152,201,155],[127,152,202,156],[129,152,204,156],[131,152,206,156],[133,152,208,156],[135,153,210,156],[136,153,212,156],[138,153,213,156],[140,153,215,156],[142,153,217,156],[144,153,218,156],[146,153,220,156],[148,153,222,156],[150,153,223,157],[152,153,225,157],[154,153,226,157],[156,153,228,157],[158,153,230,157],[160,153,231,157],[162,153,232,157],[164,153,234,157],[166,154,236,157],[168,154,237,158],[170,154,238,158],[172,154,240,158],[174,154,241,158],[176,154,242,158],[178,154,243,158],[180,154,245,158]],[[93,147,162,150],[94,147,165,150],[96,147,166,150],[97,147,168,150],[98,147,170,150],[100,147,172,150],[101,147,174,150],[103,147,176,150],[104,147,178,150],[106,147,180,150],[108,147,182,151],[109,147,184,151],[111,147,186,151],[113,147,188,151],[114,148,190,151],[116,148,191,151],[118,148,193,151],[120,148,195,151],[121,148,197,152],[123,148,199,152],[125,148,201,152],[127,149,202,152],[129,149,204,152],[131,149,206,153],[133,149,208,153],[135,149,210,153],[136,149,211,153],[138,149,213,153],[140,149,215,153],[142,149,216,153],[144,149,218,153],[146,149,220,153],[147,149,221,153],[149,149,223,153],[151,150,224,154],[153,150,226,154],[155,150,227,154],[157,150,229,154],[159,150,230,154],[161,150,232,154],[163,150,233,154],[165,150,235,154],[167,151,236,154],[169,151,237,155],[171,151,238,155],[173,151,240,155],[175,151,241,155],[177,151,242,155],[179,151,243,155]],[[94,144,164,147],[95,144,166,147],[97,144,168,147],[98,144,170,147],[100,144,172,147],[101,144,173,147],[102,144,175,147],[104,144,177,147],[105,144,179,147],[107,144,181,147],[109,144,183,148],[110,144,185,148],[112,144,186,148],[113,144,188,148],[115,144,190,148],[117,145,192,148],[119,145,194,148],[120,145,196,148],[122,145,197,148],[124,145,199,149],[125,145,201,149],[127,145,203,149],[129,145,204,149],[131,145,206,149],[133,146,208,149],[134,146,209,149],[136,146,211,150],[138,146,213,150],[140,146,214,150],[142,146,216,150],[143,146,218,150],[145,146,219,150],[147,146,221,150],[149,146,222,150],[151,146,224,150],[153,147,225,151],[155,147,227,151],[156,147,228,151],[158,147,229,151],[160,147,231,151],[162,147,232,151],[164,147,234,151],[166,148,235,151],[168,148,236,151],[170,148,237,152],[172,148,239,152],[174,148,240,152],[176,148,241,152],[177,148,242,152]],[[96,141,165,144],[97,141,167,144],[98,141,169,144],[100,141,171,144],[101,141,173,144],[102,141,174,144],[103,141,176,144],[105,141,178,144],[106,141,180,145],[108,141,182,145],[109,141,184,145],[111,142,185,145],[113,142,187,145],[114,142,189,145],[116,142,191,145],[117,142,193,145],[119,142,194,145],[121,142,196,145],[122,142,198,146],[124,142,199,146],[126,142,201,146],[127,142,203,146],[129,142,204,146],[131,142,206,146],[133,143,208,146],[134,143,209,146],[136,143,211,147],[138,143,212,147],[139,143,214,147],[141,143,216,147],[143,143,217,147],[145,143,219,147],[146,143,220,147],[148,143,222,147],[150,144,223,148],[152,144,224,148],[154,144,226,148],[156,144,227,148],[157,144,228,148],[159,144,230,148],[161,144,231,148],[163,144,232,148],[165,145,234,148],[167,145,235,148],[169,145,236,149],[170,145,237,149],[172,145,238,149],[174,145,239,149],[176,145,240,149]],[[97,138,167,141],[98,138,169,141],[99,138,170,141],[101,138,172,141],[102,138,174,142],[103,138,176,142],[104,138,177,142],[106,139,179,142],[107,139,181,142],[109,139,183,142],[110,139,184,142],[112,139,186,142],[113,139,188,142],[115,139,190,142],[116,139,191,142],[118,139,193,142],[120,139,195,143],[121,139,196,143],[123,139,198,143],[124,139,200,143],[126,139,201,143],[127,139,203,143],[129,139,204,143],[131,139,206,143],[132,140,208,143],[134,140,209,143],[136,140,211,144],[138,140,212,144],[139,140,214,144],[141,140,215,144],[143,140,217,144],[144,140,218,144],[146,140,220,144],[148,141,221,145],[149,141,222,145],[151,141,224,145],[153,141,225,145],[155,141,226,145],[157,141,228,145],[158,141,229,145],[160,141,230,145],[162,142,231,145],[163,142,232,145],[165,142,234,146],[167,142,235,146],[169,142,236,146],[171,142,237,146],[173,142,238,146],[175,142,239,146]]],"packedColumns":7,"rowKeys":["hero-ocular-detail-r00","hero-ocular-detail-r01","hero-ocular-detail-r02","hero-ocular-detail-r03","hero-ocular-detail-r04","hero-ocular-detail-r05","hero-ocular-detail-r06","hero-ocular-detail-r07","hero-ocular-detail-r08","hero-ocular-detail-r09","hero-ocular-detail-r10","hero-ocular-detail-r11","hero-ocular-detail-r12"]};
+const HERO_NECK={"neckRect":[331,452,187,161],"seamRect":[343,490,159,99],"columns":49,"rows":13,"sheetColumns":7,"cellWidth":187,"cellHeight":260,"rowKeys":["hero-neck-r00","hero-neck-r01","hero-neck-r02","hero-neck-r03","hero-neck-r04","hero-neck-r05","hero-neck-r06","hero-neck-r07","hero-neck-r08","hero-neck-r09","hero-neck-r10","hero-neck-r11","hero-neck-r12"],"patch":{"wide":{"key":"hero-neck-clean-wide","rect":[722,505,139,154]},"tall":{"key":"hero-neck-clean-tall","rect":[268,642,164,183]}}};
+const HERO_REFERENCE={
+  "crop_xyxy": [
+    286,
+    265,
+    560,
+    585
+  ],
+  "crop_size": [
+    274,
+    320
+  ],
+  "reference_size": [
+    867,
+    841
+  ],
+  "crop_to_frame": {
+    "wide": [
+      [
+        1.0505741849082937,
+        -1.2222084631017652e-05,
+        649.2910057889317
+      ],
+      [
+        1.222208463101765e-05,
+        1.0505741849082937,
+        296.01055082918197
+      ]
+    ],
+    "tall": [
+      [
+        1.2521378366639548,
+        -1.4567019473015229e-05,
+        180.3759080623895
+      ],
+      [
+        1.4567019473015229e-05,
+        1.2521378366639548,
+        392.7800169766413
+      ]
+    ]
+  },
+  "screenshot_to_frame": {
+    "wide": [
+      [
+        1.0505741849082937,
+        -1.2222084631017652e-05,
+        348.83002775758683
+      ],
+      [
+        1.222208463101765e-05,
+        1.0505741849082937,
+        17.60489631227967
+      ]
+    ],
+    "tall": [
+      [
+        1.2521378366639548,
+        -1.4567019473015229e-05,
+        -177.73165296334122
+      ],
+      [
+        1.4567019473015229e-05,
+        1.2521378366639548,
+        60.95932409312398
+      ]
+    ]
+  }
+};
+// The fixed suit plate contains the historic bare neck. Restore its backdrop,
+// then add the posed photographic neck and the skin contact immediately below the chin.
+async function createIdentityNeck(loadImage, onReady) {
+  const data=HERO_NECK;
+  const neutral=Math.floor(data.rows/2);
+  const patches={};
+  const cache=new Map();
+  let active=true;
+  const [nx,ny,nw,nh]=data.neckRect;
+  const [ex,ey,ew,eh]=data.seamRect;
+  const mixed=document.createElement('canvas');
+  mixed.width=nw;
+  mixed.height=nh;
+  const context=mixed.getContext('2d',{alpha:true});
+  const neutralRow=loadImage(data.rowKeys[neutral]);
+  await Promise.all([neutralRow,...Object.entries(data.patch).map(async([kind,item])=>{
+    patches[kind]=await loadImage(item.key);
+  })]);
+  cache.set(neutral,{image:await neutralRow});
+
+  function row(index) {
+    let entry=cache.get(index);
+    if (entry) {
+      cache.delete(index);
+      cache.set(index,entry);
+      return entry.image;
+    }
+    entry={image:null};
+    cache.set(index,entry);
+    loadImage(data.rowKeys[index]).then(image=>{
+      if (!active) return;
+      entry.image=image;
+      for (const [old,v] of cache) {
+        if (cache.size<=5) break;
+        if (v.image && old!==index) cache.delete(old);
+      }
+      onReady();
+    }).catch(()=>cache.delete(index));
+    return null;
+  }
+  function coords(c) {
+    return [(c%data.sheetColumns)*data.cellWidth, Math.floor(c/data.sheetColumns)*data.cellHeight];
+  }
+  function sample(x,y,kind) {
+    const x0=Math.floor(x),y0=Math.floor(y);
+    const x1=Math.min(data.columns-1,x0+1),y1=Math.min(data.rows-1,y0+1);
+    const xx=x-x0,yy=y-y0;
+    const lower=row(y0),upper=(yy && y1!==y0)? row(y1):lower;
+    if (!lower || !upper) return null;
+    const list=[];
+    for (const [c,img,v] of [[x0,lower,(1-xx)*(1-yy)],[x1,lower,xx*(1-yy)],[x0,upper,(1-xx)*yy],[x1,upper,xx*yy]]) {
+      if (v>0) list.push({img,origin:coords(c),weight:v});
+    }
+    return {kind,list,front:Math.round(y)===y0?lower:upper,origin:coords(Math.round(x))};
+  }
+  function drawBack(g,sample) {
+    const {kind,list}=sample;
+    g.save();
+    g.setTransform(1,0,0,1,0,0);
+    const [left,top]=data.patch[kind].rect;
+    g.drawImage(patches[kind],left,top);
+    g.restore();
+    if (list.length===1) {
+      g.drawImage(list[0].img,...list[0].origin,nw,nh,nx,ny,nw,nh);
+      return;
+    }
+    // Interpolate only the soft neck tissue. All sampled lower edges meet the
+    // same fixed collar, and no face pixels participate in this blend.
+    context.clearRect(0,0,nw,nh);
+    context.globalCompositeOperation='lighter';
+    for (const {img,origin,weight} of list) {
+      context.globalAlpha=weight;
+      context.drawImage(img,...origin,nw,nh,0,0,nw,nh);
+    }
+    context.globalAlpha=1;
+    g.drawImage(mixed,nx,ny);
+  }
+  function drawFront(g,sample,offset) {
+    const [x,y]=sample.origin;
+    g.drawImage(sample.front,x,y+nh,ew,eh,ex+offset[0],ey+offset[1],ew,eh);
+  }
+  return {sample,drawBack,drawFront,dispose(){active=false;cache.clear();}};
+}
+
+
+// The eye photographs are extended behind a fixed, pose-specific eyelid matte.
+// Only the visible eyeball moves; eyelashes and surrounding skin stay in the portrait.
+async function createPortraitGaze(loadImage, config, onReady) {
+  const {patchWidth:w,patchHeight:h,cellsPerRow,packedColumns,origins}=config;
+  const columns=origins[0].length, cellWidth=2*w, cellHeight=3*h;
+  // Subpixel iris offsets are sampled relative to the source coordinates.
+  // Restore them exactly, while transferring only the rows the visitor uses.
+  const atlas=document.createElement('canvas');
+  atlas.width=cellsPerRow*cellWidth;
+  atlas.height=Math.ceil(origins.length*columns/cellsPerRow)*cellHeight;
+  const surface=atlas.getContext('2d',{willReadFrequently:true});
+  const rows = new Map();
+  const neutral = Math.floor(config.rowKeys.length/2);
+  let active = true;
+  // Only the neutral pose must be ready before the first paint. Decode a
+  // requested pitch alongside its neck and head, never across a partial frame.
+  async function load(row) {
+    rows.set(row,null);
+    try {
+      const strip = await loadImage(config.rowKeys[row]);
+      if (!active) return;
+      for(let col=0;col<columns;col++){
+        const index=row*columns+col;
+        surface.drawImage(strip,
+          col%packedColumns*cellWidth,Math.floor(col/packedColumns)*cellHeight,cellWidth,cellHeight,
+          index%cellsPerRow*cellWidth,Math.floor(index/cellsPerRow)*cellHeight,cellWidth,cellHeight);
+      }
+      rows.set(row,true);
+    } catch {
+      // The underlying photographic pose already contains intact eyes.
+      if (active) rows.set(row,false);
+    }
+  }
+  await load(neutral);
+  const patch = document.createElement('canvas');
+  patch.width=w; patch.height=h;
+  const ink=patch.getContext('2d');
+  const bound=v=>Math.min(1,Math.max(-1,v));
+  function draw(context, row, column, x, y, gazeX, gazeY) {
+    if (!rows.get(row) || (!gazeX && !gazeY)) return;
+    const index=row*columns+column;
+    const atlasX=(index%cellsPerRow)*w*2, atlasY=Math.floor(index/cellsPerRow)*h*3;
+    const origins=config.origins[row][column];
+    // Small excursions keep the gaze inside the photographed eyelid aperture.
+    const dx = bound(gazeX) * 2.7;
+    const dy = bound(gazeY) * (gazeY < 0 ? 2.2 : 2.3);
+    // Crossfade only the last fraction of a pixel into the original photograph.
+    const restBlend = Math.min(1, Math.max(Math.abs(gazeX), Math.abs(gazeY)) / .08);
+    context.save();
+    context.globalAlpha *= restBlend;
+    for (let eye=0;eye<2;eye++) {
+      const u=atlasX+eye*w;
+      ink.clearRect(0,0,w,h);
+      ink.globalCompositeOperation='source-over';
+      ink.drawImage(atlas,u,atlasY,w,h,0,0,w,h);
+      ink.drawImage(atlas,u,atlasY+h,w,h,dx,dy,w,h);
+      ink.globalCompositeOperation='destination-in';
+      ink.drawImage(atlas,u,atlasY+2*h,w,h,0,0,w,h);
+      context.drawImage(patch,x+origins[eye*2],y+origins[eye*2+1]);
+    }
+    context.restore();
+  }
+  draw.prepare = row => {
+    if (!rows.has(row)) load(row).then(()=>{if(active)onReady();});
+    return rows.get(row)!==null;
+  };
+  draw.dispose = () => { active=false; rows.clear(); atlas.width=atlas.height=0; };
+  return draw;
+}
+
+
+// Each tile is a preregistered view of the same portrait. The sky and suit
+// stay on the independent background plate. All image coordinates are isotropic.
+async function createIdentityPortrait(canvas, onViewsReady, cheeks, expressions) {
+  const grid = HERO_IDENTITY;
+  const context = canvas.getContext('2d', {alpha:true});
+  const [left, top, width, height] = grid.sourceRect;
+  if (!context) throw new Error('Portrait canvas unavailable');
+
+  // Opening the extracted site using file: gives each sibling image a
+  // different origin in Chromium. Use its local data URLs for pixel readback.
+  const textures = typeof getLocalPortraitData==='function' ? await getLocalPortraitData() : null;
+  const sourceImage = async key => {
+    if(OFFLINE && !ASSETS[key] && document.readyState==='loading'){
+      await new Promise(resolve=>{
+        function check(){
+          if(!ASSETS[key] && document.readyState==='loading')return;
+          document.removeEventListener('resume-assets',check);
+          document.removeEventListener('DOMContentLoaded',check);
+          resolve();
+        }
+        document.addEventListener('resume-assets',check);
+        document.addEventListener('DOMContentLoaded',check);
+      });
+    }
+    const image = new Image();
+    image.src = textures?.[key] || ASSETS[key];
+    await image.decode();
+    return image;
+  };
+  let active = true, layoutKind;
+  // A missing expression sheet must not disable head tracking.
+  const expressionSheet=expressions?sourceImage('hero-expressions').catch(()=>null):null;
+  const [original, drawEyes, neck] = await Promise.all([
+    sourceImage('hero-reference-head'),
+    typeof HERO_EYES==='undefined' ? null : createPortraitGaze(sourceImage,HERO_EYES,onViewsReady),
+    typeof HERO_NECK==='undefined' ? null : createIdentityNeck(sourceImage,onViewsReady)
+  ]);
+  const reference = HERO_REFERENCE;
+  const [rx, ry] = reference.crop_xyxy;
+  const cache = new Map();
+  if(expressionSheet){
+    const image=await expressionSheet;
+    if(image)expressions.setSheet(image);
+  }
+
+  function sheet(row, chunk) {
+    const key = grid.sheetKeys[row][chunk];
+    let record = cache.get(key);
+    if (record) {
+      cache.delete(key);
+      cache.set(key, record);
+      return record.image;
+    }
+    record = {image:null, loading:true};
+    cache.set(key, record);
+    sourceImage(key).then(image => {
+      if (!active) return;
+      record.loading = false;
+      record.image = image;
+      // Keep the current and neighboring poses without decoding the entire atlas.
+      for (const [old, entry] of cache) {
+        if (cache.size <= 12) break;
+        if (!entry.loading && old !== key) cache.delete(old);
+      }
+      onViewsReady();
+    }).catch(() => {
+      record.loading = false;
+      cache.delete(key);
+    });
+    return null;
+  }
+  const startColumn = (grid.columns-1)/2, startRow = (grid.rows-1)/2;
+
+  function setLayout(kind) {
+    const {width, height} = HERO_POSE[kind];
+    canvas.width = width;
+    canvas.height = height;
+    const [[a,b,e],[c,d,f]] = reference.screenshot_to_frame[kind];
+    layoutKind=kind;
+    context.setTransform(a,c,b,d,e,f);
+    context.imageSmoothingQuality = 'high';
+  }
+  // Register the lights to the occupied part of each photograph. Only the crown
+  // and temples receive a grade; existing strand values supply the fine detail.
+  const litViews = new Map();
+  const unit = value => Math.max(0,Math.min(1,value));
+  function lightHair(key,image,sx,sy,w,h) {
+    if (litViews.has(key)) return litViews.get(key);
+    const tile=document.createElement('canvas');
+    tile.width=w; tile.height=h;
+    const brush=tile.getContext('2d',{willReadFrequently:true});
+    brush.drawImage(image,sx,sy,w,h,0,0,w,h);
+    // In an extracted site, sibling file: photos can be drawn but not read.
+    // Keep the original lighting when there is no embedded texture table.
+    if(!OFFLINE && location.protocol==='file:' && !textures)return tile;
+    const pixels=brush.getImageData(0,0,w,h),rgba=pixels.data;
+    let xmin=w,xmax=0,ymin=h,ymax=0;
+    for(let y=0;y<h;y+=2) for(let x=0;x<w;x+=2){
+      if(rgba[(y*w+x)*4+3]<144) continue;
+      xmin=Math.min(xmin,x); xmax=Math.max(xmax,x);
+      ymin=Math.min(ymin,y); ymax=Math.max(ymax,y);
+    }
+    // Measure the silhouette on each row so the rim follows the temples through a turn.
+    const span=Math.max(1,xmax-xmin);
+    const low=new Int16Array(h).fill(w), high=new Int16Array(h).fill(-1);
+    for(let y=Math.max(0,ymin-4);y<=Math.min(h-1,ymin+.56*(ymax-ymin));y++){
+      for(let x=Math.max(0,xmin-4);x<=Math.min(w-1,xmax+4);x++){
+        if(rgba[(y*w+x)*4+3]<92) continue;
+        low[y]=Math.min(low[y],x); high[y]=Math.max(high[y],x);
+      }
+    }
+    for(let x=Math.max(0,xmin-4);x<=Math.min(w-1,xmax+4);x++) {
+      const u=(x-xmin)/Math.max(1,xmax-xmin);
+      const temple=unit((Math.abs(u-.5)-.27)/.17);
+      const hairEnd=.365+.19*temple;
+      const sun=unit((.67-u)/.53), sky=unit((u-.40)/.54);
+      for(let y=Math.max(0,ymin-4);y<ymin+hairEnd*(ymax-ymin);y++) {
+        const i=(y*w+x)*4;
+        if(!rgba[i+3]) continue;
+        const r=rgba[i],g=rgba[i+1],b=rgba[i+2];
+        if(y>ymin+.24*(ymax-ymin) && rgba[i+3]>224 && r>117 && g>77 && r-g>21 && g-b>9) break; // first forehead or ear pixel
+        const v=(y-ymin)/(ymax-ymin);
+        const fade=unit((hairEnd-v)/.09)*unit((132-g)/32);
+        const strand=unit((g-8)/65);
+        const light=fade*strand*(.62+.38*unit((.42-v)/.32));
+        const warmEdge=sun*Math.exp(-Math.max(0,x-low[y])/(span*.105));
+        const blueEdge=sky*Math.exp(-Math.max(0,high[y]-x)/(span*.085));
+        const parting=Math.exp(-Math.pow((u-.40)/.095,2)-Math.pow((v-.055)/.085,2));
+        const copper=(warmEdge+.48*parting)*fade*(.38+1.12*strand);
+        const blue=blueEdge*fade*(.42+1.05*strand);
+        rgba[i]   += light*(20*sun-2*sky)+172*copper+6*blue;
+        rgba[i+1] += light*(7*sun+4*sky)+40*copper+49*blue;
+        rgba[i+2] += light*(sun+15*sky)+7*copper+112*blue;
+      }
+    }
+    brush.putImageData(pixels,0,0);
+    if(litViews.size>=14) litViews.delete(litViews.keys().next().value);
+    litViews.set(key,tile);
+    return tile;
+  }
+
+
+  function draw(yaw, pitch, gazeX=0, gazeY=0) {
+    const index = (value, min, max, number) =>
+      Math.min(number-1, Math.max(0, (value-min)/(max-min)*(number-1)));
+    const x = index(yaw, grid.yawMin, grid.yawMax, grid.columns);
+    const y = index(pitch, grid.pitchMin, grid.pitchMax, grid.rows);
+    const c=Math.round(x), r=Math.round(y);
+    const x0=Math.floor(x), y0=Math.floor(y);
+    const x1=Math.min(x0+1,grid.columns-1), y1=Math.min(y0+1,grid.rows-1);
+    const anchor=grid.anchors[r][c];
+    const lerp=(a,b,t)=>a+(b-a)*t;
+    const offset=anchor.map((value,axis)=>{
+      const topAnchor=lerp(grid.anchors[y0][x0][axis],grid.anchors[y0][x1][axis],x-x0);
+      const bottomAnchor=lerp(grid.anchors[y1][x0][axis],grid.anchors[y1][x1][axis],x-x0);
+      return lerp(topAnchor,bottomAnchor,y-y0)-value;
+    });
+    const center=c===startColumn && r===startRow;
+    const image=center ? original : sheet(r,Math.floor(c/grid.tilesPerSheet));
+    const throat=neck?.sample(x,y,layoutKind);
+    if (drawEyes?.prepare(r)===false || !image || (neck && !throat)) return false;
+    // Only a single intact portrait is presented. Small, measured translations
+    // keep the eyes travelling continuously between consecutive recorded poses.
+    // Clear in device pixels. Stale opaque pixels outside the transformed
+    // head tile otherwise cover the sky and suit after a surface change.
+    context.save();
+    context.resetTransform();
+    context.clearRect(0,0,canvas.width,canvas.height);
+    context.restore();
+    if (neck) neck.drawBack(context,throat);
+    if (center) {
+      const lit=lightHair('center',image,0,0,image.width,image.height);
+      context.drawImage(lit,rx+offset[0],ry+offset[1]);
+    } else {
+      const slot=c%grid.tilesPerSheet;
+      const sx=slot%grid.sheetColumns*grid.tileWidth;
+      const sy=Math.floor(slot/grid.sheetColumns)*grid.tileHeight;
+      const lit=lightHair(r*grid.columns+c,image,sx,sy,grid.tileWidth,grid.tileHeight);
+      context.drawImage(lit,
+        left+offset[0],top+offset[1],width,height);
+    }
+    if (neck) neck.drawFront(context,throat,offset);
+    drawEyes?.(context,r,c,left+offset[0],top+offset[1],gazeX,gazeY);
+    cheeks?.apply(context,r,c,left+offset[0],top+offset[1]);
+    expressions?.align(context,r,c,left+offset[0],top+offset[1]);
+    return true;
+  }
+  // Present the opening portrait first, then decode only its immediate turning range.
+  setTimeout(()=>{
+    if (!active) return;
+    const firstChunk=Math.floor((startColumn-3)/grid.tilesPerSheet);
+    const lastChunk=Math.floor((startColumn+3)/grid.tilesPerSheet);
+    for (let row=startRow-1;row<=startRow+1;row++) {
+      for (let chunk=firstChunk;chunk<=lastChunk;chunk++) sheet(row,chunk);
+      neck?.sample(startColumn,row,layoutKind);
+      drawEyes?.prepare(row);
+    }
+  },0);
+  return {setLayout,draw,dispose(){active=false;cache.clear();litViews.clear();neck?.dispose();drawEyes?.dispose();}};
+}
+
+
+function attachCompanion(link, porthole=null) {
+  // The porthole uses the same head, eyes, movement and return clock as the
+  // cover. Its button owns taps, and its fixed portrait crop needs no video.
+  const cover = porthole || link.closest('.editorial-cover');
+  const video = cover.querySelector('.resume-film');
+  const canvas = cover.querySelector('.resume-pose');
+  const portrait = matchMedia('(orientation: portrait)');
+  const listeners = new AbortController();
+  const events = {signal:listeners.signal};
+  const {fps, frames, centerFrame, centerPitchIndex} = HERO_POSE;
+  const lastFrame = frames - 1;
+  const lastPitch = centerPitchIndex * 2;
+  const sensitivity = 0.8;
+  const returnDuration = 500;
+  const clamp = (n, max) => Math.min(max, Math.max(0, n));
+
+  let finishStartup;
+  cover.portraitStartup=new Promise(resolve=>{finishStartup=resolve;});
+  let kind;
+  let rig = null;
+  let rigVersion = 0;
+  let yaw = centerFrame, pitch = centerPitchIndex;
+  let paintedYaw = centerFrame, paintedPitch = centerPitchIndex;
+  let gazeX=0, gazeY=0, paintedGazeX=0, paintedGazeY=0;
+  let decoded = null, seekingTo = null;
+  let frameRequest = 0, returning = null, needsPaint = true;
+  let follow = null;
+  let pointer = null, lastPoint = null;
+  let scrollCheck = 0, suppressClick = false;
+
+  const cheeks=porthole ? null : createCheekPull(canvas);
+  const expressions=porthole ? null : createPortraitExpressions(canvas,link,inputBlocked);
+  const still=cover.querySelector('.rig-plate img');
+  const poster=cover.querySelector('.resume-film-poster img');
+  // Hosted pages start with a complete portrait. Fetch the separate suit
+  // only after the controls mount, and the fallback sky only on poster failure.
+  if(!OFFLINE && !porthole){
+    const ground=cover.querySelector('.cover-ground');
+    function restoreSky(){
+      if(ground && !ground.hasAttribute('src'))ground.src=ASSETS['orbit-sky'];
+    }
+    poster?.addEventListener('error',restoreSky,events);
+    if(!poster || (poster.complete && !poster.naturalWidth))restoreSky();
+    const source=cover.querySelector('.rig-plate source');
+    if(source)source.srcset=ASSETS['hero-rigid-tall-plate'];
+    if(still)still.src=ASSETS['hero-rigid-wide-plate'];
+  }
+  // Keep a complete sky and suit under every transparent face layer. A decoder
+  // repaint during a gesture can otherwise replace the sky with a black tile.
+  function syncStill(){
+    cover.dataset.stillReady=String(!!still?.complete&&still.naturalWidth>0);
+    cover.dataset.posterReady=String(!!poster?.complete&&poster.naturalWidth>0);
+  }
+  for(const image of [still,poster]){
+    image?.addEventListener('load',syncStill,events);
+    image?.addEventListener('error',syncStill,events);
+  }
+  function setReadout() {
+    canvas.dataset.yawFrame = String(Math.round(paintedYaw));
+    canvas.dataset.yaw = String(paintedYaw);
+    canvas.dataset.pitch = String(paintedPitch);
+    canvas.dataset.gazeX=String(paintedGazeX);
+    canvas.dataset.gazeY=String(paintedGazeY);
+  }
+  function updatePlate() {
+    if (!video || decoded === null || seekingTo !== null || video.seeking || video.readyState < 2) return;
+    const selected = cover.dataset.stillReady==='true'?centerFrame:Math.round(paintedYaw);
+    if (selected === decoded) {
+      cover.dataset.plateVideoReady = 'true';
+      return;
+    }
+    seekingTo = selected;
+    video.currentTime = selected / fps + (selected === centerFrame ? 0 : .0001);
+  }
+  function plateReady() {
+    const layout = HERO_POSE[kind];
+    if (video.readyState < 2 || video.videoWidth !== layout.width || video.videoHeight !== layout.height) return;
+    if (decoded === null) decoded = Math.round(video.currentTime * fps);
+    updatePlate();
+  }
+  video?.addEventListener('loadeddata', plateReady, events);
+  video?.addEventListener('canplay', plateReady, events);
+  video?.addEventListener('seeked', () => {
+    if (video.seeking || seekingTo === null || video.readyState < 2) return;
+    decoded = seekingTo;
+    seekingTo = null;
+    updatePlate();
+  }, events);
+  video?.addEventListener('error', () => {
+    decoded = seekingTo = null;
+    cover.dataset.plateVideoReady = 'false';
+  }, events);
+
+  function releaseRig() {
+    expressions?.reset();cheeks?.cancel();
+    ++rigVersion;
+    const previous = rig;
+    rig = null;
+    cover.dataset.rigReady = 'false';
+    finishStartup();
+    previous?.dispose();
+    paintedYaw = centerFrame;
+    paintedPitch = centerPitchIndex;
+    paintedGazeX=paintedGazeY=0;
+    setReadout();
+  }
+  function recordGaze() {
+    paintedGazeX=gazeX;
+    paintedGazeY=gazeY;
+    cover.dataset.referencePose=String(paintedYaw===centerFrame && paintedPitch===centerPitchIndex && !gazeX && !gazeY);
+    setReadout();
+  }
+  function drawPose(x,y) {
+    const grid=HERO_IDENTITY;
+    const yawDegrees=grid.yawMin+x/lastFrame*(grid.yawMax-grid.yawMin);
+    const pitchDegrees=grid.pitchMin+y/lastPitch*(grid.pitchMax-grid.pitchMin);
+    return rig.draw(yawDegrees,pitchDegrees,gazeX,gazeY);
+  }
+  function paint(x, y) {
+    if (!rig) return false;
+    try {
+      if (!drawPose(x,y)) {
+        // The eyes can track on the already visible head while the next view decodes.
+        if (!needsPaint && (gazeX!==paintedGazeX || gazeY!==paintedGazeY) && drawPose(paintedYaw,paintedPitch)) recordGaze();
+        return false;
+      }
+    } catch (error) {
+      releaseRig();
+      console.warn('Portrait rendering is unavailable.',error);
+      return false;
+    }
+    needsPaint = false;
+    paintedYaw = x;
+    paintedPitch = y;
+    recordGaze();
+    cover.dataset.rigReady = 'true';
+    finishStartup();
+    updatePlate();
+    return true;
+  }
+  function hasNewPose() {
+    return needsPaint || yaw!==paintedYaw || pitch!==paintedPitch || gazeX!==paintedGazeX || gazeY!==paintedGazeY;
+  }
+  async function loadRig() {
+    const version = ++rigVersion;
+    try {
+      const model = await createIdentityPortrait(canvas,schedule,cheeks,expressions);
+      if (version !== rigVersion || listeners.signal.aborted) { model.dispose(); return; }
+      rig = model;
+      rig.setLayout(kind);
+      paint(paintedYaw, paintedPitch);
+      schedule();
+    } catch (error) {
+      if (version !== rigVersion || listeners.signal.aborted) return;
+      releaseRig();
+      console.warn('Portrait model is unavailable.',error);
+    }
+  }
+  // The video is a fallback for a missing suit plate. A working WebP already
+  // supplies the exact still underneath the interactive canvas.
+  function loadBackup(){
+    const src=ASSETS['hero-rigid-' + kind];
+    if(!video || !src || video.getAttribute('src')===src)return;
+    video.src=src;
+    video.load();
+  }
+  still?.addEventListener('error',loadBackup,events);
+  function setLayout() {
+    cheeks?.cancel();expressions?.reset();syncStill();
+    kind = porthole || portrait.matches ? 'tall' : 'wide';
+    decoded = seekingTo = null;
+    cover.dataset.plateVideoReady = 'false';
+    video?.pause();
+    if(video?.hasAttribute('src')){video.removeAttribute('src');video.load();}
+    if(!still || (still.complete&&!still.naturalWidth))loadBackup();
+    pointer = null;
+    if (rig) {
+      needsPaint = true;
+      cover.dataset.rigReady = 'false';
+      rig.setLayout(kind);
+      paint(paintedYaw, paintedPitch);
+    }
+  }
+
+  function locked() { return cover.dataset.trackingPaused === 'true'; }
+  function inputBlocked() {
+    return locked() || link.hidden || document.hidden ||
+      Boolean(cover.querySelector('dialog[open], .cover-menu[open]'));
+  }
+  function schedule() {
+    if (rig && !frameRequest && !document.hidden) frameRequest = requestAnimationFrame(tick);
+  }
+  // Two cascaded low-pass filters start the neck gently and settle without overshoot.
+  // This is their exact time step for a fixed target at any display refresh rate.
+  function followAxis(painted, guide, target, elapsed) {
+    const decay = Math.exp(-elapsed);
+    const nextGuide = target + (guide-target)*decay;
+    const next = target + ((painted-target)+(guide-target)*elapsed)*decay;
+    if (Math.abs(next-target)<.001 && Math.abs(nextGuide-target)<.001) return [target,target];
+    return [next,nextGuide];
+  }
+  function eyePosition(target, head, center) {
+    const resting = .82*Math.tanh(3.7*(head-center)/center);
+    const lead = 4*(target-head)/center;
+    return Math.max(-1,Math.min(1,resting+lead));
+  }
+  function followPointer(now) {
+    const motion = follow;
+    const step = motion.time===null ? 0 : Math.min(48,Math.max(0,now-motion.time));
+    motion.time = now;
+    // The first frame presents the gaze alone. The neck follows on the next refresh.
+    const elapsed = step/20;
+    const [nextYaw,guideYaw] = followAxis(paintedYaw,motion.guideYaw,motion.yaw,elapsed);
+    const [nextPitch,guidePitch] = followAxis(paintedPitch,motion.guidePitch,motion.pitch,elapsed);
+    yaw = nextYaw; pitch = nextPitch;
+    // Use the pose presented on this frame so the settled eyes coincide with the reference.
+    gazeX = eyePosition(motion.yaw,nextYaw,centerFrame);
+    gazeY = -eyePosition(motion.pitch,nextPitch,centerPitchIndex);
+    if (hasNewPose() && !paint(yaw,pitch)) return; // Image decoding wakes the next frame.
+    motion.guideYaw = guideYaw;
+    motion.guidePitch = guidePitch;
+    if (yaw===motion.yaw && pitch===motion.pitch && guideYaw===yaw && guidePitch===pitch) follow = null;
+    else schedule();
+  }
+  function tick(now) {
+    frameRequest = 0;
+    if (!rig || document.hidden) return;
+    if (!returning) {
+      if (follow) followPointer(now);
+      else if (hasNewPose()) paint(yaw,pitch);
+      return;
+    }
+    // Advance only after the matching view has been drawn. A slow download or
+    // resumed tab must not consume the return time while the old face is visible.
+    const step = returning.time === null ? 0 : Math.max(0,now-returning.time);
+    const elapsed = returning.waitingFor ?? Math.min(returnDuration,returning.elapsed+step);
+    returning.time = now;
+    const progress = elapsed / returnDuration;
+    const amount = (1-Math.cos(Math.PI*progress)) / 2;
+    yaw = progress===1 ? centerFrame : returning.yaw+(centerFrame-returning.yaw)*amount;
+    pitch = progress===1 ? centerPitchIndex : returning.pitch+(centerPitchIndex-returning.pitch)*amount;
+    gazeX=progress===1 ? 0 : returning.gazeX*(1-amount);
+    gazeY=progress===1 ? 0 : returning.gazeY*(1-amount);
+    if (hasNewPose() && !paint(yaw,pitch)) {
+      if (returning) {
+        returning.waitingFor=elapsed;
+        returning.waitStart ??= now;
+      }
+      return;
+    }
+    // Charge a brief decode to the same half-second clock. A genuinely stalled
+    // sheet resumes from the visible intermediate pose once it becomes available.
+    const decodeTime=returning.waitStart==null ? 0 : now-returning.waitStart;
+    returning.elapsed=elapsed+(decodeTime<150 ? decodeTime : 0);
+    returning.waitStart=null;
+    returning.waitingFor=null;
+    if (progress===1) returning=null;
+    else schedule();
+  }
+  function holdVisible() {
+    returning = null;
+    follow = null;
+    yaw = paintedYaw; pitch = paintedPitch;
+    gazeX=paintedGazeX; gazeY=paintedGazeY;
+    cancelAnimationFrame(frameRequest);
+    frameRequest = 0;
+  }
+  function leaveHero() {
+    expressions?.reset(!document.hidden);
+    if (pointer && cheeks?.release(pointer.id)) suppressClick=true;
+    pointer = null;
+    if (locked() || returning) return;
+    holdVisible();
+    if (yaw===centerFrame && pitch===centerPitchIndex && !gazeX && !gazeY) return;
+    returning = {yaw, pitch, gazeX, gazeY, elapsed:0, time:performance.now()};
+    schedule();
+  }
+  function startPointer(event) {
+    if (returning) holdVisible();
+    pointer = {id:event.pointerId, x:event.clientX, y:event.clientY, dragging:false};
+  }
+  function inHero(x,y) {
+    const r = cover.getBoundingClientRect();
+    return x >= r.left && x < r.right && y >= r.top && y < r.bottom &&
+      x >= 0 && x < innerWidth && y >= 0 && y < innerHeight;
+  }
+  function moveTarget(position,delta,limit,center) {
+    const next = clamp(position+delta,limit);
+    return Math.abs(next-center)<1e-7 ? center : next;
+  }
+  function pointerMove(event) {
+    if (!event.isPrimary) return;
+    if (inputBlocked()) { pointer = null; expressions?.reset();return; }
+    if (expressions?.move(event))return;
+    if (cheeks?.move(event)) {
+      if (cheeks.pulled) suppressClick=true;
+      return;
+    }
+    expressions?.observe(event);
+    if (event.pointerType === 'touch' && !inHero(event.clientX,event.clientY)) { leaveHero(); return; }
+    if (!pointer || pointer.id !== event.pointerId) {
+      if (event.pointerType !== 'touch') startPointer(event);
+      return;
+    }
+    const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
+    if (!dx && !dy) return;
+    if (event.pointerType === 'touch' && !pointer.dragging) {
+      if (Math.max(Math.abs(dx),Math.abs(dy)) < 4) return;
+      pointer.dragging = true; suppressClick = true;
+    }
+    pointer.x = event.clientX; pointer.y = event.clientY;
+    const {width,height} = cover.getBoundingClientRect();
+    if (!width || !height) return;
+    // Keep one continuous target through a gesture. New events do not restart the eye lead.
+    if (!follow) {
+      follow = {yaw,pitch,guideYaw:paintedYaw,guidePitch:paintedPitch,time:null};
+    }
+    // Convert back to pointer space before integrating. This makes the stronger
+    // left turn exactly reversible when the pointer crosses the centre again.
+    const leftGain = 1.16;
+    const fromCenter = follow.yaw-centerFrame;
+    const input = fromCenter/(fromCenter<0 ? leftGain : 1) + dx*sensitivity*lastFrame/width;
+    follow.yaw = moveTarget(centerFrame,input*(input<0 ? leftGain : 1),lastFrame,centerFrame);
+    follow.pitch = moveTarget(follow.pitch,-dy*sensitivity*lastPitch/height,lastPitch,centerPitchIndex);
+    schedule();
+  }
+  function rememberPoint(event) {
+    if (event.isPrimary) lastPoint = {x:event.clientX,y:event.clientY};
+  }
+  function scrollBounds() {
+    scrollCheck = 0;
+    const rect = cover.getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top >= innerHeight || (lastPoint && !inHero(lastPoint.x,lastPoint.y))) leaveHero();
+  }
+  function onScroll() {
+    if (!scrollCheck) scrollCheck = requestAnimationFrame(scrollBounds);
+  }
+  window.addEventListener('pointermove',rememberPoint,{capture:true,passive:true,...events});
+  window.addEventListener('scroll',onScroll,{capture:true,passive:true,...events});
+  window.addEventListener('resize',onScroll,events);
+  cover.addEventListener('pointerenter',event=>{
+    if (event.isPrimary && event.pointerType !== 'touch' && !inputBlocked()) startPointer(event);
+  },events);
+  cover.addEventListener('pointermove',pointerMove,events);
+  cover.addEventListener('pointerleave',event=>{
+    if (!event.isPrimary) return;
+    if (event.pointerType === 'touch' && inHero(event.clientX,event.clientY)) { pointer=null; return; }
+    leaveHero();
+  },events);
+  function cancelGrab(event) {
+    if (expressions?.cancel(event.pointerId)||cheeks?.release(event.pointerId)) suppressClick=true;
+    if (porthole && event.pointerType==='touch') leaveHero();
+    if (pointer?.id===event.pointerId) pointer=null;
+  }
+  cover.addEventListener('pointercancel',cancelGrab,events);
+  cover.addEventListener('lostpointercapture',event=>{
+    if (expressions?.cancel(event.pointerId)||cheeks?.release(event.pointerId)) {suppressClick=true;pointer=null;}
+  },events);
+  link.addEventListener('dragstart',event=>event.preventDefault(),events);
+  cover.addEventListener('pointerdown',event=>{
+    suppressClick=!!rig && link.contains(event.target) && !!expressions?.onFace(event);
+    rememberPoint(event);
+    if (rig && link.contains(event.target) && !inputBlocked() && (expressions?.begin(event)||cheeks?.begin(event))) {
+      // Even a motionless tap is a face gesture, not the résumé link below it.
+      suppressClick=true;
+      holdVisible();
+      // Repair the transparent surroundings even for a stationary tap,
+      // which would otherwise skip every frame of the head renderer.
+      paint(paintedYaw,paintedPitch);
+      startPointer(event);
+      link.setPointerCapture(event.pointerId);
+      return;
+    }
+    if (event.pointerType !== 'touch') return;
+    pointer=null;
+    if (event.isPrimary && link.contains(event.target) && !inputBlocked()) startPointer(event);
+  },events);
+  cover.addEventListener('pointerup',event=>{
+    if (expressions?.release(event)||cheeks?.release(event.pointerId,true)) {
+      suppressClick=true;
+      if (inHero(event.clientX,event.clientY)) startPointer(event);
+      else leaveHero();
+    }
+    if (event.pointerType === 'touch') {
+      if(porthole && pointer?.dragging)leaveHero();
+      pointer=null;
+    }
+  },events);
+  cover.addEventListener('click',event=>{
+    if ((!event.detail&&!event.pointerType)||!link.contains(event.target)) return;
+    if (!suppressClick && !(rig&&expressions?.onFace(event))) return;
+    suppressClick=false;event.preventDefault();event.stopPropagation();
+  },{capture:true,...events});
+  link.addEventListener('keydown',event=>{
+    if(!inputBlocked()&&expressions?.key(event)){event.preventDefault();return;}
+    if (cheeks && event.code==='Space' && !inputBlocked()) {
+      event.preventDefault();
+      if (!event.repeat) cheeks.nudge();
+      return;
+    }
+    if (inputBlocked() || !['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)) return;
+    if (returning || follow) holdVisible();
+    switch(event.key) {
+      case 'ArrowLeft': yaw=clamp(yaw-1,lastFrame); break;
+      case 'ArrowRight': yaw=clamp(yaw+1,lastFrame); break;
+      case 'ArrowUp': pitch=clamp(pitch+.25,lastPitch); break;
+      case 'ArrowDown': pitch=clamp(pitch-.25,lastPitch); break;
+      case 'Home': yaw=0; break;
+      case 'End': yaw=lastFrame; break;
+    }
+    gazeX = eyePosition(yaw,yaw,centerFrame);
+    gazeY = -eyePosition(pitch,pitch,centerPitchIndex);
+    event.preventDefault();schedule();
+  },events);
+  cover.addEventListener('trackingchange',()=>{
+    pointer=null;
+    if (locked()) {expressions?.reset();cheeks?.cancel();holdVisible();if(needsPaint)schedule();}
+    else scrollBounds();
+  },events);
+  cover.querySelector('.cover-menu')?.addEventListener('toggle',()=>{pointer=null;expressions?.reset();cheeks?.cancel();},events);
+  window.addEventListener('blur',()=>{lastPoint=null;leaveHero();},events);
+  document.addEventListener('visibilitychange',()=>{
+    if (document.hidden) {
+      lastPoint=null;leaveHero();
+      if(returning) returning.time=null;
+      cancelAnimationFrame(frameRequest);frameRequest=0;
+    } else schedule();
+  },events);
+  canvas.addEventListener('contextlost',()=>{
+    cover.dataset.rigReady='false';
+    pointer=null;expressions?.reset();cheeks?.cancel();holdVisible();
+  },events);
+  canvas.addEventListener('contextrestored',()=>{
+    if(!rig)return;
+    rig.setLayout(kind);
+    needsPaint=true;
+    if(!paint(paintedYaw,paintedPitch))schedule();
+  },events);
+  if(!porthole)portrait.addEventListener('change',setLayout,events);
+  setReadout();
+  cover.dataset.rigReady='false';
+  setLayout();
+  // Let a near-complete poster finish without competing with six textures.
+  // Never wait indefinitely for a missing or stalled picture.
+  if(OFFLINE || location.protocol==='file:' || !poster || poster.complete){
+    loadRig();
+  }else{
+    let started=false;
+    function startRig(){
+      if(started || listeners.signal.aborted)return;
+      started=true;
+      clearTimeout(deadline);
+      loadRig();
+    }
+    const deadline=setTimeout(startRig,650);
+    poster.addEventListener('load',startRig,events);
+    poster.addEventListener('error',startRig,events);
+  }
+  if(OFFLINE && document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',()=>{
+      if(!still || (still.complete&&!still.naturalWidth))loadBackup();
+    },{once:true,signal:listeners.signal});
+  }
+  return ()=>{
+    expressions?.dispose();cheeks?.dispose();
+    listeners.abort();
+    cancelAnimationFrame(frameRequest);
+    cancelAnimationFrame(scrollCheck);
+    releaseRig();
+    if(video){video.pause();video.removeAttribute('src');video.load();}
+  };
+}
+
+</script><script>window.resumeStartupProgress?.(25)</script><script>const OFFLINE=false,PAGE_ROUTE="/404.html",ASSETS={"chapter-work":"assets/chapter-work.svg?v=6b5bf3b4ab16","chapter-education":"assets/chapter-education.svg?v=bca4ea3161d7","chapter-skills":"assets/chapter-skills.svg?v=d140a0f3d9a4","chapter-projects":"assets/chapter-projects.svg?v=9eb9f131fa10","chapter-tools":"assets/chapter-tools.svg?v=a7d053e28035","chapter-hobbies":"assets/chapter-hobbies.svg?v=93856cb0c720","trip-paris-arc":"assets/trip-paris-arc.jpg","trip-paris-arc-s":"assets/trip-paris-arc-s.jpg","trip-paris-2":"assets/trip-paris-2.jpg","trip-paris-2-s":"assets/trip-paris-2-s.jpg","trip-paris-3":"assets/trip-paris-3.jpg","trip-paris-3-s":"assets/trip-paris-3-s.jpg","trip-danube-1":"assets/trip-danube-1.jpg","trip-danube-1-s":"assets/trip-danube-1-s.jpg","trip-danube-2":"assets/trip-danube-2.jpg","trip-danube-2-s":"assets/trip-danube-2-s.jpg","trip-danube-3":"assets/trip-danube-3.jpg","trip-danube-3-s":"assets/trip-danube-3-s.jpg","trip-siguniang-1":"assets/trip-siguniang-1.jpg","trip-siguniang-1-s":"assets/trip-siguniang-1-s.jpg","trip-siguniang-2":"assets/trip-siguniang-2.jpg","trip-siguniang-2-s":"assets/trip-siguniang-2-s.jpg","trip-siguniang-3":"assets/trip-siguniang-3.jpg","trip-siguniang-3-s":"assets/trip-siguniang-3-s.jpg","hero-rigid-tall-poster":"assets/hero-rigid-tall-poster.webp?v=858434b69dd9","hero-rigid-wide-poster":"assets/hero-rigid-wide-poster.webp?v=ab6a3631a383","hero-rigid-tall-plate":"assets/hero-rigid-tall-plate.webp?v=04be15154f62","hero-rigid-wide-plate":"assets/hero-rigid-wide-plate.webp?v=cd0be061040e","hero-reference-head":"assets/hero-reference-head.webp?v=5e0b48e7086b","hero-expressions":"assets/hero-expressions.webp?v=6602bc0e0d4e","hero-ocular-detail-r00":"assets/hero-ocular-detail-r00.webp?v=7e0533ed8b06","hero-ocular-detail-r01":"assets/hero-ocular-detail-r01.webp?v=529cb6da91cf","hero-ocular-detail-r02":"assets/hero-ocular-detail-r02.webp?v=7aed058cadc0","hero-ocular-detail-r03":"assets/hero-ocular-detail-r03.webp?v=e6fe9ed1d43a","hero-ocular-detail-r04":"assets/hero-ocular-detail-r04.webp?v=02bdd9786afb","hero-ocular-detail-r05":"assets/hero-ocular-detail-r05.webp?v=89244c6de21f","hero-ocular-detail-r06":"assets/hero-ocular-detail-r06.webp?v=89703d3e4f15","hero-ocular-detail-r07":"assets/hero-ocular-detail-r07.webp?v=ee5b264b6918","hero-ocular-detail-r08":"assets/hero-ocular-detail-r08.webp?v=cccf7f801b6e","hero-ocular-detail-r09":"assets/hero-ocular-detail-r09.webp?v=ea6bcc15af19","hero-ocular-detail-r10":"assets/hero-ocular-detail-r10.webp?v=6f9346006ac2","hero-ocular-detail-r11":"assets/hero-ocular-detail-r11.webp?v=50488bdeec0e","hero-ocular-detail-r12":"assets/hero-ocular-detail-r12.webp?v=ac6b203cb505","hero-neck-r00":"assets/hero-neck-r00.webp?v=847f56771c81","hero-neck-r01":"assets/hero-neck-r01.webp?v=75072f5701bb","hero-neck-r02":"assets/hero-neck-r02.webp?v=807fbb21a450","hero-neck-r03":"assets/hero-neck-r03.webp?v=ff0fe57e90d8","hero-neck-r04":"assets/hero-neck-r04.webp?v=642813b94984","hero-neck-r05":"assets/hero-neck-r05.webp?v=18f3be0d4463","hero-neck-r06":"assets/hero-neck-r06.webp?v=24f0b4c40d8a","hero-neck-r07":"assets/hero-neck-r07.webp?v=7d3ee611e1bc","hero-neck-r08":"assets/hero-neck-r08.webp?v=4ae7978a7a3d","hero-neck-r09":"assets/hero-neck-r09.webp?v=9f2388f3d242","hero-neck-r10":"assets/hero-neck-r10.webp?v=11a868912124","hero-neck-r11":"assets/hero-neck-r11.webp?v=de2803db6c98","hero-neck-r12":"assets/hero-neck-r12.webp?v=336abd93edd7","hero-neck-clean-wide":"assets/hero-neck-clean-wide.webp?v=8fdb4ac2ea48","hero-neck-clean-tall":"assets/hero-neck-clean-tall.webp?v=2a47db4acc53","hero-identity-r0-s0":"assets/hero-identity-r0-s0.webp?v=cecc01621866","hero-identity-r0-s1":"assets/hero-identity-r0-s1.webp?v=8622c20e224a","hero-identity-r0-s2":"assets/hero-identity-r0-s2.webp?v=450018a858b4","hero-identity-r0-s3":"assets/hero-identity-r0-s3.webp?v=db92574c6916","hero-identity-r1-s0":"assets/hero-identity-r1-s0.webp?v=2b7ee65e3b5f","hero-identity-r1-s1":"assets/hero-identity-r1-s1.webp?v=08b9b2788c52","hero-identity-r1-s2":"assets/hero-identity-r1-s2.webp?v=01a507e68d5a","hero-identity-r1-s3":"assets/hero-identity-r1-s3.webp?v=fc4a74ca3ea0","hero-identity-r2-s0":"assets/hero-identity-r2-s0.webp?v=b92260cca064","hero-identity-r2-s1":"assets/hero-identity-r2-s1.webp?v=75d3554a60ea","hero-identity-r2-s2":"assets/hero-identity-r2-s2.webp?v=443a50b39180","hero-identity-r2-s3":"assets/hero-identity-r2-s3.webp?v=b04051904705","hero-identity-r3-s0":"assets/hero-identity-r3-s0.webp?v=fdd37139b00b","hero-identity-r3-s1":"assets/hero-identity-r3-s1.webp?v=c22dc014631b","hero-identity-r3-s2":"assets/hero-identity-r3-s2.webp?v=a1a4e1a7d3a7","hero-identity-r3-s3":"assets/hero-identity-r3-s3.webp?v=31966c8d3121","hero-identity-r4-s0":"assets/hero-identity-r4-s0.webp?v=3bf8da1e1fa0","hero-identity-r4-s1":"assets/hero-identity-r4-s1.webp?v=470d6b21aed6","hero-identity-r4-s2":"assets/hero-identity-r4-s2.webp?v=dcfad9cf7f18","hero-identity-r4-s3":"assets/hero-identity-r4-s3.webp?v=f3b277363c46","hero-identity-r5-s0":"assets/hero-identity-r5-s0.webp?v=e96202e70a42","hero-identity-r5-s1":"assets/hero-identity-r5-s1.webp?v=5dca6c6d1dd2","hero-identity-r5-s2":"assets/hero-identity-r5-s2.webp?v=2555397b1c31","hero-identity-r5-s3":"assets/hero-identity-r5-s3.webp?v=3727018a8c02","hero-identity-r6-s0":"assets/hero-identity-r6-s0.webp?v=06c18aa61c98","hero-identity-r6-s1":"assets/hero-identity-r6-s1.webp?v=becb16ffd0d6","hero-identity-r6-s2":"assets/hero-identity-r6-s2.webp?v=ef772a2b2eef","hero-identity-r6-s3":"assets/hero-identity-r6-s3.webp?v=83bdc2de4890","hero-identity-r7-s0":"assets/hero-identity-r7-s0.webp?v=f9d319c104a8","hero-identity-r7-s1":"assets/hero-identity-r7-s1.webp?v=6fc4826b3e6e","hero-identity-r7-s2":"assets/hero-identity-r7-s2.webp?v=8d96c755ac86","hero-identity-r7-s3":"assets/hero-identity-r7-s3.webp?v=9915d51e72f0","hero-identity-r8-s0":"assets/hero-identity-r8-s0.webp?v=408819916e79","hero-identity-r8-s1":"assets/hero-identity-r8-s1.webp?v=547614392573","hero-identity-r8-s2":"assets/hero-identity-r8-s2.webp?v=024627ce24c3","hero-identity-r8-s3":"assets/hero-identity-r8-s3.webp?v=425e1e41b68a","hero-identity-r9-s0":"assets/hero-identity-r9-s0.webp?v=1b35c0e00aab","hero-identity-r9-s1":"assets/hero-identity-r9-s1.webp?v=a497b55b62d3","hero-identity-r9-s2":"assets/hero-identity-r9-s2.webp?v=10155186dd2a","hero-identity-r9-s3":"assets/hero-identity-r9-s3.webp?v=652b9230c99f","hero-identity-r10-s0":"assets/hero-identity-r10-s0.webp?v=65de7061bd7f","hero-identity-r10-s1":"assets/hero-identity-r10-s1.webp?v=13cbb135d33f","hero-identity-r10-s2":"assets/hero-identity-r10-s2.webp?v=7e08c4429ff9","hero-identity-r10-s3":"assets/hero-identity-r10-s3.webp?v=35939af36d1f","hero-identity-r11-s0":"assets/hero-identity-r11-s0.webp?v=4471398a7803","hero-identity-r11-s1":"assets/hero-identity-r11-s1.webp?v=14b3d3f7e0a1","hero-identity-r11-s2":"assets/hero-identity-r11-s2.webp?v=bb4c7a4bee88","hero-identity-r11-s3":"assets/hero-identity-r11-s3.webp?v=df9cfd2b179f","hero-identity-r12-s0":"assets/hero-identity-r12-s0.webp?v=034e3bf5d585","hero-identity-r12-s1":"assets/hero-identity-r12-s1.webp?v=8794bdfc8988","hero-identity-r12-s2":"assets/hero-identity-r12-s2.webp?v=51add56dac67","hero-identity-r12-s3":"assets/hero-identity-r12-s3.webp?v=d35c37d46b91","planet-landing":"assets/planet-landing.webp","planet-relief":"assets/planet-relief.webp","orbit-sky":"assets/orbit-sky.webp","orbit-explorer":"assets/orbit-explorer.webp","planet-station-fold":"assets/planet-station-fold.webp","planet-station-form":"assets/planet-station-form.webp","planet-station-load":"assets/planet-station-load.webp","planet-station-code":"assets/planet-station-code.webp","planet-station-grove":"assets/planet-station-grove.webp","planet-station-ridge":"assets/planet-station-ridge.webp","planet-station-camera":"assets/planet-station-camera.webp","planet-station-beacon":"assets/planet-station-beacon.webp","orbit-explorer-rest":"assets/orbit-explorer-rest.webp","hobby-ride":"assets/hobby-ride.webp","hobby-film":"assets/hobby-film.webp","studio-ground":"assets/studio-ground.webp","portrait":"assets/portrait.webp","avatar-art":"assets/avatar-art.webp","pack":"assets/pack.webp","packed":"assets/packed.webp","sea":"assets/sea.webp","longpack-anniversary-10":"assets/longpack-anniversary-10.webp","chess":"assets/chess.webp","mecha":"assets/mecha.webp","foam":"assets/foam.webp","zombie":"assets/zombie.webp","suriya-art":"assets/suriya-art.webp","besties":"assets/besties.webp","gayme":"assets/gayme.webp","soul":"assets/soul.webp","lfg-ref":"assets/lfg-ref.webp","archaeology-ref":"assets/archaeology-ref.webp","crinos":"assets/crinos.webp","detective-files-art":"assets/detective-files-art.webp","finalgirl":"assets/finalgirl.webp","illusion-art":"assets/illusion-art.webp","iron-heart-art":"assets/iron-heart-art.webp","azura":"assets/azura.webp","orient-express-art":"assets/orient-express-art.webp","shadow":"assets/shadow.webp","phantom-era-art":"assets/phantom-era-art.webp","phantom-epoch-art":"assets/phantom-epoch-art.webp","dungeon-dice-art":"assets/dungeon-dice-art.webp","bluff-master-art":"assets/bluff-master-art.webp","rock":"assets/rock.webp","rpg-set-ref":"assets/rpg-set-ref.webp","boxforms":"assets/boxforms.webp","dieline-draw":"assets/dieline-draw.webp","packing-plan-a":"assets/packing-plan-a.webp?v=2a6b6ccc5c71","cutt-default-cover":"assets/cutt-default-cover.webp","prepack-packed":"assets/prepack-packed.webp","annotation-vrg-factory":"assets/annotation-vrg-factory.webp","workflow":"assets/workflow.webp","tray-weight-heat":"assets/tray-weight-heat.webp","supply":"assets/supply.webp","boardgame-icon-sheet":"assets/boardgame-icon-sheet.webp","dungeon-7":"assets/dungeon-7.webp","dungeon-9":"assets/dungeon-9.webp","dungeon-10":"assets/dungeon-10.webp","dungeon-11":"assets/dungeon-11.webp","dungeon-12":"assets/dungeon-12.webp","dungeon-14":"assets/dungeon-14.webp","dungeon-13":"assets/dungeon-13.webp","dungeon-15":"assets/dungeon-15.webp","dungeon-16":"assets/dungeon-16.webp","lid-open":"assets/lid-open.webp","hinge-open":"assets/hinge-open.webp","lid-closed":"assets/lid-closed.webp","hinge-closed":"assets/hinge-closed.webp","dieline-sheet-1":"assets/dieline-sheet-1.webp","dieline-sheet-2":"assets/dieline-sheet-2.webp","cutt-default-skirt":"assets/cutt-default-skirt.webp","cutt-default-base":"assets/cutt-default-base.webp","annotation-vrg-engineering":"assets/annotation-vrg-engineering.webp","dieline-open":"assets/dieline-open.webp","dieline-result":"assets/dieline-result.webp","tray-weight-start":"assets/tray-weight-start.webp","tray-weight-result":"assets/tray-weight-result.webp","packing-plan-b":"assets/packing-plan-b.webp?v=2b9de522c7a3","packing-stp":"assets/packing-stp.webp?v=a1ff8fa012ab","cutt-default-solid":"assets/cutt-default-solid.webp","cutt-default-figure":"assets/cutt-default-figure.webp","prepack-exploded":"assets/prepack-exploded.webp","prepack-sequence":"assets/prepack-sequence.webp","longpack-anniversary-1":"assets/longpack-anniversary-1.webp","longpack-anniversary-3":"assets/longpack-anniversary-3.webp","longpack-anniversary-5":"assets/longpack-anniversary-5.webp","dieline-screen":"assets/dieline-screen.webp?v=29d81b89a434","motion-dieline":"assets/motion-dieline.webp","packing-screen":"assets/packing-screen.webp?v=ef70907ef24c","cutt-run-workbench":"assets/cutt-run-workbench.webp","annotation-vrg-ui":"assets/annotation-vrg-ui.webp","tray-weight-screen":"assets/tray-weight-screen.webp","motion-all-star-play":"assets/motion-all-star-play.webp","motion-archaeology-play":"assets/motion-archaeology-play.webp","motion-archaeology":"assets/motion-archaeology.webp","motion-auto-dimension-play":"assets/motion-auto-dimension-play.webp","motion-avatar-play":"assets/motion-avatar-play.webp","motion-box-opening-play":"assets/motion-box-opening-play.webp","motion-cutt-play":"assets/motion-cutt-play.webp?v=9479f4a6e363","motion-dieline-play":"assets/motion-dieline-play.webp?v=e3afbd0b60d3","motion-dungeon-dice-play":"assets/motion-dungeon-dice-play.webp","motion-longpack-anniversary-badges-play":"assets/motion-longpack-anniversary-badges-play.webp","motion-marine-dice-play":"assets/motion-marine-dice-play.webp","motion-packing-planner-play":"assets/motion-packing-planner-play.webp?v=9a21b13e8bda","motion-prepack-ppt-play":"assets/motion-prepack-ppt-play.webp?v=324afd22f006","motion-soul-song-play":"assets/motion-soul-song-play.webp","motion-soul-song":"assets/motion-soul-song.webp","motion-sovereign-chess-play":"assets/motion-sovereign-chess-play.webp","motion-stone-legend-play":"assets/motion-stone-legend-play.webp","motion-tray-weight-play":"assets/motion-tray-weight-play.webp?v=2f20b57990ea","motion-zombie-horde-play":"assets/motion-zombie-horde-play.webp","jiachen-orbit":"assets/jiachen-orbit.glb?v=31d68c0ffabf","hero-rigid-wide":"assets/hero-rigid-wide.mp4?v=115b4bfb4bab","hero-rigid-tall":"assets/hero-rigid-tall.mp4?v=45d741560786","jiachen-intro-wide":"assets/jiachen-intro-wide.mp4?v=08ce070b4469","jiachen-intro-tall":"assets/jiachen-intro-tall.mp4?v=4b91412589b0","dieline-inspection":"assets/dieline-inspection.mp4?v=81faff52fabe","packing-inspection":"assets/packing-inspection.mp4?v=623c528987bf","cutt-default-inspection":"assets/cutt-default-inspection.mp4","tray-weight-inspection":"assets/tray-weight-inspection.mp4?v=d599a915e5c4","lp-001":"assets/boardgame-icons/lp-001.svg","lp-002":"assets/boardgame-icons/lp-002.svg","lp-003":"assets/boardgame-icons/lp-003.svg","lp-004":"assets/boardgame-icons/lp-004.svg","lp-005":"assets/boardgame-icons/lp-005.svg","lp-006":"assets/boardgame-icons/lp-006.svg","lp-007":"assets/boardgame-icons/lp-007.svg","lp-008":"assets/boardgame-icons/lp-008.svg","lp-009":"assets/boardgame-icons/lp-009.svg","lp-010":"assets/boardgame-icons/lp-010.svg","lp-011":"assets/boardgame-icons/lp-011.svg","lp-012":"assets/boardgame-icons/lp-012.svg","lp-013":"assets/boardgame-icons/lp-013.svg","lp-014":"assets/boardgame-icons/lp-014.svg","lp-015":"assets/boardgame-icons/lp-015.svg","lp-016":"assets/boardgame-icons/lp-016.svg","lp-017":"assets/boardgame-icons/lp-017.svg","lp-018":"assets/boardgame-icons/lp-018.svg","lp-019":"assets/boardgame-icons/lp-019.svg","lp-020":"assets/boardgame-icons/lp-020.svg","lp-021":"assets/boardgame-icons/lp-021.svg","lp-022":"assets/boardgame-icons/lp-022.svg","lp-023":"assets/boardgame-icons/lp-023.svg","lp-024":"assets/boardgame-icons/lp-024.svg","lp-025":"assets/boardgame-icons/lp-025.svg","lp-026":"assets/boardgame-icons/lp-026.svg","lp-027":"assets/boardgame-icons/lp-027.svg","lp-028":"assets/boardgame-icons/lp-028.svg","lp-029":"assets/boardgame-icons/lp-029.svg","lp-030":"assets/boardgame-icons/lp-030.svg","lp-031":"assets/boardgame-icons/lp-031.svg","lp-032":"assets/boardgame-icons/lp-032.svg","lp-033":"assets/boardgame-icons/lp-033.svg","lp-034":"assets/boardgame-icons/lp-034.svg","lp-035":"assets/boardgame-icons/lp-035.svg","lp-036":"assets/boardgame-icons/lp-036.svg","lp-037":"assets/boardgame-icons/lp-037.svg","lp-038":"assets/boardgame-icons/lp-038.svg","lp-039":"assets/boardgame-icons/lp-039.svg","lp-040":"assets/boardgame-icons/lp-040.svg","lp-041":"assets/boardgame-icons/lp-041.svg","lp-042":"assets/boardgame-icons/lp-042.svg","lp-043":"assets/boardgame-icons/lp-043.svg","lp-044":"assets/boardgame-icons/lp-044.svg","lp-045":"assets/boardgame-icons/lp-045.svg","lp-046":"assets/boardgame-icons/lp-046.svg","lp-047":"assets/boardgame-icons/lp-047.svg","lp-048":"assets/boardgame-icons/lp-048.svg","lp-049":"assets/boardgame-icons/lp-049.svg","lp-050":"assets/boardgame-icons/lp-050.svg","lp-051":"assets/boardgame-icons/lp-051.svg","lp-052":"assets/boardgame-icons/lp-052.svg","lp-053":"assets/boardgame-icons/lp-053.svg","lp-054":"assets/boardgame-icons/lp-054.svg","lp-055":"assets/boardgame-icons/lp-055.svg","lp-056":"assets/boardgame-icons/lp-056.svg","lp-057":"assets/boardgame-icons/lp-057.svg","lp-058":"assets/boardgame-icons/lp-058.svg","lp-059":"assets/boardgame-icons/lp-059.svg","lp-060":"assets/boardgame-icons/lp-060.svg","lp-061":"assets/boardgame-icons/lp-061.svg","lp-062":"assets/boardgame-icons/lp-062.svg","lp-063":"assets/boardgame-icons/lp-063.svg","lp-064":"assets/boardgame-icons/lp-064.svg","lp-065":"assets/boardgame-icons/lp-065.svg","lp-066":"assets/boardgame-icons/lp-066.svg","lp-067":"assets/boardgame-icons/lp-067.svg","lp-068":"assets/boardgame-icons/lp-068.svg","lp-069":"assets/boardgame-icons/lp-069.svg","lp-070":"assets/boardgame-icons/lp-070.svg","lp-071":"assets/boardgame-icons/lp-071.svg","lp-072":"assets/boardgame-icons/lp-072.svg","lp-073":"assets/boardgame-icons/lp-073.svg","lp-074":"assets/boardgame-icons/lp-074.svg","lp-075":"assets/boardgame-icons/lp-075.svg","lp-076":"assets/boardgame-icons/lp-076.svg","lp-077":"assets/boardgame-icons/lp-077.svg","lp-078":"assets/boardgame-icons/lp-078.svg","lp-079":"assets/boardgame-icons/lp-079.svg","lp-080":"assets/boardgame-icons/lp-080.svg","lp-081":"assets/boardgame-icons/lp-081.svg","lp-082":"assets/boardgame-icons/lp-082.svg","lp-083":"assets/boardgame-icons/lp-083.svg","lp-084":"assets/boardgame-icons/lp-084.svg","lp-085":"assets/boardgame-icons/lp-085.svg","lp-086":"assets/boardgame-icons/lp-086.svg","lp-087":"assets/boardgame-icons/lp-087.svg","lp-088":"assets/boardgame-icons/lp-088.svg","lp-089":"assets/boardgame-icons/lp-089.svg","lp-090":"assets/boardgame-icons/lp-090.svg","lp-091":"assets/boardgame-icons/lp-091.svg","lp-092":"assets/boardgame-icons/lp-092.svg","lp-093":"assets/boardgame-icons/lp-093.svg","lp-094":"assets/boardgame-icons/lp-094.svg","lp-095":"assets/boardgame-icons/lp-095.svg","lp-096":"assets/boardgame-icons/lp-096.svg","lp-097":"assets/boardgame-icons/lp-097.svg","lp-098":"assets/boardgame-icons/lp-098.svg","lp-099":"assets/boardgame-icons/lp-099.svg","lp-100":"assets/boardgame-icons/lp-100.svg","lp-101":"assets/boardgame-icons/lp-101.svg","lp-102":"assets/boardgame-icons/lp-102.svg","lp-103":"assets/boardgame-icons/lp-103.svg","lp-104":"assets/boardgame-icons/lp-104.svg","lp-105":"assets/boardgame-icons/lp-105.svg","lp-106":"assets/boardgame-icons/lp-106.svg","lp-107":"assets/boardgame-icons/lp-107.svg","lp-108":"assets/boardgame-icons/lp-108.svg","lp-109":"assets/boardgame-icons/lp-109.svg","lp-110":"assets/boardgame-icons/lp-110.svg","lp-111":"assets/boardgame-icons/lp-111.svg","lp-112":"assets/boardgame-icons/lp-112.svg","lp-113":"assets/boardgame-icons/lp-113.svg","lp-114":"assets/boardgame-icons/lp-114.svg","lp-115":"assets/boardgame-icons/lp-115.svg","lp-116":"assets/boardgame-icons/lp-116.svg","lp-117":"assets/boardgame-icons/lp-117.svg","lp-118":"assets/boardgame-icons/lp-118.svg","lp-119":"assets/boardgame-icons/lp-119.svg","lp-120":"assets/boardgame-icons/lp-120.svg","lp-121":"assets/boardgame-icons/lp-121.svg","lp-122":"assets/boardgame-icons/lp-122.svg","lp-123":"assets/boardgame-icons/lp-123.svg","lp-124":"assets/boardgame-icons/lp-124.svg","lp-125":"assets/boardgame-icons/lp-125.svg","lp-126":"assets/boardgame-icons/lp-126.svg","lp-127":"assets/boardgame-icons/lp-127.svg","lp-128":"assets/boardgame-icons/lp-128.svg","lp-129":"assets/boardgame-icons/lp-129.svg","lp-130":"assets/boardgame-icons/lp-130.svg","lp-131":"assets/boardgame-icons/lp-131.svg","lp-132":"assets/boardgame-icons/lp-132.svg","lp-133":"assets/boardgame-icons/lp-133.svg","lp-134":"assets/boardgame-icons/lp-134.svg","lp-135":"assets/boardgame-icons/lp-135.svg","lp-136":"assets/boardgame-icons/lp-136.svg","lp-137":"assets/boardgame-icons/lp-137.svg","lp-138":"assets/boardgame-icons/lp-138.svg","lp-139":"assets/boardgame-icons/lp-139.svg","lp-140":"assets/boardgame-icons/lp-140.svg","lp-141":"assets/boardgame-icons/lp-141.svg","lp-142":"assets/boardgame-icons/lp-142.svg","lp-143":"assets/boardgame-icons/lp-143.svg","lp-144":"assets/boardgame-icons/lp-144.svg","lp-145":"assets/boardgame-icons/lp-145.svg","lp-146":"assets/boardgame-icons/lp-146.svg","lp-147":"assets/boardgame-icons/lp-147.svg","lp-148":"assets/boardgame-icons/lp-148.svg","lp-149":"assets/boardgame-icons/lp-149.svg","lp-150":"assets/boardgame-icons/lp-150.svg","lp-151":"assets/boardgame-icons/lp-151.svg","lp-152":"assets/boardgame-icons/lp-152.svg","lp-153":"assets/boardgame-icons/lp-153.svg","lp-154":"assets/boardgame-icons/lp-154.svg","lp-155":"assets/boardgame-icons/lp-155.svg","lp-156":"assets/boardgame-icons/lp-156.svg","lp-157":"assets/boardgame-icons/lp-157.svg","lp-158":"assets/boardgame-icons/lp-158.svg","lp-159":"assets/boardgame-icons/lp-159.svg","lp-160":"assets/boardgame-icons/lp-160.svg","lp-161":"assets/boardgame-icons/lp-161.svg","lp-162":"assets/boardgame-icons/lp-162.svg","lp-163":"assets/boardgame-icons/lp-163.svg","lp-164":"assets/boardgame-icons/lp-164.svg","lp-165":"assets/boardgame-icons/lp-165.svg","lp-166":"assets/boardgame-icons/lp-166.svg","lp-167":"assets/boardgame-icons/lp-167.svg","lp-168":"assets/boardgame-icons/lp-168.svg","lp-169":"assets/boardgame-icons/lp-169.svg","lp-170":"assets/boardgame-icons/lp-170.svg","lp-171":"assets/boardgame-icons/lp-171.svg","lp-172":"assets/boardgame-icons/lp-172.svg","lp-173":"assets/boardgame-icons/lp-173.svg","lp-174":"assets/boardgame-icons/lp-174.svg","lp-175":"assets/boardgame-icons/lp-175.svg","lp-176":"assets/boardgame-icons/lp-176.svg","lp-177":"assets/boardgame-icons/lp-177.svg","lp-178":"assets/boardgame-icons/lp-178.svg","lp-179":"assets/boardgame-icons/lp-179.svg","lp-180":"assets/boardgame-icons/lp-180.svg","boardgame-master":"assets/boardgame-icons/master.pdf","evidence-all-star.pptx":"assets/evidence-all-star.pptx","case-avatar.pdf":"assets/case-avatar.pdf","evidence-marine-dice.pptx":"assets/evidence-marine-dice.pptx","evidence-zombie-horde.step":"assets/evidence-zombie-horde.step","evidence-archaeology.gif":"assets/evidence-archaeology.gif","evidence-soul-song.gif":"assets/evidence-soul-song.gif","evidence-dungeon-dice.pptx":"assets/evidence-dungeon-dice.pptx","evidence-lfg.step":"assets/evidence-lfg.step","mailer.dxf":"assets/mailer.dxf?v=6aa1b87b21ff","mailer.pdf":"assets/mailer.pdf?v=88a11fa05ebb","evidence-tray-weight.step":"assets/evidence-tray-weight.step?v=bcc9537c458e","evidence-auto-dimension.pdf":"assets/evidence-auto-dimension.pdf","evidence-prepack-ppt.pptx":"assets/evidence-prepack-ppt.pptx","evidence-packing-planner.stp":"assets/evidence-packing-planner.stp?v=edca7f101658","evidence-cutt.step":"assets/evidence-cutt.step","evidence-bom-workbench.step":"assets/evidence-bom-workbench.step","hyde-forest-brief.svg":"assets/hyde-forest-brief.svg","witcher-legacy-brief.svg":"assets/witcher-legacy-brief.svg","crazy-drive-brief.svg":"assets/crazy-drive-brief.svg","mecha-godzilla-brief.svg":"assets/mecha-godzilla-brief.svg","dice-set-brief.svg":"assets/dice-set-brief.svg","suriya-brief.svg":"assets/suriya-brief.svg","the-gayme-brief.svg":"assets/the-gayme-brief.svg","family-photos-brief.svg":"assets/family-photos-brief.svg","monster-duel-brief.svg":"assets/monster-duel-brief.svg","wheel-of-time-brief.svg":"assets/wheel-of-time-brief.svg","shiroda-brief.svg":"assets/shiroda-brief.svg","shark-robot-brief.svg":"assets/shark-robot-brief.svg","crinos-brief.svg":"assets/crinos-brief.svg","temple-brawl-brief.svg":"assets/temple-brawl-brief.svg","party-people-brief.svg":"assets/party-people-brief.svg","detective-files-brief.svg":"assets/detective-files-brief.svg","final-girl-brief.svg":"assets/final-girl-brief.svg","divine-comedy-brief.svg":"assets/divine-comedy-brief.svg","sigmar-brief.svg":"assets/sigmar-brief.svg","dinosaur-digs-brief.svg":"assets/dinosaur-digs-brief.svg","illusion-brief.svg":"assets/illusion-brief.svg","iron-heart-brief.svg":"assets/iron-heart-brief.svg","galactic-cruise-brief.svg":"assets/galactic-cruise-brief.svg","legendary-heroes-brief.svg":"assets/legendary-heroes-brief.svg","thermal-creations-brief.svg":"assets/thermal-creations-brief.svg","azura-mist-brief.svg":"assets/azura-mist-brief.svg","humblewood-brief.svg":"assets/humblewood-brief.svg","orient-express-brief.svg":"assets/orient-express-brief.svg","shadow-sea-brief.svg":"assets/shadow-sea-brief.svg","dragon-odyssey-brief.svg":"assets/dragon-odyssey-brief.svg","phantom-era-brief.svg":"assets/phantom-era-brief.svg","phantom-epoch-brief.svg":"assets/phantom-epoch-brief.svg","bluff-master-brief.svg":"assets/bluff-master-brief.svg","rpg-set-brief.svg":"assets/rpg-set-brief.svg","dino-dragons-brief.svg":"assets/dino-dragons-brief.svg","human-beans-brief.svg":"assets/human-beans-brief.svg","three-realms-brief.svg":"assets/three-realms-brief.svg","stepped-dice-brief.svg":"assets/stepped-dice-brief.svg","kugo-brief.svg":"assets/kugo-brief.svg","workflow-brief.svg":"assets/workflow-brief.svg","lp-report-brief.svg":"assets/lp-report-brief.svg","drop-list-brief.svg":"assets/drop-list-brief.svg","project-board-brief.svg":"assets/project-board-brief.svg","watermark-brief.svg":"assets/watermark-brief.svg","supply-journey-brief.svg":"assets/supply-journey-brief.svg","company-showcase-brief.svg":"assets/company-showcase-brief.svg","name-picker-brief.svg":"assets/name-picker-brief.svg","paperang-brief.svg":"assets/paperang-brief.svg","local-ledger-brief.svg":"assets/local-ledger-brief.svg","qing-tiao-brief.svg":"assets/qing-tiao-brief.svg","link-shelf-brief.svg":"assets/link-shelf-brief.svg","values-local-brief.svg":"assets/values-local-brief.svg","baikonur-brief.svg":"assets/baikonur-brief.svg","pelican-brief.svg":"assets/pelican-brief.svg","chen-jiachen-resume.pdf":"assets/chen-jiachen-resume.pdf?v=061a7e4c9700"};</script><link rel="stylesheet" href="assets/style.css?v=efea7359eaf1" onload="this.media='all';document.documentElement.removeAttribute('data-plain');document.documentElement.removeAttribute('data-fast-cover');document.querySelector('[data-phone-style]')?.remove()"><script src="assets/icons.js?v=efea7359eaf1" defer></script><script src="assets/reader.js?v=efea7359eaf1" defer data-resume-runtime data-controls="assets/icons.js?v=efea7359eaf1"></script></body></html>

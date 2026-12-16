@@ -2654,6 +2654,180 @@ function renderAlbumPhotos({photos,travel,node,remove,thumbnail,restore}){
   return dispose;
 }
 
+// One moving lens over four native controls. Moving the lens never moves a hit target.
+function attachResumeRail(nav){
+  const items=[...nav.querySelectorAll('button,a')];
+  const sections=items.map(item=>document.getElementById(item.dataset.scrollResume)).filter(Boolean);
+  const motion=matchMedia('(prefers-reduced-motion:reduce)');
+  const events=new AbortController(),opts={passive:true,signal:events.signal};
+  const lens=document.createElement('span');
+  lens.className='orbit-marker';
+  lens.setAttribute('aria-hidden','true');
+  nav.append(lens);
+  let index=-1,chosen=-1,locked=-1,release,drag,blockClick=0;
+  let stride=0,inset=0,width=0,x=0,v=0,dest=0,heat=0,last=0,frame=0,reading=0;
+
+  function display(i){
+    if(chosen===i)return;
+    chosen=i;
+    items.forEach((item,n)=>item.toggleAttribute('data-picked',n===i));
+  }
+  function render(){
+    const speed=Math.min(1,Math.abs(v)/(stride*13||1));
+    const stretch=motion.matches?0:Math.max(speed*.215,heat*.09);
+    // Anchor the outside edge on the first/last segment during a fast sweep.
+    const scale=1+stretch,over=width*stretch*.5;
+    const left=Math.max(inset+over-1,Math.min(inset+stride*(items.length-1)-over+1,x));
+    lens.style.transform='translate3d('+left.toFixed(3)+'px,0,0) scale('+scale.toFixed(4)+','+(1-stretch*.34+heat*.035).toFixed(4)+')';
+    lens.style.setProperty('--glint',(50+Math.max(-31,Math.min(31,v/(stride||1)*2.4))).toFixed(1)+'%');
+  }
+  function tick(now){
+    frame=0;
+    // Closed-form damped spring. Retargeting preserves velocity, even on a reversal.
+    const dt=Math.min(.08,Math.max(0,(now-last)/1000));
+    last=now;
+    const dragNow=!!drag?.sliding;
+    const damping=dragNow?36:17.8,rate=dragNow?15:13.2;
+    const s=Math.sin(rate*dt)/rate,c=Math.cos(rate*dt),decay=Math.exp(-damping*dt);
+    const delta=x-dest;
+    x=dest+decay*(delta*c+(v+damping*delta)*s);
+    v=decay*(v*c-(damping*v+(damping*damping+rate*rate)*delta)*s);
+    heat*=Math.exp(-10*dt);
+    if(Math.abs(dest-x)<.06&&Math.abs(v)<1&&heat<.003){
+      x=dest;v=heat=0;nav.removeAttribute('data-gliding');
+    }else frame=requestAnimationFrame(tick);
+    render();
+  }
+  function aim(pos,snap=false){
+    dest=pos;
+    if(snap||motion.matches||!stride){
+      cancelAnimationFrame(frame);frame=v=heat=0;x=dest;
+      nav.removeAttribute('data-gliding');render();
+    }else if(!frame){
+      last=performance.now();
+      nav.setAttribute('data-gliding','');
+      frame=requestAnimationFrame(tick);
+    }
+  }
+  function select(i,snap=false){
+    if(i!==index){
+      index=i;
+      items.forEach((item,n)=>{
+        if(i===n&&n<sections.length)item.setAttribute('aria-current','location');
+        else item.removeAttribute('aria-current');
+      });
+    }
+    display(i);
+    aim(inset+stride*i,snap);
+  }
+  function locate(snap=false){
+    reading=0;
+    if(drag)return;
+    const visible=sections.findLastIndex(el=>el.getBoundingClientRect().top<=innerHeight*.30&&el.offsetHeight);
+    const next=locked<0?Math.max(visible,0):locked;
+    if(snap||next!==index||chosen!==next)select(next,snap);
+  }
+  function measure(){
+    const first=items[0],rect=first.getBoundingClientRect();
+    if(!rect.width)return;
+    inset=first.offsetLeft;
+    width=rect.width;
+    stride=(items.at(-1).getBoundingClientRect().left-rect.left)/(items.length-1);
+    lens.style.width=width+'px';lens.style.height=rect.height+'px';
+    lens.style.top=first.offsetTop+'px';
+    locate(true);
+  }
+  function unlock(){
+    clearTimeout(release);
+    locked=-1;
+    if(!reading)reading=requestAnimationFrame(()=>locate());
+  }
+  function follow(){
+    if(locked>=0){
+      clearTimeout(release);release=setTimeout(unlock,155);
+    }else if(!reading)reading=requestAnimationFrame(()=>locate());
+  }
+  const nearest=pos=>Math.max(0,Math.min(items.length-1,Math.round((pos-inset)/stride)));
+  function pointerX(e){return e.clientX-nav.getBoundingClientRect().left-nav.clientLeft-width/2;}
+  function cancel(){
+    if(!drag)return;
+    const {id}=drag;drag=null;
+    nav.removeAttribute('data-dragging');
+    if(nav.hasPointerCapture(id))nav.releasePointerCapture(id);
+    select(index);
+  }
+  nav.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||!stride)return;
+    blockClick=0;
+    const pos=pointerX(e);
+    drag={id:e.pointerId,start:e.clientX,y:e.clientY,prev:pos,time:e.timeStamp,speed:0};
+    const i=nearest(pos);
+    display(i);heat=1;aim(inset+i*stride);
+  },opts);
+  nav.addEventListener('pointermove',e=>{
+    if(e.pointerId!==drag?.id)return;
+    if(!drag.sliding){
+      const dx=Math.abs(e.clientX-drag.start),dy=Math.abs(e.clientY-drag.y);
+      if(Math.max(dx,dy)<5)return;
+      if(dx<=dy)return cancel();
+      drag.sliding=true;
+      nav.setPointerCapture(e.pointerId);
+      nav.setAttribute('data-dragging','');
+    }
+    const pos=pointerX(e),dt=e.timeStamp-drag.time;
+    if(dt>0)drag.speed=.3*drag.speed+.7*(pos-drag.prev)/dt;
+    drag.prev=pos;drag.time=e.timeStamp;
+    display(nearest(pos));
+    aim(Math.max(inset,Math.min(inset+stride*(items.length-1),pos)));
+  },opts);
+  nav.addEventListener('pointerup',e=>{
+    if(e.pointerId!==drag?.id)return;
+    const move=drag.sliding;
+    const lead=e.timeStamp-drag.time<65?Math.max(-stride*.23,Math.min(stride*.23,drag.speed*36)):0;
+    const i=nearest(pointerX(e)+lead);
+    const onBar=Math.abs(e.clientY-drag.y)<nav.clientHeight;
+    cancel();
+    if(move){
+      blockClick=performance.now()+450;
+      if(onBar)items[i].click();
+    }
+  },opts);
+  for(const type of ['pointercancel','lostpointercapture'])nav.addEventListener(type,e=>{if(e.pointerId===drag?.id)cancel()},opts);
+  nav.addEventListener('dragstart',e=>e.preventDefault(),{signal:events.signal});
+  nav.addEventListener('click',e=>{
+    if(e.isTrusted&&e.detail&&performance.now()<blockClick){e.preventDefault();e.stopImmediatePropagation();return;}
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    const i=items.indexOf(e.target.closest('a,button'));
+    if(i<0){
+      if(e.target===nav&&stride)items[nearest(pointerX(e))].click();
+      return;
+    }
+    locked=i;clearTimeout(release);release=setTimeout(unlock,1100);
+    heat=1;select(i);
+  },{capture:true,signal:events.signal});
+  nav.addEventListener('keydown',e=>{
+    if(e.key==='Escape')return cancel();
+    const i=items.indexOf(e.target);
+    if(i<0||e.altKey||e.ctrlKey||e.metaKey)return;
+    const to={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:items.length-1}[e.key];
+    if(to!==undefined){e.preventDefault();items[(to+items.length)%items.length].focus({preventScroll:true});}
+  },{signal:events.signal});
+  const bounds=new ResizeObserver(measure);
+  bounds.observe(nav);bounds.observe(items[0]);
+  window.addEventListener('scroll',follow,opts);
+  window.addEventListener('wheel',unlock,opts);
+  window.addEventListener('touchstart',unlock,opts);
+  window.addEventListener('blur',cancel,opts);
+  window.addEventListener('pageshow',()=>{unlock();measure()},opts);
+  document.addEventListener('resume-flow-ready',measure,opts);
+  motion.addEventListener('change',()=>{cancel();measure()},opts);
+  measure();
+  return ()=>{
+    events.abort();bounds.disconnect();clearTimeout(release);
+    cancelAnimationFrame(frame);cancelAnimationFrame(reading);lens.remove();
+  };
+}
+
 function setupResumeJumps(section) {
   const labels = {tools:'settings',projects:'folder',experience:'user'};
   for (const item of section.querySelectorAll('.resume-jumps :is(a,button)')) {
@@ -2719,30 +2893,7 @@ function attachResumeDeck(deck) {
 function attachPortfolioMotion(main){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const events=new AbortController(),options={signal:events.signal,passive:true};
-  const nav=main.querySelector('.resume-jumps');
-  const links=nav?[...nav.querySelectorAll('[data-scroll-resume]')]:[];
-  const sections=links.map(link=>document.getElementById(link.dataset.scrollResume));
-  const marker=document.createElement('span');
-  marker.className='orbit-marker';marker.setAttribute('aria-hidden','true');
-  nav?.append(marker);
-  let frame=0,active=-1,observer;
-  function locate(){
-    frame=0;
-    const next=Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<=innerHeight*.3));
-    if(next===active)return;
-    active=next;
-    links.forEach((link,i)=>i===next?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));
-    const link=links[next];
-    marker.style.width=link.offsetWidth+'px';
-    marker.style.height=link.offsetHeight+'px';
-    marker.style.transform='translate('+link.offsetLeft+'px,'+link.offsetTop+'px)';
-  }
-  function schedule(){if(!frame)frame=requestAnimationFrame(locate);}
-  if(nav){
-    locate();
-    window.addEventListener('scroll',schedule,options);
-    window.addEventListener('resize',()=>{active=-1;schedule();},options);
-  }
+  let observer;
   const arrivals=new Map();
   function finish(target){arrivals.get(target)?.progress(1);}
   main.addEventListener('focusin',e=>{
@@ -2770,7 +2921,7 @@ function attachPortfolioMotion(main){
       if(!el.closest('.tool-project,.chapter-cover'))observer.observe(el);
     });
   }
-  return ()=>{events.abort();observer?.disconnect();cancelAnimationFrame(frame);marker.remove();arrivals.forEach(tween=>tween.revert());arrivals.clear();};
+  return ()=>{events.abort();observer?.disconnect();arrivals.forEach(tween=>tween.revert());arrivals.clear();};
 }
 // In WebKit the continuous edge and the stack cut share the same CSS path.
 const shapedClips=!CSS.supports('corner-shape','superellipse(1.55)') &&
@@ -3113,8 +3264,9 @@ function attachCardStacks(main){
      const stopDeck=deck?attachResumeDeck(deck):null;
      const stopPlanet=attachPlanet(main.querySelector('.editorial-cover'));
      setupResumeJumps(section);
+     const stopRail=attachResumeRail(section.querySelector('.resume-jumps'));
      const stopTurn=attachCompanion(main.querySelector('.astronaut-shot'));
-     dispose=()=>{stopIntroFilm();stopTurn();stopPlanet();stopDeck?.();};
+     dispose=()=>{stopRail();stopIntroFilm();stopTurn();stopPlanet();stopDeck?.();};
    }
    const lost=main.querySelector('.lost-orbit');
    if(lost)dispose=attachLostOrbit(lost);
