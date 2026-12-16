@@ -4451,6 +4451,27 @@ html:has(#intro-film[open]) {overflow:hidden}
 }
 @media screen {
   :where(img[data-art]) {height:auto}
+  /* Reserve the print and theme controls before the interactive header mounts. */
+  @media (min-width:701px) {
+    html[data-reading] body:not(.portrait-home) .hdr .top::after {
+      content:"";flex:0 0 clamp(66px,6.3vw,86px);
+    }
+    html[data-reading] body:not(.portrait-home) .hdr .top > button[data-print] {
+      display:block!important;visibility:hidden;flex:0 0 98px;
+    }
+  }
+  @media (max-width:389px) {
+    html[data-theme] body:not(.portrait-home) .hdr .top {gap:clamp(6px,10vw - 26px,12px)}
+    html[data-theme] body:not(.portrait-home) .hdr .top .brand {
+      gap:clamp(12px,14vw - 40px,14px);font-size:clamp(16px,5vw,18px);white-space:nowrap;
+    }
+    html[data-theme] body:not(.portrait-home) .hdr .top .menu {
+      padding-inline:clamp(5px,10vw - 27px,12px);white-space:nowrap;
+    }
+    html[data-theme] body:not(.portrait-home) .hdr .top .print-action {
+      padding-inline:clamp(8px,20vw - 56px,22px);
+    }
+  }
   #main .archive-tools[data-pending] :is(label,.archive-field,.result-count) {position:relative}
   #main .archive-tools[data-pending] :is(label,.result-count),
   #main .archive-tools[data-pending] .archive-field>* {color:transparent;visibility:hidden}
