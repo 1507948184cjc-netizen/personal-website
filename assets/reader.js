@@ -196,12 +196,12 @@ function interests(entries){
 // A single heading remains in the accessibility tree in both cover states.
 function chapterHeading(key,number,label,title,action=''){
   const tools=key==='tools';
-  return '<div class="cv-heading chapter-cover"><div class="chapter-panel">'+
+  return '<div class="cv-heading chapter-cover"><div class="chapter-panel" aria-hidden="true"></div><div class="chapter-face" aria-hidden="true"></div>'+
     '<span class="chapter-caption" aria-hidden="true"><b>'+number+'</b>'+label+'</span>'+
     '<h2'+(tools?' class="project-subtitle"':'')+'>'+title+
       (tools?'<span><i> · </i>AI 辅助开发</span>':'')+'</h2>'+
     img('chapter-'+key,'','class="chapter-art" loading="lazy" decoding="async" fetchpriority="low" width="320" height="220"')+
-    action+'</div></div><div class="chapter-space" aria-hidden="true"></div>';
+    action+'</div><div class="chapter-space" aria-hidden="true"></div>';
 }
 function resumeCards(homepage=false){
   const caseLinks=entries=>entries.map(entry=>'<li><a href="'+link(pathFor(entry))+'"><strong>《'+entry.name+'》</strong><span>'+entry.title+'</span>'+portfolioIcons['arrow-up-right']+'</a></li>').join('');
@@ -2256,6 +2256,76 @@ function attachViewer(root, modelId, imageUrl) {
 }
 
 const travelHighlights=[{"title":"巴黎的白昼与晚霞","posted":"2025-09-02","dates":["2025-08-31","2025-09-02","2025-09-02"],"place":"法国 · 巴黎","captions":["蓝天下的凯旋门","阳台外的落日","最后一晚的火烧云"],"images":["trip-paris-arc","trip-paris-2","trip-paris-3"]},{"title":"在多瑙河边一个人坐了很久","posted":"2025-08-07","place":"匈牙利 · 布达佩斯","captions":["隔河眺望国会大厦","月光下的多瑙河","河对岸的灯火"],"images":["trip-danube-1","trip-danube-2","trip-danube-3"]},{"title":"四姑娘山的日照金山","posted":"2023-02-04","place":"四川 · 四姑娘山","captions":["云隙间的雪峰","夕阳落在山尖","山前看雪"],"images":["trip-siguniang-1","trip-siguniang-2","trip-siguniang-3"]}];
+// Older tablet engines render the gallery but have no scroll-driven CSS
+// timeline. Track only the on-screen wall and cache each row's travel on resize.
+function attachWorkWall(main){
+  const wall=main.querySelector('.work-wall');
+  if(!wall)return;
+  const rows=Array.from(wall.querySelectorAll('.work-strip'));
+  const motion=matchMedia('(prefers-reduced-motion:reduce)');
+  let frame=0,near=false,distances,manual=false,last,probe;
+  function draw(){
+    frame=0;
+    if(!near||motion.matches)return;
+    if(!manual){
+      const timeline=rows[0].getAnimations?.().find(a=>a.animationName==='wall-travel')?.timeline;
+      if(timeline&&timeline!==document.timeline&&timeline.currentTime!=null){
+        const position=wall.getBoundingClientRect().top;
+        if(position>innerHeight-12||position<-wall.offsetHeight+12)return;
+        const current=timeline.currentTime.value;
+        if(!probe){probe={position,current};return}
+        if(Math.abs(position-probe.position)<12)return;
+        if(Number.isFinite(current)&&current!==probe.current){
+          window.removeEventListener('scroll',schedule);
+          return;
+        }
+      }
+      manual=true;
+      wall.setAttribute('data-scroll-wall','');
+    }
+    const rect=wall.getBoundingClientRect();
+    if(!rect.width)return;
+    if(!distances)distances=rows.map(row=>Math.max(0,row.getBoundingClientRect().width-rect.width));
+    const f=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height)));
+    if(last===f)return;
+    last=f;
+    rows.forEach((row,i)=>{
+      const x=-distances[i]*(i%2?1-f:f);
+      row.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';
+    });
+  }
+  function schedule(){
+    if(near&&!frame&&!motion.matches)frame=requestAnimationFrame(draw);
+  }
+  function resize(){
+    distances=last=probe=null;
+    schedule();
+  }
+  function listen(){
+    window.removeEventListener('scroll',schedule);
+    if(near&&!motion.matches){
+      window.addEventListener('scroll',schedule,{passive:true});
+      resize();
+    }else if(motion.matches){
+      wall.removeAttribute('data-scroll-wall');
+      manual=false;
+      for(const row of rows)row.style.removeProperty('transform');
+    }
+  }
+  const visibility=new IntersectionObserver(([entry])=>{near=entry.isIntersecting;listen()},{rootMargin:'160px 0px'});
+  const sizes=new ResizeObserver(resize);
+  visibility.observe(wall);
+  for(const el of [wall,...rows])sizes.observe(el);
+  motion.addEventListener('change',listen);
+  window.addEventListener('resize',resize);
+  return ()=>{
+    visibility.disconnect();sizes.disconnect();cancelAnimationFrame(frame);
+    window.removeEventListener('scroll',schedule);
+    window.removeEventListener('resize',resize);
+    motion.removeEventListener('change',listen);
+  };
+}
+
 // Animated WebP previews use local artwork, the original CAD viewer and the
 // mailer workbench's exported drawing. Keep only visible previews playing.
 function attachWorkMotion(main){
@@ -3115,8 +3185,16 @@ function attachChapterCovers(main){
     const style=nav&&getComputedStyle(nav);
     const height=style&&['sticky','fixed'].includes(style.position)?nav.getBoundingClientRect().height:0;
     flow.style.setProperty('--chapter-nav',height+'px');
+    // Read the entire chapter geometry before writing any transform ratios.
     for(const item of covers){
-      item.pin=parseFloat(getComputedStyle(item.cover).top)+item.cover.getBoundingClientRect().height;
+      item.height=item.cover.getBoundingClientRect().height;
+      item.travel=item.space.getBoundingClientRect().height;
+      item.pin=parseFloat(getComputedStyle(item.cover).top)+item.height;
+    }
+    for(const {cover,height,travel} of covers){
+      if(!height)continue;
+      cover.style.setProperty('--stretch',(travel/height).toFixed(6));
+      cover.style.setProperty('--collapse',(travel/(height+travel)).toFixed(6));
     }
     draw();
   }
@@ -3383,16 +3461,17 @@ function attachCardStacks(main){
    }
    // Positioning and clipping should work even if the icon bundle is slow.
    const beforeStacks=dispose;
-   let stopStacks,stopPreviews;
+   let stopStacks,stopPreviews,stopWall;
    function startStacks(){
      stopStacks=attachCardStacks(main);
      stopPreviews=attachWorkMotion(main);
+     stopWall=attachWorkWall(main);
    }
    if(root.hasAttribute('data-cover-first'))document.addEventListener('resume-flow-ready',startStacks,{once:true});
    else startStacks();
    dispose=()=>{
      document.removeEventListener('resume-flow-ready',startStacks);
-     stopPreviews?.();stopStacks?.();beforeStacks?.();
+     stopWall?.();stopPreviews?.();stopStacks?.();beforeStacks?.();
    };
    function printResume(){
      const menu=main.querySelector('.cover-menu[open]');

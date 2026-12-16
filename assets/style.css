@@ -944,6 +944,18 @@ body:has(.drawing-dialog[open]){overflow:hidden}
       }
     }
   }
+  @media(prefers-reduced-motion:no-preference) {
+    #main .work-wall[data-scroll-wall] {
+      display:grid;grid-template-columns:minmax(0,1fr);width:100vw;
+      overflow:hidden;margin-inline:calc(50% - 50vw);
+    }
+    #main .work-wall[data-scroll-wall] .work-strip {
+      display:flex;width:max-content;animation:none;
+    }
+    #main .work-wall[data-scroll-wall] .work-strip img {
+      width:auto;height:clamp(152px,19vw,330px);aspect-ratio:auto;flex:none;
+    }
+  }
   @keyframes wall-travel {
     from {transform:translateX(0)}
     to {transform:translateX(calc(100vw - 100%))}
@@ -4125,21 +4137,31 @@ html:has(#intro-film[open]) {overflow:hidden}
   html[data-theme] body #main .resume-flow .chapter-cover::after {content:none}
   html[data-theme] body #main .resume-flow[data-chapters] .chapter-cover {position:sticky;top:var(--chapter-pin)}
   #main .resume-flow .chapter-space {height:var(--travel);margin-bottom:clamp(18px,2.1vw,30px);pointer-events:none}
-  #main .chapter-panel {
-    position:absolute;inset:0 0 auto;height:calc(var(--compact) + var(--travel) * var(--open));
-    contain:layout paint;overflow:hidden;isolation:isolate;
-    border-radius:calc(13px + var(--open) * 9px);
-    corner-shape:superellipse(1.55);
+  /* Two fixed surfaces meet at the same lower edge. Only the backgrounds
+     scale vertically. Text, controls and art stay in independent layers. */
+  #main .chapter-panel,#main .chapter-face {
+    position:absolute;inset:0 0 auto;pointer-events:none;
+    contain:layout paint;overflow:hidden;isolation:isolate;transform-origin:50% 0;
     background:linear-gradient(112deg,var(--chapter-start) 8%,var(--chapter-end));
+  }
+  #main .chapter-panel {
+    height:var(--compact);border-radius:13px;corner-shape:superellipse(1.55);
+    transform:scaleY(calc(1 + var(--stretch,0) * var(--open)));
+    opacity:clamp(0,(1 - var(--open)) * 1.8,1);
+  }
+  #main .chapter-face {
+    height:var(--chapter-height);border-radius:22px;corner-shape:superellipse(1.55);
+    transform:scaleY(calc(1 - var(--collapse,0) * (1 - var(--open))));
+    opacity:clamp(0,var(--open) * 1.6,1);
     box-shadow:inset 0 1px 0 var(--pane-bright),0 0 0 1px var(--chapter-rim),0 8px 24px -16px var(--pane-cast);
   }
-  #main .chapter-panel::before {
+  #main .chapter-face::before {
     content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(to right,var(--chapter-rim) 1px,transparent 1px) 50% 50% / 24px 24px,
       linear-gradient(to bottom,var(--chapter-rim) 1px,transparent 1px) 50% 50% / 24px 24px;
     -webkit-mask-image:linear-gradient(90deg,transparent 27%,#000);
     mask-image:linear-gradient(90deg,transparent 27%,#000);
-    opacity:calc(.46 * var(--open));
+    opacity:.46;
   }
   #main .chapter-caption {
     position:absolute;top:calc(var(--compact) / 2);left:var(--chapter-pad);
@@ -4301,22 +4323,17 @@ html:has(#intro-film[open]) {overflow:hidden}
       mask-image:linear-gradient(black calc(var(--chapter-gap) + 1px),transparent);
     }
     #main .chapter-cover[data-folded] .chapter-panel {
-      --lens:calc(1 - var(--open));
-      --left-tint:calc(100% - (100% - var(--label-weight)) * var(--lens));
       --middle:color-mix(in srgb,var(--chapter-start) 44%,var(--chapter-end));
-      --thin-tint:calc(100% - 86% * var(--lens));
-      --right-tint:calc(100% - 55% * var(--lens));
-      --lens-blur:blur(calc(15px - 6px * var(--open))) saturate(155%);
+      --lens-blur:blur(14px) saturate(155%);
       -webkit-backdrop-filter:var(--lens-blur);backdrop-filter:var(--lens-blur);
       background:linear-gradient(112deg,
-        color-mix(in srgb,var(--chapter-start) var(--left-tint),transparent) calc(8% + 30% * var(--lens)),
-        color-mix(in srgb,var(--middle) var(--thin-tint),transparent) 60%,
-        color-mix(in srgb,var(--chapter-end) var(--right-tint),transparent)) var(--lens-base);
+        color-mix(in srgb,var(--chapter-start) var(--label-weight),transparent) 38%,
+        color-mix(in srgb,var(--middle) 14%,transparent) 60%,
+        color-mix(in srgb,var(--chapter-end) 45%,transparent)) var(--lens-base);
       box-shadow:0 0 0 1px var(--chapter-rim),0 8px 20px -12px var(--rail-cast);
     }
     #main .chapter-cover[data-folded] .chapter-panel::after {
       content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;corner-shape:inherit;
-      opacity:var(--lens);
       background:
         linear-gradient(115deg,transparent 12%,var(--rail-glow) 27%,transparent 47% 79%,var(--rail-glow)),
         linear-gradient(180deg,var(--rail-glow),transparent 27% 72%,var(--rail-glow));
@@ -4405,6 +4422,7 @@ html:has(#intro-film[open]) {overflow:hidden}
     }
   }
   @media (max-width:390px) {
+    html[data-theme] body #main .home-resume .resume-bar {padding-inline:clamp(4px,calc(20vw - 60px),18px)}
     html[data-theme] body #main .home-resume .resume-bar .resume-jumps :is(a,button){font-size:clamp(11px,3.3vw,12px)}
   }
   @media (max-width:365px) {
@@ -4988,12 +5006,9 @@ html:has(#intro-film[open]) {overflow:hidden}
   }
 }
 @media screen {
-  #main .chapter-panel {
-    --cr0:calc(13px + var(--open) * 9px);
-    --cr1:calc(13px + var(--open) * 9px);
-    --cr2:calc(13px + var(--open) * 9px);
-    --cr3:calc(13px + var(--open) * 9px);
-    clip-path:var(--continuous-edge);
+  #main .chapter-panel {--cr0:13px;--cr1:13px;--cr2:13px;--cr3:13px;clip-path:var(--continuous-edge);
+  }
+  #main .chapter-face {--cr0:22px;--cr1:22px;--cr2:22px;--cr3:22px;clip-path:var(--continuous-edge);
   }
 }
 @media screen and (forced-colors:none) {
