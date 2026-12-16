@@ -265,20 +265,21 @@ function categoryLinks(entry){
     entry.kinds.map(k=>'<a href="'+link(galleryPath(k))+'">'+cats[k]+' →</a>').join('')+'</nav>';
 }
 
-function archiveRow(entry){
+function archiveRow(entry,featured){
   const attachments = projectFiles[entry.id];
   const formats = [...new Set(attachments.map(([key])=>fileExtension(key)))];
   const keywords = [...attachments.map(([,label])=>label),entry.name, entry.title, entry.line, entry.work, entry.delivery, entry.problem, entry.decision, entry.area,
     ...(entry.documents || []), ...(entry.codingCase?['AI 辅助开发 Vibe Coding vibecoding',entry.codingCase.headline,entry.codingCase.proof]:[]), ...entry.kinds.map(k=>cats[k]), ...(entry.facts || []).flat()].filter(Boolean).join(' ');
   const tag = entry.area || entry.kinds.map(k=>cats[k].replace(/设计$/,'')).join(' · ');
   const thumbnail=entry.image ? '<span class="index-thumb">'+img(entry.image,'','loading="lazy" decoding="async"')+'</span>' : '';
-  return '<li class="archive-row" data-entry="'+entry.id+'" data-formats="'+formats.join(' ')+'" data-terms="'+esc(keywords)+'"><a href="'+link(pathFor(entry))+'">' +
+  return '<li class="archive-row" data-entry="'+entry.id+'" data-formats="'+formats.join(' ')+'" data-terms="'+esc(keywords)+'"'+(featured?' hidden':'')+'><a href="'+link(pathFor(entry))+'">' +
     '<span class="record-name">'+thumbnail+'<span>'+esc(entry.name)+'</span>'+projectAward(entry.id)+'</span><span class="record-title">'+esc(entry.title)+'</span>' +
     '<span class="record-meta">'+esc(tag)+' · '+formats.join(' / ').toUpperCase()+'</span><svg class="row-arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"> <g> <line x1="3.5" y1="12.5" x2="12.5" y2="3.5"/> <path d="M6 3.5 L12.5 3.5 L12.5 10"/> </g> </svg></a></li>';
 }
 
+const selectedWorkIds=['all-star','archaeology','avatar','sovereign-chess','cutt'];
 function selectedWork(){
-  const selected=['all-star','archaeology','avatar','sovereign-chess','cutt'].map(id=>items.find(p=>p.id===id));
+  const selected=selectedWorkIds.map(id=>items.find(p=>p.id===id));
   const [lead,...others]=selected;
   const highlights={'all-star':'为 4 种组合包规划 6 套布局，比较护角和填充的位置。',avatar:'22 种箱规覆盖 1949 种 SKU',cutt:'实录演示槽位生成与贴合检查'};
   const info=p=>'<span class="selected-category">'+esc(cats[p.cat])+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(highlights[p.id]||p.title)+'</p>';
@@ -295,8 +296,14 @@ function gallery(kind){
   } else if(kind==='software'){
     for(const area of new Set(visible.map(p=>p.area)))groups.push([area,visible.filter(p=>p.area===area)]);
   } else groups.push(['项目目录',visible]);
-  const sections=groups.filter(([,rows])=>rows.length).map(([label,rows])=>
-    '<section class="archive-group"><div class="group-line"><h2>'+esc(label)+'</h2><span class="group-count">'+rows.length+' 项</span></div><ul>'+rows.map(archiveRow).join('')+'</ul></section>').join('');
+  // The initial list must match the unfiltered enhanced list, including rows
+  // that already have a featured card above it. Search can reveal them later.
+  const featured=new Set(!kind?[...selectedWorkIds,...featuredToolIds]:kind==='software'?featuredToolIds:[]);
+  const sections=groups.filter(([,rows])=>rows.length).map(([label,rows])=>{
+    const n=rows.filter(row=>!featured.has(row.id)).length;
+    return '<section class="archive-group"'+(n?'':' hidden')+'><div class="group-line"><h2>'+esc(label)+'</h2><span class="group-count">'+n+' 项</span></div><ul>'+
+      rows.map(row=>archiveRow(row,featured.has(row.id))).join('')+'</ul></section>';
+  }).join('');
   return '<section class="works-page"><header class="pagehead"><div class="crumb"><a href="'+link('/')+'">首页</a> / 作品</div>' +
     '<h1>'+(cats[kind]||'全部作品')+'</h1><p>'+(categoryNotes[kind]||'按类别浏览，或按项目名称、文件格式搜索。')+'</p></header>' +
     '<nav class="filter" aria-label="作品分类">'+[['','全部作品'],...Object.entries(cats)].map(([k,t])=>'<a data-kind="'+k+'" '+

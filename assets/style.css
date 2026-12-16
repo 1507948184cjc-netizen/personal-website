@@ -4423,19 +4423,7 @@ html:has(#intro-film[open]) {overflow:hidden}
   }
 }
 
-/* Both sides of a page change share a clock and a viewport. The independent
-   circular theme reveal keeps the root snapshots for its own animation. */
 @media screen and (prefers-reduced-motion:no-preference) {
-  @view-transition {navigation:auto}
-  @keyframes route-out {from{transform:translateX(0)}to{transform:translateX(-100%)}}
-  @keyframes route-in {from{transform:translateX(100%)}to{transform:translateX(0)}}
-  html:not([data-ul-theme-switching])::view-transition-old(root),
-  html:not([data-ul-theme-switching])::view-transition-new(root) {
-    animation:route-out 420ms cubic-bezier(.32,.04,.18,1) both;
-    mix-blend-mode:normal;
-  }
-  html:not([data-ul-theme-switching])::view-transition-new(root) {animation-name:route-in}
-  html:not([data-ul-theme-switching])::view-transition-group(root) {overflow:clip}
   /* Release directly out of the depressed state, with a small overshoot. */
   html[data-theme] {--key-return:190ms cubic-bezier(.23,1.82,.42,1)}
   @keyframes launch-light {
@@ -4471,6 +4459,7 @@ html:has(#intro-film[open]) {overflow:hidden}
     border-radius:7px;
     corner-shape:superellipse(1.55);background-color:color-mix(in srgb,var(--mid) 13%,transparent);
   }
+  #main .archive-tools[data-pending] label::after {max-width:4em}
   #main .archive-tools[data-pending] .archive-field::after {inset:0;border-radius:12px;corner-shape:superellipse(1.55)}
   #main img[data-art][data-pending],
   #main .archive-tools[data-pending] :is(label,.archive-field,.result-count)::after {
@@ -5012,6 +5001,7 @@ html:has(#intro-film[open]) {overflow:hidden}
     clip-path:var(--continuous-edge);
   }
 }
+
 @media screen and (prefers-reduced-motion:no-preference) {
   #planet-dialog .paper-flight::before {
     --cr0:0px;
