@@ -79,7 +79,11 @@ function byKind(kind){
 }
 const asset=k=>ASSETS[k];const pathFor=p=>p.route||'/works/'+p.cat+'/'+p.id+'/';
 function link(path){return OFFLINE?'#'+path:path==='/'?'./':path.slice(1);}
-const img=(k,alt,attrs='')=>'<img src="'+asset(k)+'" alt="'+alt+'" '+attrs+'>';
+const img=(k,alt,attrs='')=>{
+  const box=typeof imageSizes==='undefined'?null:imageSizes[k];
+  const size=box&&!/\b(?:height|width)=/.test(attrs)?' width="'+box[0]+'" height="'+box[1]+'" data-art':'';
+  return '<img src="'+asset(k)+'" alt="'+alt+'" '+attrs+size+'>';
+};
 function viewer(model){let pack=model==='pack';let button=(a,t,name)=>'<button type="button" data-view-action="'+a+'" title="'+name+'" aria-label="'+name+'">'+t+'</button>';return '<div><div class="viewer" data-model="'+model+'"><div class="vheader"><div><small>3D 模型</small>　<b>'+(pack?'全明星赛 · 方案 3.2':'七骰泡壳 · 展开结构')+'</b></div><span class="viewer-status">交互视图</span></div><div class="scene">'+img(pack?'pack':'sea',pack?'产品盒、护角与气泡垫的拆解图':'七槽泡壳与平盖的展开图','class="model-fallback"')+'<canvas hidden tabindex="0" aria-label="三维模型，拖动或使用方向键旋转，加减键缩放，数字零复位"></canvas></div><div class="vtools"><div class="mode-buttons">'+(pack?button('closed','装配','查看装配状态')+button('open','拆解','查看拆解状态'):button('left','↶','向左旋转')+button('right','↷','向右旋转'))+'</div><div class="view-actions">'+button('auto','⟳','自动旋转')+button('out','−','缩小模型')+button('in','+','放大模型')+button('reset','复位','复位视角')+'</div></div></div><div class="vcaption"><label class="picker-label">部件 <select class="part-picker" aria-label="查看或突出显示部件"><option value="-1">全部部件</option></select></label><span>点选识别 · 拖动旋转 · 双指缩放</span></div></div>';}
 function projectAward(id){
   return id==='longpack-anniversary-badges'?'<span data-award></span>':'';
@@ -297,7 +301,7 @@ function gallery(kind){
     '<h1>'+(cats[kind]||'全部作品')+'</h1><p>'+(categoryNotes[kind]||'按类别浏览，或按项目名称、文件格式搜索。')+'</p></header>' +
     '<nav class="filter" aria-label="作品分类">'+[['','全部作品'],...Object.entries(cats)].map(([k,t])=>'<a data-kind="'+k+'" '+
       (kind===k?'class="sel" aria-current="page"':'')+' href="'+link(galleryPath(k))+'">'+(kind===k?'<svg class="filter-check" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"> <g> <path d="M2.75 8.5 L6.25 12 L13.25 4.5"/> </g> </svg>':'')+t+' <small>'+byKind(k).length+'</small></a>').join('')+'</nav>'+
-    '<div class="archive-tools" hidden><label for="archive-query">搜索作品</label><div class="archive-field"><svg class="search-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"> <g> <circle cx="7" cy="7" r="4.75"/> <line x1="10.375" y1="10.375" x2="13.75" y2="13.75"/> </g> </svg><input id="archive-query" type="search" placeholder="项目名、材料或格式，如 STEP" autocomplete="off"></div><button type="button" data-clear hidden>清空</button><span class="result-count" role="status" aria-live="polite"></span></div>' +
+    '<noscript><style>.archive-tools[data-pending]{display:none!important}</style></noscript><div class="archive-tools" data-pending inert aria-busy="true"><label for="archive-query">搜索作品</label><div class="archive-field"><svg class="search-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"> <g> <circle cx="7" cy="7" r="4.75"/> <line x1="10.375" y1="10.375" x2="13.75" y2="13.75"/> </g> </svg><input id="archive-query" type="search" placeholder="项目名、材料或格式，如 STEP" autocomplete="off"></div><button type="button" data-clear hidden>清空</button><span class="result-count" role="status" aria-live="polite">共 <span class="rolling-number">'+visible.length+'</span> 项作品</span></div>' +
     (kind==='software'?codingShowcase():kind?'':selectedWork()+codingShowcase())+'<div class="archive-results">'+sections+'</div><div class="no-results" hidden><strong>没有找到匹配的作品</strong><p>可以缩短关键词，或切换到「全部作品」查找。</p></div></section>';
 }
 
@@ -497,7 +501,10 @@ function attachArchive(main) {
   const pageURL = new URL(location.href);
   const params = OFFLINE ? new URLSearchParams(pageURL.hash.split('?')[1]) : pageURL.searchParams;
   input.value=params.get('q')||'';
-  panel.hidden=false;
+  const revealed=panel.hasAttribute('data-pending')&&!document.documentElement.hasAttribute('data-starting');
+  panel.removeAttribute('inert');
+  panel.removeAttribute('data-pending');
+  panel.removeAttribute('aria-busy');
   function update(save){
     const raw=input.value.trim(),words=raw.split(/\s+/).map(compact).filter(Boolean);
     const types=words.map(canonical).filter(word=>formats.has(word));
@@ -512,12 +519,12 @@ function attachArchive(main) {
         if(!row.hidden)n++;
       }
       group.node.hidden=n===0;
-      group.node.querySelector('.group-count').textContent=n+' 项';
+      setRollingCount(group.node.querySelector('.group-count'),'',n,' 项',save);
       found+=n;
     }
     clear.hidden=!input.value;
     for(const section of featuredSections)section.hidden=Boolean(raw);
-    count.textContent=(raw?'找到 ':'共 ')+found+' 项作品';
+    setRollingCount(count,raw?'找到 ':'共 ',found,' 项作品',save||revealed);
     main.querySelector('.no-results').hidden=found!==0;
     const query=new URLSearchParams();
     if(raw)query.set('q',raw);
@@ -558,10 +565,12 @@ function attachStackDemo(main){
   const slider=main.querySelector('[data-stack-count]');
   if(!slider)return;
   slider.disabled=false;
+  const total=main.querySelector('[data-stack-total]');
+  setRollingCount(total,'',Number(slider.value),' 张',false);
   slider.oninput=()=>{
     const n=Number(slider.value),groups=Array(Math.floor(n/30)).fill(30);
     if(n%30)groups.push(n%30);
-    main.querySelector('[data-stack-total]').textContent=n+' 张';
+    setRollingCount(total,'',n,' 张');
     main.querySelector('.stack-result').textContent=groups.length+' 叠：'+groups.join(' + ')+' 张';
   };
 }
@@ -2792,7 +2801,13 @@ function attachResumeRail(nav){
       if(onBar)items[i].click();
     }
   },opts);
-  for(const type of ['pointercancel','lostpointercapture'])nav.addEventListener(type,e=>{if(e.pointerId===drag?.id)cancel()},opts);
+  // Touch starts with implicit capture on the icon beneath the finger.
+  // Its loss bubbles here when capture transfers to the rail mid-drag.
+  nav.addEventListener('pointercancel',e=>{if(e.pointerId===drag?.id)cancel()},opts);
+  nav.addEventListener('lostpointercapture',e=>{
+    if(e.target===nav&&e.pointerId===drag?.id)cancel();
+  },opts);
+  window.addEventListener('pointerup',e=>{if(e.pointerId===drag?.id)cancel()},opts);
   nav.addEventListener('dragstart',e=>e.preventDefault(),{signal:events.signal});
   nav.addEventListener('click',e=>{
     if(e.isTrusted&&e.detail&&performance.now()<blockClick){e.preventDefault();e.stopImmediatePropagation();return;}
@@ -2826,6 +2841,88 @@ function attachResumeRail(nav){
     events.abort();bounds.disconnect();clearTimeout(release);
     cancelAnimationFrame(frame);cancelAnimationFrame(reading);lens.remove();
   };
+}
+
+// Keep one final, accessible number in the DOM. Only the two painted lines roll.
+const rollingCounts=new WeakMap();
+function setRollingCount(node,before,n,after,animate=true){
+  const previous=rollingCounts.get(node);
+  if(previous?.n===n&&previous.before===before)return;
+  previous?.stop();
+  const from=previous?.value??(animate?0:n);
+  const number=document.createElement('span');
+  number.className='rolling-number';
+  number.textContent=String(n);
+  node.replaceChildren(before,number,after);
+  const motion=matchMedia('(prefers-reduced-motion:reduce)');
+  let frame;
+  function stop(){
+    state.value=n;
+    cancelAnimationFrame(frame);
+    motion.removeEventListener('change',stop);
+    number.removeAttribute('data-rolling');
+    reel.remove();
+  }
+  const reel=document.createElement('span');
+  const state={before,n,value:from,stop};
+  rollingCounts.set(node,state);
+  if(!animate||n===from||motion.matches||node.closest('[hidden]')){
+    state.value=n;return;
+  }
+  motion.addEventListener('change',stop,{once:true});
+  const duration=Math.min(720,400+Math.sqrt(Math.abs(n-from))*36);
+  const start=performance.now();
+  function render(now){
+    if(!number.isConnected||motion.matches||document.hidden||now>=start+duration){
+      state.value=n;stop();return;
+    }
+    const p=Math.max(0,(now-start)/duration);
+    state.value=n+(from-n)*(1-p)**3;
+    const floor=Math.floor(state.value);
+    reel.dataset.a=floor;reel.dataset.b=floor+1;
+    reel.style.setProperty('--roll',((floor-state.value)*100).toFixed(2)+'%');
+    frame=requestAnimationFrame(render);
+  }
+  reel.setAttribute('aria-hidden','true');
+  number.append(reel);
+  number.dataset.rolling='';
+  render(start);
+}
+
+// Reflected only while bytes for a real image are outstanding. The image itself
+// reserves the final space, so removing the shimmer cannot move its neighbours.
+function markPendingImages(main){
+  for(const pic of main.querySelectorAll('img[data-art]')){
+    if(pic.complete)continue;
+    const clear=()=>{
+      pic.removeAttribute('data-pending');
+      pic.removeEventListener('load',clear);
+      pic.removeEventListener('error',clear);
+    };
+    pic.setAttribute('data-pending','');
+    pic.addEventListener('load',clear);
+    pic.addEventListener('error',clear);
+  }
+}
+
+// Hash routes share one document in the standalone copy. Native navigation on the
+// hosted site uses the same pair of CSS transforms without intercepting links.
+let routeChange;
+function advancePage(mount){
+  routeChange?.skipTransition();
+  if(document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches){
+    mount();return;
+  }
+  if(!document.startViewTransition){
+    mount();
+    document.querySelector('main').animate?.([{transform:'translateX(12%)',opacity:.35},{transform:'none',opacity:1}],
+      {duration:260,easing:'cubic-bezier(.2,.7,.25,1)'});
+    return;
+  }
+  const transition=document.startViewTransition(mount);
+  routeChange=transition;
+  transition.ready.catch(()=>{});
+  transition.finished.then(()=>{if(routeChange===transition)routeChange=null});
 }
 
 function setupResumeJumps(section) {
@@ -3231,6 +3328,7 @@ function attachCardStacks(main){
      categoryObserver.observe(strip);
    }
    attachDesignViews(main);
+   markPendingImages(main);
    const v=main.querySelector('.viewer');if(v)dispose=attachViewer(v,v.dataset.model);
    const cover=main.querySelector('.editorial-cover');if(cover){
      const stopIntroFilm=prepareCover(cover);
@@ -3328,7 +3426,9 @@ function attachCardStacks(main){
    for(const ph of main.querySelectorAll('.photos')){const bar=ph.querySelector('.gallery-tools');bar.hidden=false;const figs=[...ph.querySelectorAll('figure')];figs.forEach((f,i)=>f.hidden=i!==0);bar.onclick=e=>{let btn=e.target.closest('[data-photo]');if(!btn)return;let ix=Number(btn.dataset.photo);figs.forEach((f,i)=>f.hidden=i!==ix);bar.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===ix)));};}
    if(!first){window.scrollTo({top:route==='/'?(history.state?.homeOffset||0):0,behavior:'instant'});main.focus({preventScroll:true});}}
    if(OFFLINE)window.addEventListener('hashchange',()=>{
-     if(document.readyState!=='loading' && routeNow()!==route)mount(false);
+     if(document.readyState!=='loading' && routeNow()!==route)advancePage(()=>{
+       if(routeNow()!==route)mount(false);
+     });
    });
    document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();};
    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.querySelector('nav.open')){closeMenu();header.querySelector('.menu').focus();}});
