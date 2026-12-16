@@ -3210,8 +3210,12 @@ function attachChapterCovers(main){
       const open=reduced.matches||!entry.travel?1:Math.max(0,Math.min(1,(entry.end-y)/entry.travel));
       if(entry.open===open)continue;
       if((entry.open<1)!==(open<1))entry.cover.toggleAttribute('data-folded',open<1);
-      entry.open=open;
+      // After a long jump the section can wake one frame before its
+      // view timeline. Supply the correct resting pose for that first paint.
+      // Between endpoints only the compositor changes the transforms.
       if(!nativeFold)entry.cover.style.setProperty('--open',open.toFixed(4));
+      else if((entry.open===0)!==(open===0))entry.cover.style.setProperty('--open',open===0?'0':'1');
+      entry.open=open;
     }
   }
   function measure(){
@@ -3234,7 +3238,9 @@ function attachChapterCovers(main){
     draw();
   }
   function schedule(){
-    if(!frame&&!reduced.matches)frame=requestAnimationFrame(draw);
+    if(reduced.matches)return;
+    if(nativeFold)draw();
+    else if(!frame)frame=requestAnimationFrame(draw);
   }
   flow.setAttribute('data-chapters','');
   // Keep off-screen chapters out of pre-paint without guessing their
