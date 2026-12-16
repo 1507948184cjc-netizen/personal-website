@@ -4342,7 +4342,7 @@ html:has(#intro-film[open]) {overflow:hidden}
   #main .chapter-panel::before {content:none}
 }
 
-/* The rail is a single moulded surface. The four controls are transparent,
+/* The rail is a single moulded surface. The five controls are transparent,
    stationary hit targets. R 26, 1px rim + 3px reveal, inner radius 22. */
 @media screen {
   html[data-theme] body #main .home-resume .resume-bar .resume-jumps {
@@ -4351,8 +4351,8 @@ html:has(#intro-film[open]) {overflow:hidden}
     --rim:#ffffffef;--track-shade:#3b678b2b;--light-band:#ffffff99;
     --lens-top:#d2efffe0;--lens-middle:#a9d5ffc2;--lens-low:#91c0f4bf;
     --lens-rim:#4384c6a3;--lens-floor:#2878c044;--lens-shadow:#264c7852;
-    position:relative;top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-    flex:0 1 clamp(456px,42vw,576px);box-sizing:border-box;min-width:0;
+    position:relative;top:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    flex:0 1 clamp(558px,52vw,688px);box-sizing:border-box;min-width:0;
     gap:8px;padding:3px;margin:4px 0;border:1px solid var(--track-line);height:60px;
     border-radius:26px;
     corner-shape:superellipse(1.55);
@@ -4398,11 +4398,14 @@ html:has(#intro-film[open]) {overflow:hidden}
   #main .resume-jumps:not(:has(.orbit-marker)) button:first-child {color:var(--picked)}
   @media (max-width:700px) {
     html[data-theme] body #main .home-resume .resume-bar .resume-jumps {
-      flex:1;gap:clamp(7px,2vw,10px);
+      flex:1;gap:7px;
     }
     html[data-theme] body #main .home-resume .resume-bar .resume-jumps :is(a,button) {
       gap:2px;line-height:1.25;
     }
+  }
+  @media (max-width:390px) {
+    html[data-theme] body #main .home-resume .resume-bar .resume-jumps :is(a,button){font-size:clamp(11px,3.3vw,12px)}
   }
   @media (max-width:365px) {
     html[data-theme] body #main .home-resume .resume-bar .resume-jumps {height:58px}

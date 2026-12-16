@@ -96,7 +96,7 @@ function home(){
   const fields={__HERO_BG__:asset('orbit-sky'),__FILM_TALL_POSTER__:asset('hero-rigid-tall-poster'),__FILM_WIDE_POSTER__:asset('hero-rigid-wide-poster'),__RIG_TALL_PLATE__:asset('hero-rigid-tall-plate'),__RIG_WIDE_PLATE__:asset('hero-rigid-wide-plate'),__NAME__:'陈嘉琛'};
   return template.replace(/__([A-Z_]+)__/g,token=>fields[token]||token)+
     '<div class="home-resume" id="home-resume" tabindex="-1" aria-label="个人履历"><div class="wrap cv-page about-resume">'+
-    '<div class="resume-bar"><nav class="resume-jumps" aria-label="首页内容"><button type="button" data-scroll-resume="experience">个人简介</button>'+
+    '<div class="resume-bar"><nav class="resume-jumps" aria-label="首页内容"><button type="button" data-scroll-resume="main">首页</button><button type="button" data-scroll-resume="experience">个人简介</button>'+
     '<button type="button" data-scroll-resume="projects">代表项目</button><button type="button" data-scroll-resume="tools">工程工具</button>'+
     '<a href="'+link('/works/')+'">全部作品 ↗</a></nav></div>'+
     '<div class="resume-flow">'+resumeCards(true)+workWall()+careerProjects()+
@@ -2670,7 +2670,7 @@ function renderAlbumPhotos({photos,travel,node,remove,thumbnail,restore}){
   return dispose;
 }
 
-// One moving lens over four native controls. Moving the lens never moves a hit target.
+// One moving lens over five native controls. Moving the lens never moves a hit target.
 function attachResumeRail(nav){
   const items=[...nav.querySelectorAll('button,a')];
   const sections=items.map(item=>document.getElementById(item.dataset.scrollResume)).filter(Boolean);
@@ -2934,7 +2934,7 @@ function advancePage(mount){
 }
 
 function setupResumeJumps(section) {
-  const labels = {tools:'settings',projects:'folder',experience:'user'};
+  const labels = {main:'home',tools:'settings',projects:'folder',experience:'user'};
   for (const item of section.querySelectorAll('.resume-jumps :is(a,button)')) {
     const name = labels[item.dataset.scrollResume] || 'search';
     item.textContent = item.textContent.replace(' ↗','');
@@ -3461,8 +3461,11 @@ function attachCardStacks(main){
    function start(){
      // Late scripts must not push someone already reading back up to the cover.
      const reading=root.hasAttribute('data-reading') && !root.hasAttribute('data-starting');
-     const resume=reading && main.querySelector('.home-resume');
+     const preview=main.querySelector('.editorial-cover[data-preview]');
+     const resume=reading && (!preview || window.scrollY>0) && main.querySelector('.home-resume');
      const resumeTop=resume && resume.getBoundingClientRect().top;
+     preview?.querySelector('.preview-entry')?.remove();
+     preview?.removeAttribute('data-preview');
      root.removeAttribute('data-plain');
      root.removeAttribute('data-fast-cover');
      root.removeAttribute('data-reading');
