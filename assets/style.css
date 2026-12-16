@@ -4268,7 +4268,7 @@ html:has(#intro-film[open]) {overflow:hidden}
   html[data-theme] body #main .resume-flow :is(#projects .case-card,#tools .coding-card,.cv-card,.hobby-scenes>figure) {
     --edge-accent:transparent;
     border-color:var(--chapter-rim);
-    border-top-color:color-mix(in srgb,var(--chapter-rim) 26%,var(--pane-bright));
+    border-top-color:color-mix(in srgb,var(--chapter-rim) 52%,var(--pane-bright));
     box-shadow:none;
   }
   html[data-theme] body #main .resume-flow :is(#projects .case-card,#tools .coding-card,.cv-card) {
@@ -4276,7 +4276,7 @@ html:has(#intro-film[open]) {overflow:hidden}
     background:
       linear-gradient(180deg,transparent 2px,var(--edge-accent) 24px,var(--edge-accent) calc(100% - 24px),transparent calc(100% - 2px)) left center / 3px 100% no-repeat border-box,
       linear-gradient(90deg,var(--chapter-rim),var(--chapter-rim)) left center / 1px 100% no-repeat border-box,
-      linear-gradient(180deg,var(--pane-shine),transparent 4px,transparent calc(100% - 3px),var(--pane-shine)),
+      linear-gradient(180deg,var(--pane-bright),transparent 1.5px,transparent calc(100% - 3px),var(--pane-shine)),
       linear-gradient(113deg,transparent 3%,var(--pane-shine) 18%,transparent 37% 80%,var(--pane-shine)),
       linear-gradient(178deg,var(--pane-wash),var(--pane-centre,transparent) 55%,var(--pane-foot)) var(--pane-body);
   }
@@ -4284,7 +4284,9 @@ html:has(#intro-film[open]) {overflow:hidden}
     --edge-accent:var(--stripe);
   }
   html[data-theme] body #main .resume-flow :is(#projects .case-card,#tools .coding-card,.cv-card,.hobby-scenes>figure):is([data-covered-node],[data-stack-rim]) {
-    background:linear-gradient(115deg,var(--pane-shine),transparent 48%,var(--pane-shine)) var(--pane-body);
+    background:
+      linear-gradient(90deg,var(--chapter-rim),var(--chapter-rim)) left center / 1px 100% no-repeat border-box,
+      linear-gradient(115deg,var(--pane-shine),transparent 48%,var(--pane-shine)) var(--pane-body);
     border-inline-start-color:transparent;
   }
   @media(hover:hover) {
@@ -4398,7 +4400,7 @@ html:has(#intro-film[open]) {overflow:hidden}
 /* The spacer crosses the pin line once per fold. Bind only composited
    transforms and opacity to its exit, keeping the scroll direction reversible. */
 @media screen and (prefers-reduced-motion:no-preference) {
-  #main .resume-flow > [data-chapter][data-measured] {
+  #main .resume-flow [data-measured] {
     content-visibility:auto;
     overflow-clip-margin:12px;
   }

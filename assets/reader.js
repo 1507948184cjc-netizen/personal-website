@@ -2430,11 +2430,14 @@ function attachWorkMotion(main){
   const activeCards=new MutationObserver(refresh);
   for(const [img,{card}] of previews){
     observer?.observe(img);
-    activeCards.observe(card,{attributeFilter:['data-current-stack']});
+    activeCards.observe(card,{attributeFilter:['data-current-stack','data-stack-rim']});
   }
   // A jump can finish before the observer has registered its first change.
   refresh();
-  for(const type of ['scroll','resize','focusin','focusout'])window.addEventListener(type,schedule,{passive:true});
+  // Intersection and stack-state changes cover both directions. No second
+  // scroll loop needs to read layout just after the clipping path is written.
+  const triggers=['resize','focusin','focusout'];
+  for(const type of triggers)window.addEventListener(type,schedule,{passive:true});
   document.addEventListener('visibilitychange',refresh);
   function onPreference(){manual=null;labelToggle();refresh();}
   preference.addEventListener('change',onPreference);
@@ -2442,7 +2445,7 @@ function attachWorkMotion(main){
     observer?.disconnect();
     activeCards.disconnect();
     cancelAnimationFrame(frame);
-    for(const type of ['scroll','resize','focusin','focusout'])window.removeEventListener(type,schedule);
+    for(const type of triggers)window.removeEventListener(type,schedule);
     document.removeEventListener('visibilitychange',refresh);
     preference.removeEventListener('change',onPreference);
     if(toggle)toggle.onclick=null;
@@ -3237,13 +3240,13 @@ function attachChapterCovers(main){
   // Keep off-screen chapters out of pre-paint without guessing their
   // heights. Intrinsic block size is the content box, excluding borders and
   // padding. Re-measure at breakpoints before the browser can skip a subtree.
-  const sections=flow.querySelectorAll(':scope > [data-chapter]');
+  const sections=flow.querySelectorAll(':scope > [data-chapter],#projects .packaging-cases,#tools .coding-grid');
   const reserves=CSS.supports('content-visibility:auto')&&CSS.supports('contain-intrinsic-block-size: auto 1px')
     ? new ResizeObserver(entries=>{
       for(const {target,contentRect} of entries){
         if(!contentRect.height)continue;
         target.style.containIntrinsicBlockSize='auto '+contentRect.height+'px';
-        target.setAttribute('data-measured','');
+        if(!target.hasAttribute('data-measured'))target.setAttribute('data-measured','');
       }
     }):null;
   function reset(){
