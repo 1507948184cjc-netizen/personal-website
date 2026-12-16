@@ -3923,6 +3923,14 @@ html:has(#intro-film[open]) {overflow:hidden}
     --glass-base:#ffd47add;--glass-top:#fff9dc;--glass-floor:#fdb44359;--glass-text:#261704;
     --glass-lip:#fffdeb;--glass-edge:#fff5c8df;--glass-low:#794920;--glass-deep:#be65172d;--glass-line:#ffedb79e;
   }
+  html[data-theme] body #main .editorial-cover .cover-tools .planet-gate {
+    --glass-base:#73ddcfed;--glass-top:#d6fff5;--glass-floor:#16a8bd70;--glass-text:#042a34;
+    --glass-lip:#eefffb;--glass-edge:#c4fff1e0;--glass-low:#125265;--glass-deep:#008ba63b;--glass-line:#9dfff1b0;
+    --glass-spot:#e0fffa80;--glass-chroma:#68c8ff35;
+    color:var(--glass-text);text-shadow:none;
+  }
+  /* Keep the dark label readable under the moving foil reflection. */
+  #main .editorial-cover .cover-tools .planet-gate.foil-key[data-lit]::after {opacity:.26}
   html[data-theme] body #main .home-resume .resume-jumps :is(a,button){
     --glass-base:#a5c8e70b;--glass-top:#ffffff21;--glass-floor:#adbfd71a;
     --glass-line:#6b92b03b;--glass-deep:#5786bc15;
