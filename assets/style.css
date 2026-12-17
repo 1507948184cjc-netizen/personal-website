@@ -2507,15 +2507,15 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   html[data-theme="dark"] #main .editorial-cover .cover-veil {background:#0208109c}
   #main .editorial-cover:not(.crew-view) .orbit-heading {top:12.3%}
   #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {
-    font-size:clamp(14px,1.24vw,22px);letter-spacing:.26em;margin-bottom:1.45svh;
-    font-weight:850;font-style:italic;color:#b8d9ff;
+    font-size:clamp(13px,1.05vw,16px);letter-spacing:.22em;margin-bottom:1.5svh;
+    font-weight:600;color:#daebff;
   }
   #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {
-    font:normal 800 clamp(30px,min(5.35vw,8.8svh),108px)/1.16 var(--sans);
-    text-shadow:0 2px 28px #6da8eb45;letter-spacing:.015em;white-space:nowrap;
+    font-family:var(--sans);font-size:clamp(48px,min(9.5vw,12.4svh),172px);
+    text-shadow:0 2px 28px #6da8eb45;letter-spacing:-.04em;
   }
   #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {
-    font-size:clamp(15px,min(1.55vw,2.4svh),24px);margin-top:1.45svh;
+    font-size:clamp(15px,1.25vw,20px);margin-top:1.3svh;font-weight:550;letter-spacing:.08em;
   }
   #main .editorial-cover .cover-tools .tracking-toggle {
     background:#0a1b32d9;border-color:#d8eaff61;backdrop-filter:blur(14px);border-radius:999px;corner-shape:round;
@@ -2747,7 +2747,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .resume-end :is(button,a) {font-size:clamp(14px,3.85vw,16px);gap:4px}
   #main .resume-end svg {width:16px;height:16px}
   #main .editorial-cover:not(.crew-view) .orbit-heading {top:clamp(76px,10svh,102px)}
-  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {font-size:clamp(28px,7.25vw,50px)}
+  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {font-size:clamp(45px,14vw,75px)}
   #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {letter-spacing:.12em;margin-bottom:12px}
   #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {letter-spacing:.035em;margin-top:10px}
   #main .home-resume .resume-jumps {grid-template-columns:repeat(4,minmax(0,1fr));flex:1;gap:0;padding:5px 0}
@@ -2812,15 +2812,15 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .editorial-cover:not(.crew-view) {height:100svh;min-height:490px}
   #main .editorial-cover:not(.crew-view) .orbit-heading {top:max(calc(var(--sky-top) + 54px),clamp(68px,12svh,108px))}
   #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {
-    /* The nine-character title must stay above the hairline even with a top inset. */
-    font-size:clamp(26px,min(9.5vw,6svh,29svh - var(--sky-top) - 99px),62px);
+    /* Reserve 54px for the mast and 52px for the two lines around the name. */
+    font-size:clamp(42px,min(14vw,9svh,32svh - var(--sky-top) - 106px),75px);
   }
 }
 @media screen and (orientation:landscape) and (max-height:600px) {
   #main .editorial-cover:not(.crew-view) {height:100svh;min-height:320px}
   #main .editorial-cover {--sky-top:max(6px,env(safe-area-inset-top))}
   #main .editorial-cover:not(.crew-view) .orbit-heading {top:17%}
-  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {font-size:clamp(23px,min(5vw,7.5svh),44px)}
+  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {font-size:clamp(32px,8svh,46px)}
   #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {display:none}
   #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {font-size:14px;margin-top:6px}
   #main .editorial-cover .cover-tools {bottom:max(10px,env(safe-area-inset-bottom))}
@@ -2888,12 +2888,11 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     background:#12253b99;line-height:1.2;font-size:15px;font-weight:640;text-decoration:none;
   }
   #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {
-    color:#e0eeff;font-weight:650;letter-spacing:.045em;white-space:nowrap;
+    color:#fff;font-weight:700;letter-spacing:.055em;white-space:nowrap;
   }
-  @media (max-width:700px) {
-    #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {
-      font-size:clamp(13px,min(3.9vw,4.2svh),18px);letter-spacing:.005em;
-    }
+  #main .orbit-subtitle span {
+    font-size:.82em;color:#c8dcf5;font-weight:500;
+    border-right:1px solid #c8dcf583;padding-right:.85em;margin-right:.85em;
   }
   #main .profile-overview {
     display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
@@ -3770,8 +3769,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .editorial-cover .intro-play small {
     display:inline-flex;align-items:center;gap:4px;font:600 .78em/1 var(--sans);letter-spacing:.01em;color:inherit;font-variant-numeric:tabular-nums;
   }
-  #main .editorial-cover .intro-play small svg {width:11px;height:11px}
-  #main .editorial-cover .intro-play:not([data-intro-glow]) small svg {visibility:hidden}
+  #main .editorial-cover .intro-play small::before {content:"·";width:11px;text-align:center}
 }
 @media screen and (min-width:701px) and (max-width:989px) {
   #main .editorial-cover .sky-header .intro-play {padding-inline:7px 13px}
@@ -3796,7 +3794,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {margin-top:7px}
 }
 @media screen and (max-width:700px) {
-  #main .editorial-cover .intro-play small svg {display:none}
+  #main .editorial-cover .intro-play small::before {display:none}
   #main .editorial-cover .cover-tools:has(.intro-play) {grid-template-columns:max-content 1fr;gap:9px 6px}
   #main .editorial-cover .cover-tools .intro-launch {grid-area:1/1}
   #main .editorial-cover .cover-tools .intro-play {
@@ -3934,7 +3932,7 @@ html:has(#intro-film[open]) {overflow:hidden}
     --glass-lip:#fffdeb;--glass-edge:#fff5c8df;--glass-low:#794920;--glass-deep:#be65172d;--glass-line:#ffedb79e;
   }
   html[data-theme] body #main .editorial-cover .cover-tools .planet-gate {
-    --glass-base:#73ddcfed;--glass-top:#d6fff5;--glass-floor:#16a8bd70;--glass-text:#042a34;
+    --glass-base:#73ddcfbf;--glass-top:#d6fff5d9;--glass-floor:#16a8bd54;--glass-text:#021e27;
     --glass-lip:#eefffb;--glass-edge:#c4fff1e0;--glass-low:#125265;--glass-deep:#008ba63b;--glass-line:#9dfff1b0;
     --glass-spot:#e0fffa80;--glass-chroma:#68c8ff35;
     color:var(--glass-text);text-shadow:none;
