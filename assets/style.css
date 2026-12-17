@@ -2507,15 +2507,15 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   html[data-theme="dark"] #main .editorial-cover .cover-veil {background:#0208109c}
   #main .editorial-cover:not(.crew-view) .orbit-heading {top:12.3%}
   #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {
-    font-size:clamp(13px,1.05vw,16px);letter-spacing:.22em;margin-bottom:1.5svh;
-    font-weight:600;color:#daebff;
+    font-size:clamp(14px,1.24vw,22px);letter-spacing:.26em;margin-bottom:1.45svh;
+    font-weight:850;font-style:italic;color:#b8d9ff;
   }
   #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {
-    font-family:var(--sans);font-size:clamp(48px,min(9.5vw,12.4svh),172px);
-    text-shadow:0 2px 28px #6da8eb45;letter-spacing:-.04em;
+    font:normal 800 clamp(30px,min(5.35vw,8.8svh),108px)/1.16 var(--sans);
+    text-shadow:0 2px 28px #6da8eb45;letter-spacing:.015em;white-space:nowrap;
   }
   #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {
-    font-size:clamp(15px,1.25vw,20px);margin-top:1.3svh;font-weight:550;letter-spacing:.08em;
+    font-size:clamp(15px,min(1.55vw,2.4svh),24px);margin-top:1.45svh;
   }
   #main .editorial-cover .cover-tools .tracking-toggle {
     background:#0a1b32d9;border-color:#d8eaff61;backdrop-filter:blur(14px);border-radius:999px;corner-shape:round;
@@ -2747,7 +2747,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .resume-end :is(button,a) {font-size:clamp(14px,3.85vw,16px);gap:4px}
   #main .resume-end svg {width:16px;height:16px}
   #main .editorial-cover:not(.crew-view) .orbit-heading {top:clamp(76px,10svh,102px)}
-  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {font-size:clamp(45px,14vw,75px)}
+  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {font-size:clamp(28px,7.25vw,50px)}
   #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {letter-spacing:.12em;margin-bottom:12px}
   #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {letter-spacing:.035em;margin-top:10px}
   #main .home-resume .resume-jumps {grid-template-columns:repeat(4,minmax(0,1fr));flex:1;gap:0;padding:5px 0}
@@ -2812,15 +2812,15 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .editorial-cover:not(.crew-view) {height:100svh;min-height:490px}
   #main .editorial-cover:not(.crew-view) .orbit-heading {top:max(calc(var(--sky-top) + 54px),clamp(68px,12svh,108px))}
   #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {
-    /* Reserve 54px for the mast and 52px for the two lines around the name. */
-    font-size:clamp(42px,min(14vw,9svh,32svh - var(--sky-top) - 106px),75px);
+    /* The nine-character title must stay above the hairline even with a top inset. */
+    font-size:clamp(26px,min(9.5vw,6svh,29svh - var(--sky-top) - 99px),62px);
   }
 }
 @media screen and (orientation:landscape) and (max-height:600px) {
   #main .editorial-cover:not(.crew-view) {height:100svh;min-height:320px}
   #main .editorial-cover {--sky-top:max(6px,env(safe-area-inset-top))}
   #main .editorial-cover:not(.crew-view) .orbit-heading {top:17%}
-  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {font-size:clamp(32px,8svh,46px)}
+  #main .editorial-cover:not(.crew-view) .orbit-heading .portrait-name {font-size:clamp(23px,min(5vw,7.5svh),44px)}
   #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {display:none}
   #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {font-size:14px;margin-top:6px}
   #main .editorial-cover .cover-tools {bottom:max(10px,env(safe-area-inset-bottom))}
@@ -2888,11 +2888,12 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     background:#12253b99;line-height:1.2;font-size:15px;font-weight:640;text-decoration:none;
   }
   #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {
-    color:#fff;font-weight:700;letter-spacing:.055em;white-space:nowrap;
+    color:#e0eeff;font-weight:650;letter-spacing:.045em;white-space:nowrap;
   }
-  #main .orbit-subtitle span {
-    font-size:.82em;color:#c8dcf5;font-weight:500;
-    border-right:1px solid #c8dcf583;padding-right:.85em;margin-right:.85em;
+  @media (max-width:700px) {
+    #main .editorial-cover:not(.crew-view) .orbit-heading .orbit-subtitle {
+      font-size:clamp(13px,min(3.9vw,4.2svh),18px);letter-spacing:.005em;
+    }
   }
   #main .profile-overview {
     display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
@@ -2911,6 +2912,13 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     font-size:clamp(14px,1.12vw,16px);margin:10px 0 0;
     color:var(--mid);line-height:1.55;text-wrap:pretty;
   }
+  #main .profile-goal {
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:16px 0 0;
+    color:var(--text);font-size:clamp(14px,1.12vw,17px);line-height:1.55;
+  }
+  #main .profile-goal strong,#main .proof-list .proof-title {color:var(--accent);font-weight:730}
+  #main .profile-goal small {font-size:.92em;color:var(--mid)}
+  #main .profile-goal span {flex-basis:100%;font-weight:600;text-wrap:balance}
   #main .profile-intro .profile-bio {
     font-size:clamp(16px,1.26vw,18px);margin:18px 0 22px;
     color:var(--text);max-width:29em;line-height:1.85;text-wrap:pretty;
@@ -2925,7 +2933,9 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   }
   #main .profile-actions svg {width:18px;height:18px}
   #main .proof-list {display:grid;align-content:center;min-width:0}
-  #main .proof-list .sku-count {white-space:nowrap}
+  #main .proof-list .proof-title {grid-column:1/-1;font-size:clamp(16px,1.22vw,19px)}
+  #main .proof-list a strong {text-wrap:balance}
+  #main .proof-list strong span {white-space:nowrap;font-variant-numeric:tabular-nums}
   #main .proof-list a {
     display:grid;align-items:center;min-width:0;
     grid-template-columns:clamp(90px,9vw,124px) minmax(0,1fr) 22px;
@@ -2962,7 +2972,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .profile-overview {grid-template-columns:minmax(0,1fr);gap:20px}
   #main .profile-intro .profile-bio {max-width:none;margin:12px 0 16px;line-height:1.7}
   #main .proof-list a {grid-template-columns:88px minmax(0,1fr) 18px;gap:13px;padding:12px 0}
-  #main .proof-list a:first-child {border-top:1px solid var(--line)}
+  #main .proof-list .proof-title {margin-bottom:5px}
 }
 @media screen and (max-width:700px) {
   #main .sky-header .cover-cv {
@@ -2984,7 +2994,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 @media screen and (max-width:360px) {
   #main .sky-header .cover-cv {font-size:13px;padding-inline:8px}
   #main .sky-header .cover-cv svg {display:none}
-  #main .profile-intro .profile-degree {font-size:13px}
+  #main .profile-intro .profile-degree,#main .profile-goal {font-size:13px}
   #main .proof-list a {grid-template-columns:60px minmax(0,1fr) 16px;gap:9px}
   #main .profile-actions {gap:5px 14px}
 }
@@ -3720,8 +3730,8 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 }
 @media screen and (max-width:375px) {
   body.resume-page #main .profile-art {height:128px}
-  body.resume-page #main .profile-intro .profile-degree {max-width:65%;text-wrap:wrap}
-  body.resume-page #main .proof-list a strong:has(.sku-count) .sku-count {display:block}
+  body.resume-page #main .profile-intro .profile-degree {max-width:69%;text-wrap:wrap}
+  body.resume-page #main .profile-goal span {font-size:clamp(12px,3.72vw,13px);letter-spacing:-.02em}
   body.resume-page #main .proof-list a {grid-template-columns:58px minmax(0,1fr) 16px;gap:9px}
   body.resume-page #main .proof-list a img {aspect-ratio:1}
   body.resume-page #main .proof-list a small {font-size:12px}
