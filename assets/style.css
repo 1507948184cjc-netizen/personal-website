@@ -2145,6 +2145,21 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   .tool-project-workflow li {padding:20px clamp(14px,2.75vw,36px);border-inline-start:1px solid var(--line)}
   .tool-project-workflow li:first-child {padding-inline-start:0;border-inline-start:0}
   .tool-project-workflow li p {margin-top:6px}
+  .tool-project-workflow .tool-features {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    list-style:none;margin:0;padding:0;gap:32px clamp(18px,2vw,30px);
+  }
+  .tool-project-workflow .tool-features li {min-width:0;border:0;padding:0}
+  .tool-features .tool-project-view {margin-bottom:14px}
+  .tool-features .drawing-open {min-height:44px}
+  .tool-features .drawing-open>span {min-height:30px;align-content:center}
+  .tool-features li p {text-wrap:pretty}
+  @media (min-width:1140px) {
+    .tool-project-workflow .tool-features {grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media (max-width:600px) {
+    .tool-project-workflow .tool-features {grid-template-columns:1fr;gap:24px}
+  }
   .tool-project .tool-project-inspection,.tool-project .tool-screen {max-width:none}
   .tool-project .tool-project-inspection h2,.tool-project .tool-screen h2 {margin-bottom:20px}
   .tool-project .tool-project-inspection figure,.tool-project .tool-screen figure {margin:0;overflow:hidden}
@@ -2949,7 +2964,10 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   #main .proof-list small,#main .proof-list strong {display:block;text-wrap:pretty;line-height:1.45}
   #main .proof-list small {color:var(--mid);font-size:14px;font-weight:550}
   #main .proof-list strong {margin-top:5px;font-weight:670;font-size:clamp(16px,1.32vw,19px)}
-  #main .proof-list svg {width:20px;height:20px;color:var(--accent)}
+  #main .proof-list svg {width:100%;max-width:20px;height:auto;color:var(--accent)}
+  html[data-theme="dark"] #main .home-resume .proof-list a>span {
+    text-shadow:0 1px 3px #041428ed,0 0 9px #041428af;
+  }
   #main .cv-jobs .job-tasks {grid-column:2;margin:6px 0 0;display:grid;gap:10px}
   #main .cv-jobs .job-tasks div {display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px}
   #main .cv-jobs .job-tasks :is(dt,dd) {font-size:var(--type-body);margin:0;line-height:1.72}
@@ -3015,9 +3033,24 @@ body:has(.drawing-dialog[open]){overflow:hidden}
     text-decoration-color:currentColor;text-underline-offset:4px;
   }
   #main [data-watch-cutt] svg {width:18px;height:18px;flex:none}
-  #main .tool-project .tool-project-hero:has([data-watch-cutt]) .project-files {margin-top:8px}
-  #main .tool-project-workflow .tool-credit {
-    max-width:50em;font-size:16px;margin:24px 0 0;line-height:1.75;color:var(--mid);
+  #main .tool-project .tool-project-hero:has([data-watch-cutt]) .project-files {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin-top:8px;
+  }
+  #main .tool-project-hero:has([data-watch-cutt]) .project-files :is(b,a:first-of-type) {grid-column:1/-1}
+  #main .tool-project-hero:has([data-watch-cutt]) .project-files a {
+    flex-direction:column;align-items:flex-start;justify-content:space-between;gap:4px;padding:9px 10px;
+  }
+  #main .tool-project-hero:has([data-watch-cutt]) .project-files a:first-of-type {flex-direction:row;align-items:center}
+  @media (max-width:375px),(min-width:861px) and (max-width:1000px) {
+    #main .tool-project-hero:has([data-watch-cutt]) .project-files a {font-size:13px;padding-inline:7px}
+    #main .tool-project-hero:has([data-watch-cutt]) .tool-project-facts > div {padding-inline:6px}
+    #main .tool-project-hero:has([data-watch-cutt]) .tool-project-facts dd {font-size:13px}
+  }
+  @media (min-width:861px) {
+    #main .tool-project-lead:has([data-watch-cutt]) .tool-project-frame {
+      min-height:100%;display:grid;grid-template-rows:auto 1fr;
+    }
+    #main .tool-project-lead:has([data-watch-cutt]) .tool-project-canvas {display:grid;align-items:center}
   }
   #main .tool-project .tool-film video {max-height:76svh;object-fit:contain}
   #main .works-page .selected-lead .selected-image img {object-fit:contain;background:#f3f6fa}
@@ -3640,7 +3673,7 @@ body:has(.drawing-dialog[open]){overflow:hidden}
   .profile-art .pawn {top:36%;right:10%;rotate:15deg}
   .profile-art .gem {bottom:12%;left:6%;rotate:10deg}
   body.resume-page #main .proof-list {
-    margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px
+    margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px
   }
   body.resume-page #main .proof-list a {
     border-radius:16px;
