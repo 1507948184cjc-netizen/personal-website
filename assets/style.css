@@ -4719,9 +4719,10 @@ html:has(#intro-film[open]) {overflow:hidden}
     animation:launch-light .86s cubic-bezier(.23,.65,.27,1) both,orbit-breathe 1.35s .86s ease-in-out infinite alternate;
     transition:filter .46s ease;
   }
-  #planet-dialog:not(.is-departing) .paper-flight::before {filter:opacity(0)}
+  #planet-dialog:not(.is-departing,.is-returning) .paper-flight::before,
+  #planet-dialog.is-returning.is-departing .paper-flight::before {filter:opacity(0)}
   #planet-dialog .paper-flight .paper-rocket {z-index:2}
-  .editorial-cover:has(#planet-dialog.is-departing) .cover-tools > :not(.planet-gate) {
+  .editorial-cover:has(#planet-dialog.is-departing:not(.is-returning)) .cover-tools > :not(.planet-gate) {
     animation:departure-away .32s cubic-bezier(.2,.75,.28,1) both;
   }
   @keyframes departure-away {to{scale:.8;opacity:0}}
