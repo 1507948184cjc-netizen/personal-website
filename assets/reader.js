@@ -239,9 +239,10 @@ function nav(route){
   const section=route.startsWith('/works/')?'/works/':route;
   const links=[['/','首页'],['/works/','全部作品'],['/about/','个人履历']].map(([path,label])=>
     '<a'+(section===path?' aria-current="'+(route===path?'page':'location')+'"':'')+' href="'+link(path)+'">'+label+'</a>').join('');
+  const printButton=route==='/about/'?'':'<button type="button" data-print class="pill">打印简历</button>';
   return '<div class="wrap top"><a class="brand" href="'+link('/')+'" aria-label="陈嘉琛交互式个人简历首页"><span class="orbital-emblem" aria-hidden="true"></span>陈嘉琛</a>'+
     '<button type="button" class="menu" aria-controls="nav" aria-expanded="false" aria-label="菜单"><span class="menu-label">菜单</span> <svg class="nav-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2.75 3.75h10.5M2.75 8h10.5M2.75 12.25h10.5"/></svg></button>'+
-    '<nav id="nav" aria-label="主导航">'+links+'</nav>'+languageControl()+(route==='/about/'?'':'<button type="button" data-print class="pill">打印简历</button>')+'</div>';
+    '<nav id="nav" aria-label="主导航">'+links+(printButton?'<button type="button" data-print class="nav-print">打印简历</button>':'')+'</nav>'+languageControl()+printButton+'</div>';
 }
 function printSheet(){
   return '<header class="print-identity">'+
