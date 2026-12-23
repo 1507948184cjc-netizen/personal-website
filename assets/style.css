@@ -4872,6 +4872,25 @@ html:has(#intro-film[open]) {overflow:hidden}
     max-width: calc(100% - var(--portrait-room));
   }
 }
+/* Keep the illustration clear of the English titles throughout the scroll animation. */
+@media screen and (max-width:800px) {
+  html[lang="en"] #main .resume-flow :is(#projects,#tools) .chapter-art {
+    right: 2.5%;
+    max-width: min(35%, calc(100% - 2 * var(--chapter-pad) - 8.65 * var(--title-size)));
+  }
+}
+@media screen and (min-width:801px) {
+  html[lang="en"] #main .resume-flow #tools .chapter-cover { --title-size: clamp(24px, 3.1vw, 40px) }
+}
+@media screen and (max-width:414px) {
+  html[lang="en"] #main #projects .chapter-cover .project-library-link [data-sketch] { display: none }
+}
+@media screen and (max-width:360px) {
+  html[lang="en"] #main .resume-flow #projects .chapter-cover {
+    --title-size: clamp(17px, 5.3vw, 19px);
+    --shrink: .9;
+  }
+}
 @media screen and (min-width:701px) {
   /* The offline résumé link also names the photo albums. Wrap the actions as a group. */
   html[lang="en"] #main .resume-end .wrap { flex-wrap: wrap; row-gap: 12px }
