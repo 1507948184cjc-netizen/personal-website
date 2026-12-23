@@ -102,9 +102,9 @@ function home(){
   const fields={__HERO_BG__:asset('orbit-sky'),__FILM_TALL_POSTER__:asset('hero-rigid-tall-poster'),__FILM_WIDE_POSTER__:asset('hero-rigid-wide-poster'),__RIG_TALL_PLATE__:asset('hero-rigid-tall-plate'),__RIG_WIDE_PLATE__:asset('hero-rigid-wide-plate'),__NAME__:'陈嘉琛',__LANGUAGE_CONTROL__:languageControl(true)};
   return template.replace(/__([A-Z_]+)__/g,token=>fields[token]||token)+
     '<div class="home-resume" id="home-resume" tabindex="-1" aria-label="个人履历"><div class="wrap cv-page about-resume">'+
-    '<div class="resume-bar"><nav class="resume-jumps" aria-label="首页内容"><button type="button" data-scroll-resume="main">首页</button><button type="button" data-scroll-resume="experience">个人简介</button>'+
-    '<button type="button" data-scroll-resume="projects">代表项目</button><button type="button" data-scroll-resume="tools">工程工具</button>'+
-    '<a href="'+link('/works/')+'">全部作品 ↗</a></nav></div>'+
+    '<div class="resume-bar"><nav class="resume-jumps" aria-label="首页内容"><button type="button" data-scroll-resume="main">首页</button><button type="button" data-scroll-resume="experience" data-locale-en="About">个人简介</button>'+
+    '<button type="button" data-scroll-resume="projects" data-locale-en="Projects">代表项目</button><button type="button" data-scroll-resume="tools" data-locale-en="Tools">工程工具</button>'+
+    '<a href="'+link('/works/')+'" data-locale-en="All work">全部作品 ↗</a></nav></div>'+
     '<div class="resume-flow">'+resumeCards(true)+workWall()+careerProjects()+
     '<section class="cv-section resume-tools" data-chapter="tools" id="tools" tabindex="-1">'+codingShowcase(chapterHeading('tools','05','Engineering','个人工程工具'))+'</section></div></div>'+
     '<footer class="resume-end"><div class="wrap">'+
@@ -3093,7 +3093,8 @@ function setupResumeJumps(section) {
   const labels = {main:'home',tools:'settings',projects:'folder',experience:'user'};
   for (const item of section.querySelectorAll('.resume-jumps :is(a,button)')) {
     const name = labels[item.dataset.scrollResume] || 'search';
-    item.textContent = item.textContent.replace(' ↗','');
+    const label = globalThis.siteLocale?.sourceText(item.firstChild) ?? item.textContent;
+    item.textContent = label.replace(' ↗','');
     item.insertAdjacentHTML('afterbegin','<span data-sketch="'+name+'"></span>');
   }
 }
