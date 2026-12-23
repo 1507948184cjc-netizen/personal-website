@@ -4787,7 +4787,7 @@ html:has(#intro-film[open]) {overflow:hidden}
   }
 }
 
-/* Match the site's navigation buttons and keep the cover control in its masthead. */
+/* Use the same touch target and icon position in both languages. */
 @media screen {
   .site-language {
     display: inline-flex;
@@ -4795,29 +4795,111 @@ html:has(#intro-film[open]) {overflow:hidden}
     justify-content: center;
     flex: none;
     gap: 5px;
+    width: 74px;
+    height: 44px;
     min-height: 44px;
-    min-width: 44px;
+    border-radius: 999px;
+    corner-shape: round;
+    touch-action: manipulation;
     padding: 0 8px;
     font: 700 13px/1 var(--sans);
     letter-spacing: .035em;
     white-space: nowrap;
     color: inherit;
   }
+  .site-language span { width: 2.2em; text-align: center }
   .site-language svg { width: 15px; height: 15px; flex: none }
-  .site-language:hover span { text-decoration: underline; text-underline-offset: 4px }
-  .site-language:focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
+  html[data-theme] body :is(#main,.hdr,.footer) .site-language:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  .site-language:active { filter: brightness(1.15) }
+  /* Anchor the switch to the PDF and menu, independently of the name and links. */
+  #main .editorial-cover .sky-header { padding-inline-start: var(--sky-edge) }
+  #main .editorial-cover .sky-header .orbital-mast { position: static; margin-inline-end: auto; flex: none }
   #main .editorial-cover .cover-language { pointer-events: auto; color: #fff }
   .cover-language { text-shadow: 0 1px 5px #080b15 }
-  .footer .site-language { margin-inline-start: auto }
-  .footer { align-items: center }
+  #main .sky-header .cover-cv { width: 146px }
+  #main .sky-header .cover-pdf-short, #main .cover-tools .tracking-label { display: none }
+  #main .sky-header .sky-nav a { white-space: nowrap }
+  body:not(.portrait-home) .footer .site-language { order: 1 }
+  body:not(.portrait-home) .footer { align-items: center }
+  body:not(.portrait-home) .footer a { margin-inline-start: auto }
+  html[data-theme] body .hdr .top #nav a { margin-inline: 0; white-space: nowrap }
+  html[data-theme] body .hdr .top #nav { gap: clamp(6px, 1.25vw, 18px) }
+  html[data-theme] body .hdr .top .brand { white-space: nowrap }
+  html[data-theme] body .hdr .top .pill { min-width: 132px; padding-inline: 12px }
   html[lang="en"] :is(.project-files, .archive-row, .cv-card, .planet-info, .tool-case) {
     overflow-wrap: anywhere;
   }
-  html[lang="en"] #main .editorial-cover .orbit-heading p:first-child { letter-spacing: .13em }
+  html[lang="en"] #main .editorial-cover .orbit-heading p:first-child {
+    letter-spacing: .075em;
+    text-wrap: balance;
+    margin-inline: auto;
+    max-width: calc(100% - 2 * var(--sky-edge));
+  }
 }
-@media screen and (min-width:640px) and (max-width:780px) {
-  html[lang="en"] body:not(.portrait-home) .top { gap: 10px }
-  html[lang="en"] .hdr .top nav { gap: 12px }
+@media screen and (min-width:701px) and (max-width:989px) {
+  /* Leave a clear strip for the film button beside the centered heading. */
+  html[lang="en"] #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {
+    max-width: calc(100% - 2 * (var(--sky-edge) + 150px));
+    letter-spacing: .035em;
+    font-size: clamp(12px, 1.55vw, 13px);
+  }
+  #main .editorial-cover .cover-tools :is(.tracking-toggle, .planet-gate, .resume-scroll) {
+    gap: 6px;
+    font-size: 16px;
+  }
+  #main .editorial-cover .cover-tools .tracking-toggle { padding-inline: 12px }
+}
+@media screen and (max-width:960px) {
+  #main .sky-header .cover-cv { width: 82px; padding-inline: 8px }
+  #main .sky-header .cover-cv > span:first-of-type { display: none }
+  #main .sky-header .cover-cv .cover-pdf-short { display: inline }
+  html[data-theme] #main .editorial-cover .sky-header .sky-nav a { font-size: 14px }
+}
+@media screen and (max-width:700px) {
+  #main .editorial-cover .cover-language { width: 66px }
+  html[lang="en"] #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {
+    letter-spacing: .045em;
+    font-size: 12px;
+  }
+}
+@media screen and (min-width:640px) and (max-width:840px) {
+  html[data-theme] body:not(.portrait-home) .hdr .top { gap: clamp(6px, 5vw - 26px, 12px) }
+  html[data-theme] body .hdr .top .brand { gap: 6px; font-size: 15px; padding-inline: 0 }
+  html[data-theme] body .hdr .top #nav { gap: 6px }
+  html[data-theme] body .hdr .top #nav a { padding-inline: 5px; font-size: 13px }
+  html[data-theme] body .hdr .top .pill { padding-inline: 8px; min-width: 110px }
+  body:not(.portrait-home) .hdr .top .theme-button { margin-left: 0 }
+  .hdr .top .site-language { width: 62px; padding-inline: 4px }
+}
+@media screen and (min-width:640px) {
+  body:has(#main > .lost-orbit) .hdr .top .site-language { margin-inline-start: auto }
+}
+@media screen and (max-width:639px) {
+  body:not(.portrait-home) .footer > span { flex-basis: 100% }
+  body:not(.portrait-home) .footer a { margin-inline: 0 auto }
+  body:not(.portrait-home) .footer .site-language { width: 66px }
+  html[data-theme] body:not(.portrait-home) .hdr .top { gap: 8px }
+  html[data-theme] body:not(.portrait-home) .hdr .top .brand { font-size: 15px; gap: 6px; padding-inline: 0 }
+  body:not(.portrait-home) .hdr .top .site-language { width: 66px; order: 2 }
+  html[data-theme] body:not(.portrait-home) .hdr .top .menu { width: 86px; flex: none; order: 3 }
+  html[data-theme] body .hdr .top #nav.open { gap: 8px; padding-inline: 12px }
+}
+@media screen and (max-width:424px) {
+  html[data-theme] body:not(.portrait-home) .hdr .top { gap: 6px }
+  html[data-theme] body:not(.portrait-home) .hdr .top .brand { font-size: 14px; gap: 5px }
+  html[data-theme] body:not(.portrait-home) .hdr .top .menu { width: 44px; padding-inline: 0 }
+  .hdr .top .menu-label, .hdr .top .site-language svg { display: none }
+  body:not(.portrait-home) .hdr .top .site-language { width: 52px; padding-inline: 4px }
+  html[data-theme] body .hdr .top #nav.open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  html[data-theme] body .hdr .top #nav.open:not(:has(.nav-print)) { grid-template-columns: repeat(3, minmax(0,1fr)) }
+  html[data-theme] body .hdr .top #nav.open :is(a,button) { padding-inline: 4px; font-size: 13px }
+  html[data-theme] body .hdr .top #nav.open .print-action { min-width: 100% }
+}
+@media screen and (max-width:374px) {
+  html[lang="en"][data-theme] body #main .editorial-cover .drawer-areas { grid-template-columns: 1fr }
 }
 @media screen and (max-width:700px) {
   #main .editorial-cover .orbital-mast { gap: 8px }
@@ -4829,12 +4911,6 @@ html:has(#intro-film[open]) {overflow:hidden}
     line-height: 1.15;
   }
   html[lang="en"] #main .resume-end nav > * { white-space: normal }
-}
-@media screen and (max-width:639px) {
-  body:not(.portrait-home) .top .site-language { order: 2 }
-  body:not(.portrait-home) .top .menu { order: 3 }
-  html[lang="en"] .top .brand { gap: 5px; font-size: 15px; white-space: nowrap }
-  html[lang="en"] .top nav.open { gap: 14px }
 }
 @media print {
   .site-language { display: none }
@@ -4853,21 +4929,37 @@ html:has(#intro-film[open]) {overflow:hidden}
   html[lang="en"] #main .editorial-cover .cover-tools .tracking-toggle { padding-inline: 10px }
 }
 @media screen and (max-width:460px) {
+  #main .editorial-cover .cover-language { width: 52px }
   #main .editorial-cover .cover-language svg { display: none }
+  #main .sky-header .cover-cv { width: 68px; padding-inline: 6px }
   html[lang="en"] #main .editorial-cover .orbital-mast { font-size: 15px }
-  html[lang="en"] #main .editorial-cover .orbital-mast > span:not(.orbital-emblem) {
-    max-width: 62px;
-    white-space: normal;
-    line-height: 1.05;
-  }
 }
-
-@media screen and (max-width:380px) {
-  html[lang="en"] body:not(.portrait-home) .hdr .top { gap: 5px }
-  html[lang="en"] body:not(.portrait-home) .top .menu { min-width: 44px; padding-inline: 0 }
-  html[lang="en"] .top .menu-label { display: none }
-  html[lang="en"] .top .site-language { padding-inline: 4px }
-  html[lang="en"] .top .site-language svg { display: none }
+@media screen and (max-width:365px) {
+  html[lang="en"] #main .editorial-cover .orbital-mast > span:not(.orbital-emblem) {
+    max-width: 70px;
+    white-space: normal;
+    line-height: 1.12;
+  }
+  #main .sky-header .cover-cv { width: 55px }
+  #main .sky-header .cover-cv svg { display: none }
+}
+/* Compact controls share the lower row with the film on short screens. */
+@media screen and (max-width:509px) {
+  #main .editorial-cover .cover-tools:has(.intro-play) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle :is(.touch-hint,.mouse-hint),
+  #main .editorial-cover .cover-tools .intro-play small { display: none }
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle .tracking-label { display: inline }
+  #main .editorial-cover .cover-tools .resume-scroll { padding-inline: 5px 10px; gap: 5px }
+  #main .editorial-cover .cover-tools .planet-gate { gap: 4px; padding-inline-end: 9px }
+}
+@media screen and (orientation:landscape) and (min-width:510px) and (max-width:700px) {
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle :is(.touch-hint,.mouse-hint,.unlock-label) { display: none }
+  #main .editorial-cover .cover-tools:has(.intro-play) .tracking-toggle { min-width: 44px }
+  html[lang="en"] #main .editorial-cover .cover-tools :is(.resume-scroll,.planet-gate,.intro-play) { font-size: 13px }
+  #main .editorial-cover .cover-tools .resume-scroll { padding-inline: 4px 8px; gap: 5px }
+  #main .editorial-cover .cover-tools .planet-gate { padding-inline-end: 7px; gap: 4px }
 }
 
 @media screen {
@@ -5434,5 +5526,14 @@ html:has(#intro-film[open]) {overflow:hidden}
     clip-path:var(--continuous-edge);
   }
   #main .archive-tools[data-pending] .archive-field::after {--cr0:12px;--cr1:12px;--cr2:12px;--cr3:12px;clip-path:var(--continuous-edge)}
+}
+@media screen {
+  .site-language {
+    --cr0: 0px;
+    --cr1: 0px;
+    --cr2: 0px;
+    --cr3: 0px;
+    clip-path:none;
+  }
 }
 }
