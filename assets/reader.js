@@ -415,7 +415,7 @@ function attachDesignViews(main){
     const clip=ASSETS['motion-'+id+'-play'];
     if(!clip)continue;
     const figure=button.closest('figure'),pic=figure.querySelector('img');
-    const original=pic.getAttribute('src'),caption=pic.alt;
+    const original=pic.getAttribute('src'),caption=globalThis.siteLocale?.sourceText(pic,'alt')??pic.alt;
     button.hidden=false;
     button.onclick=()=>{
       const play=button.getAttribute('aria-pressed')!=='true';
