@@ -4829,7 +4829,7 @@ html:has(#intro-film[open]) {overflow:hidden}
   .site-language:active { filter: brightness(1.15) }
   /* Anchor the switch to the PDF and menu, independently of the name and links. */
   #main .editorial-cover .sky-header { padding-inline-start: var(--sky-edge) }
-  #main .editorial-cover .sky-header .orbital-mast { position: static; margin-inline-end: auto; flex: none }
+  #main .editorial-cover .sky-header .orbital-mast { position: static; margin-inline-end: auto; flex: none; line-height: 1.2 }
   #main .editorial-cover .cover-language { pointer-events: auto; color: #fff }
   .cover-language { text-shadow: 0 1px 5px #080b15 }
   #main .sky-header .cover-cv { width: 146px }
@@ -4850,6 +4850,26 @@ html:has(#intro-film[open]) {overflow:hidden}
     text-wrap: balance;
     margin-inline: auto;
     max-width: calc(100% - 2 * var(--sky-edge));
+  }
+}
+/* Keep the cutout in its own column, even when a longer English bio adds lines. */
+@media screen and (min-width:791px) {
+  html[lang="en"] body.resume-page #main .profile-art .profile-face {
+    max-width: 215%;
+    object-position: center top;
+  }
+}
+@media screen and (max-width:790px) {
+  html[lang="en"] body.resume-page #main .profile-intro { --portrait-room: clamp(100px, 28vw, 165px) }
+  html[lang="en"] body.resume-page #main .profile-art { right: 0; width: var(--portrait-room) }
+  html[lang="en"] body.resume-page #main .profile-intro h1 {
+    max-width: calc(100% - var(--portrait-room));
+    font-size: clamp(22px, 9vw - 6px, 36px);
+    text-wrap: balance;
+  }
+  html[lang="en"] body.resume-page #main .profile-intro .profile-degree {
+    width: auto;
+    max-width: calc(100% - var(--portrait-room));
   }
 }
 @media screen and (min-width:701px) {
