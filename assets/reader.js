@@ -396,6 +396,9 @@ function archiveProject(entry){
 }
 
 function attachDesignViews(main){
+  // The page can already be in English when the viewer mounts. Keep the
+  // original image label available when creating new controls and captions.
+  const pictureLabel=pic=>globalThis.siteLocale?.sourceText(pic,'alt')??pic.alt;
   attachBoardgameIcons(main);
   attachStackDemo(main);
   const film=main.querySelector('.tool-film video');
@@ -415,7 +418,7 @@ function attachDesignViews(main){
     const clip=ASSETS['motion-'+id+'-play'];
     if(!clip)continue;
     const figure=button.closest('figure'),pic=figure.querySelector('img');
-    const original=pic.getAttribute('src'),caption=globalThis.siteLocale?.sourceText(pic,'alt')??pic.alt;
+    const original=pic.getAttribute('src'),caption=pictureLabel(pic);
     button.hidden=false;
     button.onclick=()=>{
       const play=button.getAttribute('aria-pressed')!=='true';
@@ -469,8 +472,9 @@ function attachDesignViews(main){
   }
   let sequence=[],current=0;
   function showPicture(pic){
-    large.src=pic.currentSrc||pic.src;large.alt=pic.alt;
-    dialog.querySelector('.drawing-name').textContent=pic.alt;
+    const caption=pictureLabel(pic);
+    large.src=pic.currentSrc||pic.src;large.alt=caption;
+    dialog.querySelector('.drawing-name').textContent=caption;
     zoom(false);
     dialog.dispatchEvent(new CustomEvent('drawingchange',{detail:pic}));
   }
@@ -488,7 +492,7 @@ function attachDesignViews(main){
   for(const pic of pictures){
     const button=document.createElement('button');
     button.type='button';button.className='drawing-open';
-    button.setAttribute('aria-label','放大查看'+pic.alt);
+    button.setAttribute('aria-label','放大查看'+pictureLabel(pic));
     button.setAttribute('aria-haspopup','dialog');
     pic.before(button);button.append(pic);
     const sign=document.createElement('span');sign.textContent='放大';sign.setAttribute('aria-hidden','true');button.append(sign);

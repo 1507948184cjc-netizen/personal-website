@@ -8,6 +8,16 @@ const SITE_ENGLISH={"/ LongPack 周年纪念奖章":"/ LongPack Anniversary Meda
   let language = 'zh-CN';
   let entered = false;
 
+  // The icon renderer can move a link's arrow to an SVG before or after
+  // localization. Use the same translation for the remaining text node.
+  const withoutArrow = value => value.replace(/^←\s*|\s*[↗→↓]$/g, '');
+  for (const [source, target] of Object.entries(messages)) {
+    const label = withoutArrow(source);
+    if (label && label !== source && !Object.hasOwn(messages, label)) {
+      messages[label] = withoutArrow(target);
+    }
+  }
+
   function preference() {
     const explicit = new URLSearchParams(location.search).get('lang');
     if (explicit === 'zh') return 'zh-CN';
