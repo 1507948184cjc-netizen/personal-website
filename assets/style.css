@@ -1669,6 +1669,19 @@ body:has(.drawing-dialog[open]){overflow:hidden}
 .editorial-cover.crew-view :is(.rig-plate,.resume-film,.resume-pose,.resume-film-poster) {display:none}
 .editorial-cover:not(.crew-view) .cover-ground {visibility:hidden}
 .editorial-cover:not(.crew-view)[data-poster-ready="false"]:not([data-rig-ready="true"]:is([data-still-ready="true"],[data-plate-video-ready="true"])) .cover-ground {visibility:visible}
+#main .editorial-cover:not(.crew-view) .cover-ground[data-poster-layout] {
+  inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;mask-image:none;
+  animation:none;filter:saturate(1.27) contrast(1.035);
+}
+@media (orientation:landscape) {
+  #main .editorial-cover[data-poster-ready="false"]:has(.cover-ground[data-poster-layout="tall"]) {
+    background-image:radial-gradient(ellipse 38% 29% at 35% 68%,#d56033aa,transparent),
+      radial-gradient(ellipse 46% 24% at 66% 66%,#367ac8aa,transparent);
+  }
+  #main .editorial-cover:not(.crew-view) .cover-ground[data-poster-layout="tall"] {
+    width:auto;height:112%;left:50%;translate:-50% 0;mask-image:linear-gradient(to right,transparent,#000 22% 78%,transparent);
+  }
+}
 .editorial-cover {touch-action:pan-y pinch-zoom}
 .editorial-cover .touch-hint {display:none}
 @media (hover:none), (pointer:coarse) {
@@ -4839,6 +4852,10 @@ html:has(#intro-film[open]) {overflow:hidden}
     max-width: calc(100% - 2 * var(--sky-edge));
   }
 }
+@media screen and (min-width:701px) {
+  /* The offline résumé link also names the photo albums. Wrap the actions as a group. */
+  html[lang="en"] #main .resume-end .wrap { flex-wrap: wrap; row-gap: 12px }
+}
 @media screen and (min-width:701px) and (max-width:989px) {
   /* Leave a clear strip for the film button beside the centered heading. */
   html[lang="en"] #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {
@@ -4860,6 +4877,7 @@ html:has(#intro-film[open]) {overflow:hidden}
 }
 @media screen and (max-width:700px) {
   #main .editorial-cover .cover-language { width: 66px }
+  html[lang="en"] #main .editorial-cover .sky-header .intro-play small { margin-inline-start: 4px }
   html[lang="en"] #main .editorial-cover:not(.crew-view) .orbit-heading p:first-child {
     letter-spacing: .045em;
     font-size: 12px;
